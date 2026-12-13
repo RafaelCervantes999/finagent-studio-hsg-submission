@@ -11,15 +11,14 @@ treasurer would enter it. Dates are relative to the day you run it, so the story
 
 ## Load it (once, into an empty app)
 
-1. Restore S3 if you don't have it yet (from the repository root):
-   `.venv/bin/python scripts/showcase.py import showcase_projects/s3_treasury --slug s3_treasury`
-2. Start FinAgent Studio, open **Corporate Treasury Dashboard** → **P6** → **Launch app** (saved data).
+1. Restore S3 if you don't have it yet (from the repository root): `scripts/restore_showcases.sh`
+2. Start FinAgent Studio, open **Corporate Treasury Dashboard** → **Deployment** → **Launch with Saved Data**.
 3. In a terminal, from the repository root:
    ```bash
    cd workspaces/s3_treasury/runtime/app
    ../../../../.runner-venv/bin/python ../../../../showcase_projects/demo_data/s3_treasury/seed_s3.py
    ```
-4. Open the address P6 shows (for example `http://127.0.0.1:8501`; use `127.0.0.1`, not `localhost`) or refresh
+4. Open the address P6 shows (for example `http://127.0.0.1:8516`; use `127.0.0.1`, not `localhost`) or refresh
    its tab.
 
 The script stops without changing anything if the app already holds accounts. Load the data on the day you present:
