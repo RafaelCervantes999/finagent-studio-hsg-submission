@@ -1,0 +1,27 @@
+@startuml
+actor "AR clerk" as ACT_ARClerk
+participant "CLS_ClientView" as ClientView
+participant "CLS_ClientService" as ClientService
+participant "CLS_ClientRepository" as ClientRepository
+participant "CLS_Client" as Client
+
+ACT_ARClerk -> ClientView : submit_client(name, country, contact_email, billing_currency, default_terms_days)
+ClientView -> ClientService : create_client(name, country, contact_email, billing_currency, default_terms_days)
+ClientService -> ClientRepository : exists_by_name(name, exclude_id)
+ClientRepository --> ClientService : False
+ClientService -> Client : validate()
+Client --> ClientService : errors
+ClientService -> ClientRepository : save(client)
+ClientRepository --> ClientService : None
+ClientService --> ClientView : client
+ClientView --> ACT_ARClerk : client list
+
+ACT_ARClerk -> ClientView : submit_client(name, country, contact_email, billing_currency, default_terms_days)
+ClientView -> ClientService : update_client(client_id, name, country, contact_email, billing_currency, default_terms_days)
+ClientService -> ClientRepository : get(client_id)
+ClientRepository --> ClientService : client
+ClientService -> Client : update_details(name, country, contact_email, billing_currency, default_terms_days)
+ClientService -> ClientRepository : save(client)
+ClientRepository --> ClientService : None
+ClientService --> ClientView : client
+@enduml

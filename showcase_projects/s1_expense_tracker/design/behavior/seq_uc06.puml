@@ -1,0 +1,21 @@
+@startuml
+title UC-06 Filter by date range and category
+actor "User" as ACT_User
+participant "ExpenseApp" as CLS_ExpenseApp
+participant "ExpenseService" as CLS_ExpenseService
+participant "ExpenseFilter" as CLS_ExpenseFilter
+participant "CategoryCatalog" as CLS_CategoryCatalog
+
+ACT_User -> CLS_ExpenseApp : render_filters()
+CLS_ExpenseApp -> CLS_ExpenseService : offered_categories()
+CLS_ExpenseService -> CLS_CategoryCatalog : offered_categories(expenses)
+CLS_CategoryCatalog --> CLS_ExpenseService : list[str]
+CLS_ExpenseService --> CLS_ExpenseApp : list[str]
+ACT_User -> CLS_ExpenseApp : handle_filter_change(start_date, end_date, category)
+CLS_ExpenseApp -> CLS_ExpenseFilter : validate_range()
+CLS_ExpenseApp -> CLS_ExpenseService : list_expenses(expense_filter, sort_ascending)
+CLS_ExpenseService -> CLS_ExpenseFilter : matches(expense)
+CLS_ExpenseFilter --> CLS_ExpenseService : bool
+CLS_ExpenseService --> CLS_ExpenseApp : list[Expense]
+CLS_ExpenseApp --> ACT_User : filtered list and totals
+@enduml

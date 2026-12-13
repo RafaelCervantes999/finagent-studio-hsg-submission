@@ -1,0 +1,770 @@
+{
+  "id": "run-002",
+  "started_at": "2026-12-06T11:21:03+00:00",
+  "source": "proposal",
+  "tests_version": 1,
+  "code_version": 1,
+  "files": [
+    "tests/test_clients.py",
+    "tests/test_invoices.py",
+    "tests/test_payments.py",
+    "tests/test_persistence.py",
+    "tests/test_rates.py",
+    "tests/test_reports.py",
+    "tests/test_smoke.py"
+  ],
+  "status": "failed",
+  "exit_code": 1,
+  "duration": 0.87,
+  "cases": [
+    {
+      "nodeid": "tests/test_clients.py::test_create_and_list_client",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-001"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_clients.py::test_edit_client_terms",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-001"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_clients.py::test_edit_client_terms_does_not_change_issued_invoice",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-001"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_clients.py::test_duplicate_name_case_insensitive",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-002"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_clients.py::test_invalid_email_and_terms",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-002"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_clients.py::test_unsupported_currency_is_not_offered",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-002"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_clients.py::test_delete_client_with_invoice_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-003"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_clients.py::test_delete_client_without_invoice",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-003"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_clients.py::test_draft_keeps_currency_and_picks_new_terms_on_issue",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-004"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_clients.py::test_client_field_lengths",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-026"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_clients.py::test_seq_uc01_create_and_update_client",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-001"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_clients.py::test_seq_uc02_delete_client_checks_invoices",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-003"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_draft_numbering_starts_at_0001",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-005"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_deleted_draft_number_not_reused",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-005"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_line_total_and_invoice_total",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-006"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_invalid_line_quantity_or_price",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-006"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_issue_empty_invoice_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-006"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_issued_invoice_line_change_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-007"
+      ],
+      "duration": 0.004,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_void_issued_invoice_without_payment",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-007"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_void_with_payment_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-007"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_notes_length_limit",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-007"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_issue_date_future_rejected_and_past_accepted",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_terms_snapshot_and_due_date",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-009"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_invoice_list_sorted_newest_first",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-022"
+      ],
+      "duration": 0.004,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_invoice_search_by_client_name_and_number",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-022"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_void_invoice_display_values",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-023"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_seq_uc03_create_draft_add_and_update_line",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-006"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_seq_uc05_void_invoice",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-007"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_payments.py::test_record_partial_payment_updates_outstanding",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-014"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_payments.py::test_payment_exceeds_outstanding",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-014"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_payments.py::test_payment_date_before_issue_or_future_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-014"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_payments.py::test_payment_on_draft_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-014"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_payments.py::test_payment_currency_must_match_invoice",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-014"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_payments.py::test_delete_only_payment_reverts_to_issued",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-015"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_payments.py::test_delete_one_of_several_payments_remains_partially_paid",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-015"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_payments.py::test_payment_editing_is_not_offered",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-015"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_payments.py::test_seq_uc07_record_and_delete_payment",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-014"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_persistence.py::test_data_survives_new_store_instance",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-021"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_persistence.py::test_interrupted_save_keeps_previous_file",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-021"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_rates.py::test_create_rate_and_duplicate_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_rates.py::test_rate_zero_and_seven_decimals_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_rates.py::test_future_rate_accepted_and_applies_from_effective_date",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_rates.py::test_chf_fixed_at_one",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_rates.py::test_rate_selection_latest_on_or_before",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-011"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_rates.py::test_issue_without_rate_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-011"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_rates.py::test_issued_invoice_rate_unchanged_by_new_rate",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-011"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_rates.py::test_rate_in_use_cannot_be_deleted",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-012"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_rates.py::test_unused_rate_can_be_updated_and_deleted",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-012"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_rates.py::test_chf_value_1599_99_at_0_9425",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-013"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_rates.py::test_seq_uc04_issue_invoice_snapshots_rate_and_terms",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-011"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_rates.py::test_seq_uc06_create_and_delete_rate",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_reports.py::test_seq_uc08_overdue_list_sorted_and_excludes_due_today",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-017"
+      ],
+      "duration": 0.006,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_reports.py::test_aging_report_bucket_31_60",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-018"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_reports.py::test_aging_report_due_on_as_of_is_current",
+      "outcome": "failed",
+      "requirements": [
+        "REQ-018"
+      ],
+      "duration": 0.002,
+      "message": "make_client = <function make_client.<locals>._make at 0x107be87c0>\nfx_invoice_service = <src.invoice_service.InvoiceService object at 0x107b6c710>\naging_service = <src.aging_service.AgingService object at 0x107b5ccd0>\n\n    @pytest.mark.req('REQ-018')\n    def test_aging_report_due_on_as_of_is_current(make_client, fx_invoice_service, aging_service):\n        client = make_client(terms=30)\n        draft = fx_invoice_service.create_draft(client.id, date(2026, 2, 13), date(2026, 2, 13))\n        fx_invoice_service.add_line(draft.id, Decimal('1'), Money(Decimal('100.00'), 'EUR'))\n>       issued = fx_invoice_service.issue_invoice(draft.id, date(2026, 2, 13), date(2026, 2, 13))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_reports.py:129: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/invoice_service.py:169: in issue_invoice\n    rate = self.rate_provider.get_rate(invoice.currency, issue_date)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/fx_rate_service.py:60: in get_rate\n    return self.exchange_rate_repository.find_latest_on_or_before(\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <src.exchange_rate_repository.ExchangeRateRepository object at 0x107bd18d0>\ncurrency = <Currency.EUR: 'EUR'>, as_of_date = datetime.date(2026, 2, 13)\n\n    def find_latest_on_or_before(\n        self,\n        currency: Currency,\n        as_of_date: date,\n    ) -> ExchangeRate:\n        '''Return the latest rate for the currency effective on or before the date (REQ-011).\n    \n        Raises:\n            ValidationError: when no applicable rate exists.\n        '''\n        data = self.json_store.load()\n        rates = self._read_rates(data)\n        candidates = [\n            rate\n            for rate in rates\n            if rate.currency == currency and rate.effective_date <= as_of_date\n        ]\n    \n        if not candidates:\n>           raise ValidationError(\n                'currency',\n                'No exchange rate for '\n                + currency.value\n                + ' is effective on or before '\n                + as_of_date.isoformat()\n                + '.',\n            )\nE           src.validation_error.ValidationError: No exchange rate for EUR is effective on or before 2026-02-13.\n\nsrc/exchange_rate_repository.py:124: ValidationError"
+    },
+    {
+      "nodeid": "tests/test_reports.py::test_aging_report_excludes_draft_paid_void",
+      "outcome": "failed",
+      "requirements": [
+        "REQ-018"
+      ],
+      "duration": 0.003,
+      "message": "make_client = <function make_client.<locals>._make at 0x107bfa020>\nfx_invoice_service = <src.invoice_service.InvoiceService object at 0x107ae5d90>\npayment_service = <src.payment_service.PaymentService object at 0x107b9c2f0>\naging_service = <src.aging_service.AgingService object at 0x1079dd220>\n\n    @pytest.mark.req('REQ-018')\n    def test_aging_report_excludes_draft_paid_void(make_client, fx_invoice_service, payment_service, aging_service):\n        client = make_client()\n        draft = fx_invoice_service.create_draft(client.id, date(2026, 1, 10), date(2026, 1, 10))\n        paid = fx_invoice_service.create_draft(client.id, date(2026, 1, 10), date(2026, 1, 10))\n        fx_invoice_service.add_line(paid.id, Decimal('1'), Money(Decimal('100.00'), 'EUR'))\n>       paid = fx_invoice_service.issue_invoice(paid.id, date(2026, 1, 10), date(2026, 1, 10))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_reports.py:141: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/invoice_service.py:169: in issue_invoice\n    rate = self.rate_provider.get_rate(invoice.currency, issue_date)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/fx_rate_service.py:60: in get_rate\n    return self.exchange_rate_repository.find_latest_on_or_before(\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <src.exchange_rate_repository.ExchangeRateRepository object at 0x107bd1550>\ncurrency = <Currency.EUR: 'EUR'>, as_of_date = datetime.date(2026, 1, 10)\n\n    def find_latest_on_or_before(\n        self,\n        currency: Currency,\n        as_of_date: date,\n    ) -> ExchangeRate:\n        '''Return the latest rate for the currency effective on or before the date (REQ-011).\n    \n        Raises:\n            ValidationError: when no applicable rate exists.\n        '''\n        data = self.json_store.load()\n        rates = self._read_rates(data)\n        candidates = [\n            rate\n            for rate in rates\n            if rate.currency == currency and rate.effective_date <= as_of_date\n        ]\n    \n        if not candidates:\n>           raise ValidationError(\n                'currency',\n                'No exchange rate for '\n                + currency.value\n                + ' is effective on or before '\n                + as_of_date.isoformat()\n                + '.',\n            )\nE           src.validation_error.ValidationError: No exchange rate for EUR is effective on or before 2026-01-10.\n\nsrc/exchange_rate_repository.py:124: ValidationError"
+    },
+    {
+      "nodeid": "tests/test_reports.py::test_seq_uc09_aging_csv_has_eight_columns_and_total_rows",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-019"
+      ],
+      "duration": 0.004,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_reports.py::test_seq_uc10_dashboard_totals",
+      "outcome": "failed",
+      "requirements": [
+        "REQ-020"
+      ],
+      "duration": 0.005,
+      "message": "fx_rate_service = <src.fx_rate_service.FxRateService object at 0x107a647c0>\nfx_invoice_service = <src.invoice_service.InvoiceService object at 0x107ae6270>\npayment_service = <src.payment_service.PaymentService object at 0x107942d50>\ndashboard_service = <src.dashboard_service.DashboardService object at 0x1079f3230>\nclient_service = <src.client_service.ClientService object at 0x107ae6210>\nmake_client = <function make_client.<locals>._make at 0x107bfac00>\n\n    @pytest.mark.req('REQ-020')\n    def test_seq_uc10_dashboard_totals(fx_rate_service, fx_invoice_service, payment_service, dashboard_service, client_service, make_client):\n        fx_rate_service.create_rate(Currency.EUR, Decimal('0.9425'), date(2026, 1, 1))\n        fx_rate_service.create_rate(Currency.USD, Decimal('0.8000'), date(2026, 1, 1))\n        client = make_client(terms=30)\n        eur = fx_invoice_service.create_draft(client.id, date(2026, 1, 10), date(2026, 1, 10))\n        fx_invoice_service.add_line(eur.id, Decimal('10'), Money(Decimal('150.00'), 'EUR'))\n        fx_invoice_service.add_line(eur.id, Decimal('1'), Money(Decimal('99.99'), 'EUR'))\n        eur = fx_invoice_service.issue_invoice(eur.id, date(2026, 1, 10), date(2026, 1, 10))\n        payment_service.record_payment(eur.id, Money(Decimal('600.00'), 'EUR'), Currency.EUR, date(2026, 2, 1), date(2026, 2, 1))\n        client_service.update_client(client.id, client.name, client.country, client.contact_email, Currency.USD, 30)\n        usd = fx_invoice_service.create_draft(client.id, date(2026, 1, 21), date(2026, 1, 21))\n        fx_invoice_service.add_line(usd.id, Decimal('10'), Money(Decimal('100.00'), 'USD'))\n        usd = fx_invoice_service.issue_invoice(usd.id, date(2026, 1, 21), date(2026, 1, 21))\n        as_of = date(2026, 3, 15)\n        summary = dashboard_service.build_dashboard(as_of)\n        assert summary.as_of_date == as_of\n        assert summary.total_receivables_chf == Money(Decimal('1742.49'), 'CHF')\n        assert summary.overdue_chf == Money(Decimal('1742.49'), 'CHF')\n        assert 'EUR' in summary.overdue_by_currency\n        assert 'USD' in summary.overdue_by_currency\n>       assert 'Acme GmbH' in summary.receivables_by_client\nE       AssertionError: assert 'Acme GmbH' in {'CLI-c28895e6333c4ebf98af93e9ef36365b': Money(amount=Decimal('1742.49'), currency='CHF')}\nE        +  where {'CLI-c28895e6333c4ebf98af93e9ef36365b': Money(amount=Decimal('1742.49'), currency='CHF')} = <src.dashboard_summary.DashboardSummary object at 0x1078a78c0>.receivables_by_client\n\ntests/test_reports.py:196: AssertionError"
+    },
+    {
+      "nodeid": "tests/test_reports.py::test_dashboard_uses_same_as_of_date_as_aging",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-020"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_reports.py::test_void_invoice_excluded_from_reports",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-023"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_smoke.py::test_app_runs_and_sidebar_navigation_interacts",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-027"
+      ],
+      "duration": 0.079,
+      "message": null
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "title": "Client profiles",
+      "status": "passed",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "id": "REQ-002",
+      "title": "Client field validation",
+      "status": "passed",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "id": "REQ-003",
+      "title": "Client deletion restriction",
+      "status": "passed",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "id": "REQ-004",
+      "title": "Scope of client changes",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "id": "REQ-005",
+      "title": "Invoice numbering",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-006",
+      "title": "Line items and invoice total",
+      "status": "passed",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "id": "REQ-007",
+      "title": "Invoice editing and voiding",
+      "status": "passed",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "id": "REQ-008",
+      "title": "Issue date validation",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "id": "REQ-009",
+      "title": "Payment terms snapshot and due date",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "id": "REQ-010",
+      "title": "Exchange rate maintenance",
+      "status": "passed",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "id": "REQ-011",
+      "title": "Rate selection and snapshot on issue",
+      "status": "passed",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "id": "REQ-012",
+      "title": "Rate edit and delete restriction",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-013",
+      "title": "Invoice CHF value",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "id": "REQ-014",
+      "title": "Recording payments",
+      "status": "passed",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "id": "REQ-015",
+      "title": "Payment deletion and derived status",
+      "status": "passed",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "id": "REQ-016",
+      "title": "Outstanding balance",
+      "status": "untested",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "id": "REQ-017",
+      "title": "Overdue invoices list",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "id": "REQ-018",
+      "title": "Aging report",
+      "status": "failed",
+      "passed": 1,
+      "failed": 2
+    },
+    {
+      "id": "REQ-019",
+      "title": "Aging CSV export",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "id": "REQ-020",
+      "title": "Dashboard",
+      "status": "failed",
+      "passed": 1,
+      "failed": 1
+    },
+    {
+      "id": "REQ-021",
+      "title": "Local persistence",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-022",
+      "title": "Invoice list search and sort",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-023",
+      "title": "Void invoice display",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-024",
+      "title": "Exact decimal arithmetic",
+      "status": "untested",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "id": "REQ-025",
+      "title": "Money storage precision",
+      "status": "untested",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "id": "REQ-026",
+      "title": "Field length limits",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "id": "REQ-027",
+      "title": "Single-user operation",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0
+    }
+  ],
+  "output": ".......................FF.F...             [100%]\n=================================== FAILURES ===================================\n__________________ test_aging_report_due_on_as_of_is_current ___________________\n\nmake_client = <function make_client.<locals>._make at 0x107be87c0>\nfx_invoice_service = <src.invoice_service.InvoiceService object at 0x107b6c710>\naging_service = <src.aging_service.AgingService object at 0x107b5ccd0>\n\n    @pytest.mark.req('REQ-018')\n    def test_aging_report_due_on_as_of_is_current(make_client, fx_invoice_service, aging_service):\n        client = make_client(terms=30)\n        draft = fx_invoice_service.create_draft(client.id, date(2026, 2, 13), date(2026, 2, 13))\n        fx_invoice_service.add_line(draft.id, Decimal('1'), Money(Decimal('100.00'), 'EUR'))\n>       issued = fx_invoice_service.issue_invoice(draft.id, date(2026, 2, 13), date(2026, 2, 13))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_reports.py:129: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/invoice_service.py:169: in issue_invoice\n    rate = self.rate_provider.get_rate(invoice.currency, issue_date)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/fx_rate_service.py:60: in get_rate\n    return self.exchange_rate_repository.find_latest_on_or_before(\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <src.exchange_rate_repository.ExchangeRateRepository object at 0x107bd18d0>\ncurrency = <Currency.EUR: 'EUR'>, as_of_date = datetime.date(2026, 2, 13)\n\n    def find_latest_on_or_before(\n        self,\n        currency: Currency,\n        as_of_date: date,\n    ) -> ExchangeRate:\n        '''Return the latest rate for the currency effective on or before the date (REQ-011).\n    \n        Raises:\n            ValidationError: when no applicable rate exists.\n        '''\n        data = self.json_store.load()\n        rates = self._read_rates(data)\n        candidates = [\n            rate\n            for rate in rates\n            if rate.currency == currency and rate.effective_date <= as_of_date\n        ]\n    \n        if not candidates:\n>           raise ValidationError(\n                'currency',\n                'No exchange rate for '\n                + currency.value\n                + ' is effective on or before '\n                + as_of_date.isoformat()\n                + '.',\n            )\nE           src.validation_error.ValidationError: No exchange rate for EUR is effective on or before 2026-02-13.\n\nsrc/exchange_rate_repository.py:124: ValidationError\n__________________ test_aging_report_excludes_draft_paid_void __________________\n\nmake_client = <function make_client.<locals>._make at 0x107bfa020>\nfx_invoice_service = <src.invoice_service.InvoiceService object at 0x107ae5d90>\npayment_service = <src.payment_service.PaymentService object at 0x107b9c2f0>\naging_service = <src.aging_service.AgingService object at 0x1079dd220>\n\n    @pytest.mark.req('REQ-018')\n    def test_aging_report_excludes_draft_paid_void(make_client, fx_invoice_service, payment_service, aging_service):\n        client = make_client()\n        draft = fx_invoice_service.create_draft(client.id, date(2026, 1, 10), date(2026, 1, 10))\n        paid = fx_invoice_service.create_draft(client.id, date(2026, 1, 10), date(2026, 1, 10))\n        fx_invoice_service.add_line(paid.id, Decimal('1'), Money(Decimal('100.00'), 'EUR'))\n>       paid = fx_invoice_service.issue_invoice(paid.id, date(2026, 1, 10), date(2026, 1, 10))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_reports.py:141: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/invoice_service.py:169: in issue_invoice\n    rate = self.rate_provider.get_rate(invoice.currency, issue_date)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/fx_rate_service.py:60: in get_rate\n    return self.exchange_rate_repository.find_latest_on_or_before(\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <src.exchange_rate_repository.ExchangeRateRepository object at 0x107bd1550>\ncurrency = <Currency.EUR: 'EUR'>, as_of_date = datetime.date(2026, 1, 10)\n\n    def find_latest_on_or_before(\n        self,\n        currency: Currency,\n        as_of_date: date,\n    ) -> ExchangeRate:\n        '''Return the latest rate for the currency effective on or before the date (REQ-011).\n    \n        Raises:\n            ValidationError: when no applicable rate exists.\n        '''\n        data = self.json_store.load()\n        rates = self._read_rates(data)\n        candidates = [\n            rate\n            for rate in rates\n            if rate.currency == currency and rate.effective_date <= as_of_date\n        ]\n    \n        if not candidates:\n>           raise ValidationError(\n                'currency',\n                'No exchange rate for '\n                + currency.value\n                + ' is effective on or before '\n                + as_of_date.isoformat()\n                + '.',\n            )\nE           src.validation_error.ValidationError: No exchange rate for EUR is effective on or before 2026-01-10.\n\nsrc/exchange_rate_repository.py:124: ValidationError\n________________________ test_seq_uc10_dashboard_totals ________________________\n\nfx_rate_service = <src.fx_rate_service.FxRateService object at 0x107a647c0>\nfx_invoice_service = <src.invoice_service.InvoiceService object at 0x107ae6270>\npayment_service = <src.payment_service.PaymentService object at 0x107942d50>\ndashboard_service = <src.dashboard_service.DashboardService object at 0x1079f3230>\nclient_service = <src.client_service.ClientService object at 0x107ae6210>\nmake_client = <function make_client.<locals>._make at 0x107bfac00>\n\n    @pytest.mark.req('REQ-020')\n    def test_seq_uc10_dashboard_totals(fx_rate_service, fx_invoice_service, payment_service, dashboard_service, client_service, make_client):\n        fx_rate_service.create_rate(Currency.EUR, Decimal('0.9425'), date(2026, 1, 1))\n        fx_rate_service.create_rate(Currency.USD, Decimal('0.8000'), date(2026, 1, 1))\n        client = make_client(terms=30)\n        eur = fx_invoice_service.create_draft(client.id, date(2026, 1, 10), date(2026, 1, 10))\n        fx_invoice_service.add_line(eur.id, Decimal('10'), Money(Decimal('150.00'), 'EUR'))\n        fx_invoice_service.add_line(eur.id, Decimal('1'), Money(Decimal('99.99'), 'EUR'))\n        eur = fx_invoice_service.issue_invoice(eur.id, date(2026, 1, 10), date(2026, 1, 10))\n        payment_service.record_payment(eur.id, Money(Decimal('600.00'), 'EUR'), Currency.EUR, date(2026, 2, 1), date(2026, 2, 1))\n        client_service.update_client(client.id, client.name, client.country, client.contact_email, Currency.USD, 30)\n        usd = fx_invoice_service.create_draft(client.id, date(2026, 1, 21), date(2026, 1, 21))\n        fx_invoice_service.add_line(usd.id, Decimal('10'), Money(Decimal('100.00'), 'USD'))\n        usd = fx_invoice_service.issue_invoice(usd.id, date(2026, 1, 21), date(2026, 1, 21))\n        as_of = date(2026, 3, 15)\n        summary = dashboard_service.build_dashboard(as_of)\n        assert summary.as_of_date == as_of\n        assert summary.total_receivables_chf == Money(Decimal('1742.49'), 'CHF')\n        assert summary.overdue_chf == Money(Decimal('1742.49'), 'CHF')\n        assert 'EUR' in summary.overdue_by_currency\n        assert 'USD' in summary.overdue_by_currency\n>       assert 'Acme GmbH' in summary.receivables_by_client\nE       AssertionError: assert 'Acme GmbH' in {'CLI-c28895e6333c4ebf98af93e9ef36365b': Money(amount=Decimal('1742.49'), currency='CHF')}\nE        +  where {'CLI-c28895e6333c4ebf98af93e9ef36365b': Money(amount=Decimal('1742.49'), currency='CHF')} = <src.dashboard_summary.DashboardSummary object at 0x1078a78c0>.receivables_by_client\n\ntests/test_reports.py:196: AssertionError\n3 failed, 57 passed in 0.52s\n",
+  "error": null,
+  "diagnoses": {},
+  "fingerprint": "fad849f54bb9f96379512fdf1324df09d01794e831b4d5542eb21e4a60c0f733",
+  "staged": [
+    "tests/test_clients.py",
+    "tests/test_invoices.py",
+    "tests/test_payments.py",
+    "tests/test_persistence.py",
+    "tests/test_rates.py",
+    "tests/test_reports.py",
+    "tests/test_smoke.py"
+  ],
+  "inputs": {
+    "requirements": 1,
+    "design": 2
+  },
+  "isolation": "os-sandbox"
+}

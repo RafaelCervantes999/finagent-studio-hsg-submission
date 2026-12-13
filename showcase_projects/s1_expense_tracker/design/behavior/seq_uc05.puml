@@ -1,0 +1,21 @@
+@startuml
+title UC-05 Total spending and per-category breakdown
+actor "User" as ACT_User
+participant "ExpenseApp" as CLS_ExpenseApp
+participant "ExpenseService" as CLS_ExpenseService
+participant "ExpenseFilter" as CLS_ExpenseFilter
+participant "Money" as CLS_Money
+participant "CategoryTotal" as CLS_CategoryTotal
+
+ACT_User -> CLS_ExpenseApp : render_totals(expense_filter)
+CLS_ExpenseApp -> CLS_ExpenseService : total_spending(expense_filter)
+CLS_ExpenseService -> CLS_ExpenseFilter : matches(expense)
+CLS_ExpenseFilter --> CLS_ExpenseService : bool
+CLS_ExpenseService -> CLS_Money : add(other)
+CLS_Money --> CLS_ExpenseService : Money
+CLS_ExpenseService --> CLS_ExpenseApp : Money
+CLS_ExpenseApp -> CLS_ExpenseService : spending_by_category(expense_filter)
+CLS_ExpenseService -> CLS_CategoryTotal : add_amount(amount)
+CLS_ExpenseService --> CLS_ExpenseApp : list[CategoryTotal]
+CLS_ExpenseApp --> ACT_User : total and breakdown
+@enduml

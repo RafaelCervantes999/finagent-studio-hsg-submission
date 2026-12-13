@@ -1,0 +1,21 @@
+@startuml
+title UC-01 Add an expense
+actor "User" as ACT_User
+participant "ExpenseApp" as CLS_ExpenseApp
+participant "ExpenseService" as CLS_ExpenseService
+participant "Money" as CLS_Money
+participant "Expense" as CLS_Expense
+participant "ExpenseRepository" as CLS_ExpenseRepository
+
+ACT_User -> CLS_ExpenseApp : render_add_form()
+CLS_ExpenseApp -> CLS_ExpenseService : offered_categories()
+CLS_ExpenseService --> CLS_ExpenseApp : list[str]
+ACT_User -> CLS_ExpenseApp : handle_add_submit(amount_text, expense_date, category, description)
+CLS_ExpenseApp -> CLS_ExpenseService : add_expense(amount_text, expense_date, category, description)
+CLS_ExpenseService -> CLS_Money : from_string(amount_text, "CHF")
+CLS_Money --> CLS_ExpenseService : Money
+CLS_ExpenseService -> CLS_Expense : update_details(amount, expense_date, category, description)
+CLS_ExpenseService -> CLS_ExpenseRepository : save_all(expenses)
+CLS_ExpenseService --> CLS_ExpenseApp : Expense
+CLS_ExpenseApp --> ACT_User : confirmation
+@enduml

@@ -1,0 +1,3351 @@
+{
+  "project": "Global Accounts Receivable Manager",
+  "version": 2,
+  "actors": [
+    {
+      "id": "ACT-ARClerk",
+      "name": "AR clerk",
+      "kind": "human",
+      "description": "The single local user who maintains clients, invoices, exchange rates and reports."
+    }
+  ],
+  "use_cases": [
+    {
+      "id": "UC-01",
+      "name": "Create and edit client profiles",
+      "actors": [
+        "ACT-ARClerk"
+      ],
+      "traces": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-026"
+      ],
+      "description": "Create or edit a client with validated name, country, email, billing currency and default terms."
+    },
+    {
+      "id": "UC-02",
+      "name": "Delete client",
+      "actors": [
+        "ACT-ARClerk"
+      ],
+      "traces": [
+        "REQ-003"
+      ],
+      "description": "Delete a client only when it has no invoices."
+    },
+    {
+      "id": "UC-03",
+      "name": "Create and edit draft invoice",
+      "actors": [
+        "ACT-ARClerk"
+      ],
+      "traces": [
+        "REQ-004",
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-008",
+        "REQ-022"
+      ],
+      "description": "Create a numbered draft, add, change and remove lines, edit notes, search and sort the invoice list."
+    },
+    {
+      "id": "UC-04",
+      "name": "Issue invoice",
+      "actors": [
+        "ACT-ARClerk"
+      ],
+      "traces": [
+        "REQ-004",
+        "REQ-006",
+        "REQ-008",
+        "REQ-009",
+        "REQ-011"
+      ],
+      "description": "Issue a draft with a non-future issue date, snapshot terms, due date, exchange rate and CHF value."
+    },
+    {
+      "id": "UC-05",
+      "name": "Void invoice",
+      "actors": [
+        "ACT-ARClerk"
+      ],
+      "traces": [
+        "REQ-007",
+        "REQ-023"
+      ],
+      "description": "Void an issued invoice without payments; it stays visible with outstanding 0.00 and cannot be re-issued."
+    },
+    {
+      "id": "UC-06",
+      "name": "Maintain exchange rates",
+      "actors": [
+        "ACT-ARClerk"
+      ],
+      "traces": [
+        "REQ-010",
+        "REQ-012"
+      ],
+      "description": "Create, edit and delete manual CHF-per-unit rates with unique currency/effective-date pairs."
+    },
+    {
+      "id": "UC-07",
+      "name": "Record and delete payments",
+      "actors": [
+        "ACT-ARClerk"
+      ],
+      "traces": [
+        "REQ-014",
+        "REQ-015",
+        "REQ-016"
+      ],
+      "description": "Record a valid partial payment on an issued invoice, delete payments, and show derived status and outstanding balances."
+    },
+    {
+      "id": "UC-08",
+      "name": "View overdue invoices",
+      "actors": [
+        "ACT-ARClerk"
+      ],
+      "traces": [
+        "REQ-017"
+      ],
+      "description": "List issued and partially paid invoices with days overdue greater than zero for a chosen as-of date."
+    },
+    {
+      "id": "UC-09",
+      "name": "Aging report and CSV export",
+      "actors": [
+        "ACT-ARClerk"
+      ],
+      "traces": [
+        "REQ-018",
+        "REQ-019"
+      ],
+      "description": "Bucket CHF outstanding per invoice for an as-of date and export the report as aging_<as-of-date>.csv."
+    },
+    {
+      "id": "UC-10",
+      "name": "Dashboard",
+      "actors": [
+        "ACT-ARClerk"
+      ],
+      "traces": [
+        "REQ-020"
+      ],
+      "description": "Show total and overdue receivables in CHF and per currency, by client and by currency, for the aging as-of date."
+    }
+  ],
+  "classes": [
+    {
+      "id": "CLS-Money",
+      "name": "Money",
+      "kind": "class",
+      "layer": "domain",
+      "attributes": [
+        {
+          "name": "amount",
+          "type": "Decimal"
+        },
+        {
+          "name": "currency",
+          "type": "str"
+        }
+      ],
+      "methods": [
+        {
+          "name": "add",
+          "params": [
+            {
+              "name": "other",
+              "type": "Money"
+            }
+          ],
+          "returns": "Money",
+          "traces": [
+            "REQ-006"
+          ],
+          "description": null
+        },
+        {
+          "name": "subtract",
+          "params": [
+            {
+              "name": "other",
+              "type": "Money"
+            }
+          ],
+          "returns": "Money",
+          "traces": [
+            "REQ-016"
+          ],
+          "description": null
+        },
+        {
+          "name": "multiply",
+          "params": [
+            {
+              "name": "factor",
+              "type": "Decimal"
+            }
+          ],
+          "returns": "Money",
+          "traces": [
+            "REQ-013"
+          ],
+          "description": null
+        },
+        {
+          "name": "convert",
+          "params": [
+            {
+              "name": "rate",
+              "type": "Decimal"
+            }
+          ],
+          "returns": "Money",
+          "traces": [
+            "REQ-013",
+            "REQ-016"
+          ],
+          "description": null
+        },
+        {
+          "name": "round_half_up",
+          "params": [],
+          "returns": "Money",
+          "traces": [
+            "REQ-024"
+          ],
+          "description": null
+        },
+        {
+          "name": "is_zero",
+          "params": [],
+          "returns": "bool",
+          "traces": [
+            "REQ-015"
+          ],
+          "description": null
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-013",
+        "REQ-016",
+        "REQ-024",
+        "REQ-025"
+      ],
+      "rationale": "Value object that keeps every monetary amount as an exact Decimal with its currency so no binary floating point is ever used."
+    },
+    {
+      "id": "CLS-ValidationError",
+      "name": "ValidationError",
+      "kind": "class",
+      "layer": "domain",
+      "attributes": [
+        {
+          "name": "field",
+          "type": "str"
+        },
+        {
+          "name": "message",
+          "type": "str"
+        }
+      ],
+      "methods": [],
+      "values": [],
+      "traces": [
+        "REQ-002",
+        "REQ-026"
+      ],
+      "rationale": "Single domain exception carrying the offending field and a rule-naming message so every rejected input is reported the same way."
+    },
+    {
+      "id": "CLS-Currency",
+      "name": "Currency",
+      "kind": "enum",
+      "layer": "domain",
+      "attributes": [],
+      "methods": [],
+      "values": [
+        "CHF",
+        "EUR",
+        "USD",
+        "GBP",
+        "JPY"
+      ],
+      "traces": [
+        "REQ-002"
+      ],
+      "rationale": "Fixed list of supported billing currencies so unsupported codes such as SEK cannot be selected."
+    },
+    {
+      "id": "CLS-Client",
+      "name": "Client",
+      "kind": "class",
+      "layer": "domain",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "str"
+        },
+        {
+          "name": "name",
+          "type": "str"
+        },
+        {
+          "name": "country",
+          "type": "str"
+        },
+        {
+          "name": "contact_email",
+          "type": "str"
+        },
+        {
+          "name": "billing_currency",
+          "type": "Currency"
+        },
+        {
+          "name": "default_terms_days",
+          "type": "int"
+        }
+      ],
+      "methods": [
+        {
+          "name": "validate",
+          "params": [],
+          "returns": "list[str]",
+          "traces": [
+            "REQ-002",
+            "REQ-026"
+          ],
+          "description": "Checks required fields, lengths, email format, currency and terms range."
+        },
+        {
+          "name": "update_details",
+          "params": [
+            {
+              "name": "name",
+              "type": "str"
+            },
+            {
+              "name": "country",
+              "type": "str"
+            },
+            {
+              "name": "contact_email",
+              "type": "str"
+            },
+            {
+              "name": "billing_currency",
+              "type": "Currency"
+            },
+            {
+              "name": "default_terms_days",
+              "type": "int"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-001",
+            "REQ-004"
+          ],
+          "description": null
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-004",
+        "REQ-026"
+      ],
+      "rationale": "Holds the client master data whose currency and terms only affect invoices created afterwards."
+    },
+    {
+      "id": "CLS-Invoice",
+      "name": "Invoice",
+      "kind": "class",
+      "layer": "domain",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "str"
+        },
+        {
+          "name": "number",
+          "type": "str"
+        },
+        {
+          "name": "client_id",
+          "type": "str"
+        },
+        {
+          "name": "currency",
+          "type": "Currency"
+        },
+        {
+          "name": "issue_date",
+          "type": "date"
+        },
+        {
+          "name": "due_date",
+          "type": "date"
+        },
+        {
+          "name": "terms_days",
+          "type": "int"
+        },
+        {
+          "name": "status",
+          "type": "InvoiceStatus"
+        },
+        {
+          "name": "notes",
+          "type": "str"
+        },
+        {
+          "name": "lines",
+          "type": "list[InvoiceLine]"
+        },
+        {
+          "name": "payments",
+          "type": "list[Payment]"
+        },
+        {
+          "name": "exchange_rate",
+          "type": "Decimal"
+        },
+        {
+          "name": "rate_effective_date",
+          "type": "date"
+        },
+        {
+          "name": "chf_value",
+          "type": "Money"
+        }
+      ],
+      "methods": [
+        {
+          "name": "add_line",
+          "params": [
+            {
+              "name": "quantity",
+              "type": "Decimal"
+            },
+            {
+              "name": "unit_price",
+              "type": "Money"
+            }
+          ],
+          "returns": "InvoiceLine",
+          "traces": [
+            "REQ-006"
+          ],
+          "description": null
+        },
+        {
+          "name": "update_line",
+          "params": [
+            {
+              "name": "line_id",
+              "type": "str"
+            },
+            {
+              "name": "quantity",
+              "type": "Decimal"
+            },
+            {
+              "name": "unit_price",
+              "type": "Money"
+            }
+          ],
+          "returns": "InvoiceLine",
+          "traces": [
+            "REQ-007"
+          ],
+          "description": null
+        },
+        {
+          "name": "remove_line",
+          "params": [
+            {
+              "name": "line_id",
+              "type": "str"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-007"
+          ],
+          "description": null
+        },
+        {
+          "name": "compute_total",
+          "params": [],
+          "returns": "Money",
+          "traces": [
+            "REQ-006"
+          ],
+          "description": null
+        },
+        {
+          "name": "issue",
+          "params": [
+            {
+              "name": "issue_date",
+              "type": "date"
+            },
+            {
+              "name": "terms_days",
+              "type": "int"
+            },
+            {
+              "name": "exchange_rate",
+              "type": "Decimal"
+            },
+            {
+              "name": "rate_effective_date",
+              "type": "date"
+            },
+            {
+              "name": "as_of_date",
+              "type": "date"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-008",
+            "REQ-009",
+            "REQ-011"
+          ],
+          "description": null
+        },
+        {
+          "name": "update_notes",
+          "params": [
+            {
+              "name": "notes",
+              "type": "str"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-007",
+            "REQ-026"
+          ],
+          "description": null
+        },
+        {
+          "name": "void",
+          "params": [],
+          "returns": "None",
+          "traces": [
+            "REQ-007"
+          ],
+          "description": null
+        },
+        {
+          "name": "record_payment",
+          "params": [
+            {
+              "name": "amount",
+              "type": "Money"
+            },
+            {
+              "name": "payment_date",
+              "type": "date"
+            },
+            {
+              "name": "as_of_date",
+              "type": "date"
+            }
+          ],
+          "returns": "Payment",
+          "traces": [
+            "REQ-014"
+          ],
+          "description": null
+        },
+        {
+          "name": "delete_payment",
+          "params": [
+            {
+              "name": "payment_id",
+              "type": "str"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-015"
+          ],
+          "description": null
+        },
+        {
+          "name": "derive_status",
+          "params": [],
+          "returns": "InvoiceStatus",
+          "traces": [
+            "REQ-015"
+          ],
+          "description": null
+        },
+        {
+          "name": "outstanding",
+          "params": [],
+          "returns": "Money",
+          "traces": [
+            "REQ-016"
+          ],
+          "description": null
+        },
+        {
+          "name": "outstanding_chf",
+          "params": [],
+          "returns": "Money",
+          "traces": [
+            "REQ-016"
+          ],
+          "description": null
+        },
+        {
+          "name": "days_overdue",
+          "params": [
+            {
+              "name": "as_of_date",
+              "type": "date"
+            }
+          ],
+          "returns": "int",
+          "traces": [
+            "REQ-017"
+          ],
+          "description": null
+        },
+        {
+          "name": "aging_bucket",
+          "params": [
+            {
+              "name": "as_of_date",
+              "type": "date"
+            }
+          ],
+          "returns": "AgingBucket",
+          "traces": [
+            "REQ-018"
+          ],
+          "description": null
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-004",
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-008",
+        "REQ-009",
+        "REQ-011",
+        "REQ-013",
+        "REQ-014",
+        "REQ-015",
+        "REQ-016",
+        "REQ-017",
+        "REQ-018",
+        "REQ-023",
+        "REQ-024",
+        "REQ-026"
+      ],
+      "rationale": "Aggregate root that owns its lines and payments and snapshots terms, due date, rate and CHF value at issue time."
+    },
+    {
+      "id": "CLS-InvoiceLine",
+      "name": "InvoiceLine",
+      "kind": "class",
+      "layer": "domain",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "str"
+        },
+        {
+          "name": "quantity",
+          "type": "Decimal"
+        },
+        {
+          "name": "unit_price",
+          "type": "Money"
+        },
+        {
+          "name": "line_total",
+          "type": "Money"
+        }
+      ],
+      "methods": [
+        {
+          "name": "compute_line_total",
+          "params": [],
+          "returns": "Money",
+          "traces": [
+            "REQ-006",
+            "REQ-024"
+          ],
+          "description": null
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-006",
+        "REQ-024"
+      ],
+      "rationale": "Stores the rounded line total so the invoice total is the sum of stored line totals."
+    },
+    {
+      "id": "CLS-Payment",
+      "name": "Payment",
+      "kind": "class",
+      "layer": "domain",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "str"
+        },
+        {
+          "name": "amount",
+          "type": "Money"
+        },
+        {
+          "name": "payment_date",
+          "type": "date"
+        }
+      ],
+      "methods": [
+        {
+          "name": "validate",
+          "params": [
+            {
+              "name": "invoice_issue_date",
+              "type": "date"
+            },
+            {
+              "name": "outstanding",
+              "type": "Money"
+            },
+            {
+              "name": "as_of_date",
+              "type": "date"
+            }
+          ],
+          "returns": "list[str]",
+          "traces": [
+            "REQ-014"
+          ],
+          "description": null
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-014",
+        "REQ-015"
+      ],
+      "rationale": "Payment entity that lives inside its invoice and is validated against the outstanding balance and date window."
+    },
+    {
+      "id": "CLS-InvoiceStatus",
+      "name": "InvoiceStatus",
+      "kind": "enum",
+      "layer": "domain",
+      "attributes": [],
+      "methods": [],
+      "values": [
+        "DRAFT",
+        "ISSUED",
+        "PARTIALLY_PAID",
+        "PAID",
+        "VOID"
+      ],
+      "traces": [
+        "REQ-015",
+        "REQ-023"
+      ],
+      "rationale": "Enumerates the derived invoice states so status is never stored independently of the payments."
+    },
+    {
+      "id": "CLS-ExchangeRate",
+      "name": "ExchangeRate",
+      "kind": "class",
+      "layer": "domain",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "str"
+        },
+        {
+          "name": "currency",
+          "type": "Currency"
+        },
+        {
+          "name": "rate",
+          "type": "Decimal"
+        },
+        {
+          "name": "effective_date",
+          "type": "date"
+        }
+      ],
+      "methods": [
+        {
+          "name": "validate",
+          "params": [],
+          "returns": "list[str]",
+          "traces": [
+            "REQ-010"
+          ],
+          "description": null
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-010",
+        "REQ-011",
+        "REQ-012"
+      ],
+      "rationale": "Manual CHF-per-unit rate with an effective date that invoices snapshot when issued."
+    },
+    {
+      "id": "CLS-AgingBucket",
+      "name": "AgingBucket",
+      "kind": "enum",
+      "layer": "domain",
+      "attributes": [],
+      "methods": [],
+      "values": [
+        "CURRENT",
+        "DAYS_1_30",
+        "DAYS_31_60",
+        "DAYS_61_90",
+        "OVER_90"
+      ],
+      "traces": [
+        "REQ-018"
+      ],
+      "rationale": "Defines the five aging buckets so each invoice lands in exactly one of them."
+    },
+    {
+      "id": "CLS-AgingRow",
+      "name": "AgingRow",
+      "kind": "class",
+      "layer": "domain",
+      "attributes": [
+        {
+          "name": "invoice_number",
+          "type": "str"
+        },
+        {
+          "name": "client_name",
+          "type": "str"
+        },
+        {
+          "name": "currency",
+          "type": "Currency"
+        },
+        {
+          "name": "outstanding",
+          "type": "Money"
+        },
+        {
+          "name": "outstanding_chf",
+          "type": "Money"
+        },
+        {
+          "name": "due_date",
+          "type": "date"
+        },
+        {
+          "name": "days_overdue",
+          "type": "int"
+        },
+        {
+          "name": "bucket",
+          "type": "AgingBucket"
+        }
+      ],
+      "methods": [],
+      "values": [],
+      "traces": [
+        "REQ-018",
+        "REQ-019"
+      ],
+      "rationale": "One report line carrying exactly the eight columns the CSV export must contain."
+    },
+    {
+      "id": "CLS-AgingReport",
+      "name": "AgingReport",
+      "kind": "class",
+      "layer": "domain",
+      "attributes": [
+        {
+          "name": "as_of_date",
+          "type": "date"
+        },
+        {
+          "name": "rows",
+          "type": "list[AgingRow]"
+        },
+        {
+          "name": "bucket_totals",
+          "type": "dict[AgingBucket, Money]"
+        }
+      ],
+      "methods": [
+        {
+          "name": "add_invoice",
+          "params": [
+            {
+              "name": "invoice",
+              "type": "Invoice"
+            },
+            {
+              "name": "client_name",
+              "type": "str"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-018"
+          ],
+          "description": null
+        },
+        {
+          "name": "total_for_bucket",
+          "params": [
+            {
+              "name": "bucket",
+              "type": "AgingBucket"
+            }
+          ],
+          "returns": "Money",
+          "traces": [
+            "REQ-019"
+          ],
+          "description": null
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-018",
+        "REQ-019"
+      ],
+      "rationale": "Collects the bucketed rows and their per-bucket CHF totals for display and CSV export."
+    },
+    {
+      "id": "CLS-DashboardSummary",
+      "name": "DashboardSummary",
+      "kind": "class",
+      "layer": "domain",
+      "attributes": [
+        {
+          "name": "as_of_date",
+          "type": "date"
+        },
+        {
+          "name": "total_receivables_chf",
+          "type": "Money"
+        },
+        {
+          "name": "overdue_chf",
+          "type": "Money"
+        },
+        {
+          "name": "overdue_by_currency",
+          "type": "dict[str, Money]"
+        },
+        {
+          "name": "receivables_by_client",
+          "type": "dict[str, Money]"
+        },
+        {
+          "name": "receivables_by_currency",
+          "type": "dict[str, Money]"
+        },
+        {
+          "name": "totals_by_currency",
+          "type": "dict[str, Money]"
+        }
+      ],
+      "methods": [],
+      "values": [],
+      "traces": [
+        "REQ-020"
+      ],
+      "rationale": "Carries the dashboard aggregates in CHF and in original currencies for one as-of date."
+    },
+    {
+      "id": "CLS-RateProvider",
+      "name": "RateProvider",
+      "kind": "interface",
+      "layer": "service",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "get_rate",
+          "params": [
+            {
+              "name": "currency",
+              "type": "Currency"
+            },
+            {
+              "name": "as_of_date",
+              "type": "date"
+            }
+          ],
+          "returns": "ExchangeRate",
+          "traces": [
+            "REQ-011"
+          ],
+          "description": null
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-011"
+      ],
+      "rationale": "Interface the invoice service depends on so rate lookup can be substituted in tests."
+    },
+    {
+      "id": "CLS-FxRateService",
+      "name": "FxRateService",
+      "kind": "class",
+      "layer": "service",
+      "attributes": [
+        {
+          "name": "exchange_rate_repository",
+          "type": "ExchangeRateRepository"
+        },
+        {
+          "name": "invoice_repository",
+          "type": "InvoiceRepository"
+        }
+      ],
+      "methods": [
+        {
+          "name": "get_rate",
+          "params": [
+            {
+              "name": "currency",
+              "type": "Currency"
+            },
+            {
+              "name": "as_of_date",
+              "type": "date"
+            }
+          ],
+          "returns": "ExchangeRate",
+          "traces": [
+            "REQ-011"
+          ],
+          "description": null
+        },
+        {
+          "name": "list_rates",
+          "params": [],
+          "returns": "list[ExchangeRate]",
+          "traces": [
+            "REQ-010"
+          ],
+          "description": null
+        },
+        {
+          "name": "create_rate",
+          "params": [
+            {
+              "name": "currency",
+              "type": "Currency"
+            },
+            {
+              "name": "rate",
+              "type": "Decimal"
+            },
+            {
+              "name": "effective_date",
+              "type": "date"
+            }
+          ],
+          "returns": "ExchangeRate",
+          "traces": [
+            "REQ-010"
+          ],
+          "description": null
+        },
+        {
+          "name": "update_rate",
+          "params": [
+            {
+              "name": "rate_id",
+              "type": "str"
+            },
+            {
+              "name": "rate",
+              "type": "Decimal"
+            },
+            {
+              "name": "effective_date",
+              "type": "date"
+            }
+          ],
+          "returns": "ExchangeRate",
+          "traces": [
+            "REQ-012"
+          ],
+          "description": null
+        },
+        {
+          "name": "delete_rate",
+          "params": [
+            {
+              "name": "rate_id",
+              "type": "str"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-012"
+          ],
+          "description": null
+        },
+        {
+          "name": "is_rate_in_use",
+          "params": [
+            {
+              "name": "currency",
+              "type": "Currency"
+            },
+            {
+              "name": "effective_date",
+              "type": "date"
+            }
+          ],
+          "returns": "bool",
+          "traces": [
+            "REQ-012"
+          ],
+          "description": null
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-010",
+        "REQ-011",
+        "REQ-012"
+      ],
+      "rationale": "The only RateProvider implementation the application uses, backed by ExchangeRateRepository, selecting the latest rate effective on or before the invoice date."
+    },
+    {
+      "id": "CLS-MockRateProvider",
+      "name": "MockRateProvider",
+      "kind": "class",
+      "layer": "service",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "get_rate",
+          "params": [
+            {
+              "name": "currency",
+              "type": "Currency"
+            },
+            {
+              "name": "as_of_date",
+              "type": "date"
+            }
+          ],
+          "returns": "ExchangeRate",
+          "traces": [
+            "REQ-011"
+          ],
+          "description": null
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-011"
+      ],
+      "rationale": "Test double used only by automated tests; the running application always uses FxRateService backed by ExchangeRateRepository as its RateProvider."
+    },
+    {
+      "id": "CLS-ClientService",
+      "name": "ClientService",
+      "kind": "class",
+      "layer": "service",
+      "attributes": [
+        {
+          "name": "client_repository",
+          "type": "ClientRepository"
+        },
+        {
+          "name": "invoice_repository",
+          "type": "InvoiceRepository"
+        }
+      ],
+      "methods": [
+        {
+          "name": "create_client",
+          "params": [
+            {
+              "name": "name",
+              "type": "str"
+            },
+            {
+              "name": "country",
+              "type": "str"
+            },
+            {
+              "name": "contact_email",
+              "type": "str"
+            },
+            {
+              "name": "billing_currency",
+              "type": "Currency"
+            },
+            {
+              "name": "default_terms_days",
+              "type": "int"
+            }
+          ],
+          "returns": "Client",
+          "traces": [
+            "REQ-001",
+            "REQ-002",
+            "REQ-026"
+          ],
+          "description": null
+        },
+        {
+          "name": "update_client",
+          "params": [
+            {
+              "name": "client_id",
+              "type": "str"
+            },
+            {
+              "name": "name",
+              "type": "str"
+            },
+            {
+              "name": "country",
+              "type": "str"
+            },
+            {
+              "name": "contact_email",
+              "type": "str"
+            },
+            {
+              "name": "billing_currency",
+              "type": "Currency"
+            },
+            {
+              "name": "default_terms_days",
+              "type": "int"
+            }
+          ],
+          "returns": "Client",
+          "traces": [
+            "REQ-001",
+            "REQ-004"
+          ],
+          "description": null
+        },
+        {
+          "name": "delete_client",
+          "params": [
+            {
+              "name": "client_id",
+              "type": "str"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-003"
+          ],
+          "description": null
+        },
+        {
+          "name": "list_clients",
+          "params": [],
+          "returns": "list[Client]",
+          "traces": [
+            "REQ-001"
+          ],
+          "description": null
+        },
+        {
+          "name": "get_client",
+          "params": [
+            {
+              "name": "client_id",
+              "type": "str"
+            }
+          ],
+          "returns": "Client",
+          "traces": [
+            "REQ-001"
+          ],
+          "description": null
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-026"
+      ],
+      "rationale": "Enforces client validation, case-insensitive name uniqueness and the no-invoices deletion rule."
+    },
+    {
+      "id": "CLS-InvoiceService",
+      "name": "InvoiceService",
+      "kind": "class",
+      "layer": "service",
+      "attributes": [
+        {
+          "name": "invoice_repository",
+          "type": "InvoiceRepository"
+        },
+        {
+          "name": "client_repository",
+          "type": "ClientRepository"
+        },
+        {
+          "name": "rate_provider",
+          "type": "RateProvider"
+        }
+      ],
+      "methods": [
+        {
+          "name": "create_draft",
+          "params": [
+            {
+              "name": "client_id",
+              "type": "str"
+            },
+            {
+              "name": "issue_date",
+              "type": "date"
+            },
+            {
+              "name": "as_of_date",
+              "type": "date"
+            }
+          ],
+          "returns": "Invoice",
+          "traces": [
+            "REQ-004",
+            "REQ-005",
+            "REQ-008"
+          ],
+          "description": null
+        },
+        {
+          "name": "get_invoice",
+          "params": [
+            {
+              "name": "invoice_id",
+              "type": "str"
+            }
+          ],
+          "returns": "Invoice",
+          "traces": [
+            "REQ-007"
+          ],
+          "description": null
+        },
+        {
+          "name": "add_line",
+          "params": [
+            {
+              "name": "invoice_id",
+              "type": "str"
+            },
+            {
+              "name": "quantity",
+              "type": "Decimal"
+            },
+            {
+              "name": "unit_price",
+              "type": "Money"
+            }
+          ],
+          "returns": "Invoice",
+          "traces": [
+            "REQ-006"
+          ],
+          "description": null
+        },
+        {
+          "name": "update_line",
+          "params": [
+            {
+              "name": "invoice_id",
+              "type": "str"
+            },
+            {
+              "name": "line_id",
+              "type": "str"
+            },
+            {
+              "name": "quantity",
+              "type": "Decimal"
+            },
+            {
+              "name": "unit_price",
+              "type": "Money"
+            }
+          ],
+          "returns": "Invoice",
+          "traces": [
+            "REQ-007"
+          ],
+          "description": null
+        },
+        {
+          "name": "remove_line",
+          "params": [
+            {
+              "name": "invoice_id",
+              "type": "str"
+            },
+            {
+              "name": "line_id",
+              "type": "str"
+            }
+          ],
+          "returns": "Invoice",
+          "traces": [
+            "REQ-007"
+          ],
+          "description": null
+        },
+        {
+          "name": "update_notes",
+          "params": [
+            {
+              "name": "invoice_id",
+              "type": "str"
+            },
+            {
+              "name": "notes",
+              "type": "str"
+            }
+          ],
+          "returns": "Invoice",
+          "traces": [
+            "REQ-007",
+            "REQ-026"
+          ],
+          "description": null
+        },
+        {
+          "name": "delete_draft",
+          "params": [
+            {
+              "name": "invoice_id",
+              "type": "str"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-005",
+            "REQ-007"
+          ],
+          "description": null
+        },
+        {
+          "name": "issue_invoice",
+          "params": [
+            {
+              "name": "invoice_id",
+              "type": "str"
+            },
+            {
+              "name": "issue_date",
+              "type": "date"
+            },
+            {
+              "name": "as_of_date",
+              "type": "date"
+            }
+          ],
+          "returns": "Invoice",
+          "traces": [
+            "REQ-004",
+            "REQ-008",
+            "REQ-009",
+            "REQ-011"
+          ],
+          "description": null
+        },
+        {
+          "name": "void_invoice",
+          "params": [
+            {
+              "name": "invoice_id",
+              "type": "str"
+            }
+          ],
+          "returns": "Invoice",
+          "traces": [
+            "REQ-007",
+            "REQ-023"
+          ],
+          "description": null
+        },
+        {
+          "name": "list_invoices",
+          "params": [
+            {
+              "name": "search",
+              "type": "str"
+            }
+          ],
+          "returns": "list[Invoice]",
+          "traces": [
+            "REQ-022"
+          ],
+          "description": null
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-004",
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-008",
+        "REQ-009",
+        "REQ-011",
+        "REQ-022",
+        "REQ-023",
+        "REQ-026"
+      ],
+      "rationale": "Coordinates draft editing, numbering, issuing with rate and terms snapshots, voiding and list search."
+    },
+    {
+      "id": "CLS-PaymentService",
+      "name": "PaymentService",
+      "kind": "class",
+      "layer": "service",
+      "attributes": [
+        {
+          "name": "invoice_repository",
+          "type": "InvoiceRepository"
+        }
+      ],
+      "methods": [
+        {
+          "name": "record_payment",
+          "params": [
+            {
+              "name": "invoice_id",
+              "type": "str"
+            },
+            {
+              "name": "amount",
+              "type": "Money"
+            },
+            {
+              "name": "currency",
+              "type": "Currency"
+            },
+            {
+              "name": "payment_date",
+              "type": "date"
+            },
+            {
+              "name": "as_of_date",
+              "type": "date"
+            }
+          ],
+          "returns": "Payment",
+          "traces": [
+            "REQ-014"
+          ],
+          "description": null
+        },
+        {
+          "name": "delete_payment",
+          "params": [
+            {
+              "name": "invoice_id",
+              "type": "str"
+            },
+            {
+              "name": "payment_id",
+              "type": "str"
+            }
+          ],
+          "returns": "Invoice",
+          "traces": [
+            "REQ-015"
+          ],
+          "description": null
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-014",
+        "REQ-015",
+        "REQ-016"
+      ],
+      "rationale": "Works through InvoiceRepository so payments are always saved as part of their invoice aggregate."
+    },
+    {
+      "id": "CLS-AgingService",
+      "name": "AgingService",
+      "kind": "class",
+      "layer": "service",
+      "attributes": [
+        {
+          "name": "invoice_repository",
+          "type": "InvoiceRepository"
+        },
+        {
+          "name": "client_repository",
+          "type": "ClientRepository"
+        }
+      ],
+      "methods": [
+        {
+          "name": "list_overdue",
+          "params": [
+            {
+              "name": "as_of_date",
+              "type": "date"
+            }
+          ],
+          "returns": "list[Invoice]",
+          "traces": [
+            "REQ-017"
+          ],
+          "description": null
+        },
+        {
+          "name": "build_aging_report",
+          "params": [
+            {
+              "name": "as_of_date",
+              "type": "date"
+            }
+          ],
+          "returns": "AgingReport",
+          "traces": [
+            "REQ-018"
+          ],
+          "description": null
+        },
+        {
+          "name": "export_csv",
+          "params": [
+            {
+              "name": "as_of_date",
+              "type": "date"
+            }
+          ],
+          "returns": "str",
+          "traces": [
+            "REQ-019"
+          ],
+          "description": null
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-017",
+        "REQ-018",
+        "REQ-019"
+      ],
+      "rationale": "Builds the overdue list, the bucketed aging report and its CSV text for a chosen as-of date."
+    },
+    {
+      "id": "CLS-DashboardService",
+      "name": "DashboardService",
+      "kind": "class",
+      "layer": "service",
+      "attributes": [
+        {
+          "name": "invoice_repository",
+          "type": "InvoiceRepository"
+        }
+      ],
+      "methods": [
+        {
+          "name": "build_dashboard",
+          "params": [
+            {
+              "name": "as_of_date",
+              "type": "date"
+            }
+          ],
+          "returns": "DashboardSummary",
+          "traces": [
+            "REQ-020"
+          ],
+          "description": null
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-020"
+      ],
+      "rationale": "Aggregates receivables and overdue amounts in CHF and per currency for the same as-of date as the aging report."
+    },
+    {
+      "id": "CLS-ClientRepository",
+      "name": "ClientRepository",
+      "kind": "class",
+      "layer": "repository",
+      "attributes": [
+        {
+          "name": "json_store",
+          "type": "JsonStore"
+        }
+      ],
+      "methods": [
+        {
+          "name": "save",
+          "params": [
+            {
+              "name": "client",
+              "type": "Client"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-001",
+            "REQ-021"
+          ],
+          "description": null
+        },
+        {
+          "name": "get",
+          "params": [
+            {
+              "name": "client_id",
+              "type": "str"
+            }
+          ],
+          "returns": "Client",
+          "traces": [
+            "REQ-001"
+          ],
+          "description": null
+        },
+        {
+          "name": "list_all",
+          "params": [],
+          "returns": "list[Client]",
+          "traces": [
+            "REQ-001"
+          ],
+          "description": null
+        },
+        {
+          "name": "delete",
+          "params": [
+            {
+              "name": "client_id",
+              "type": "str"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-003"
+          ],
+          "description": null
+        },
+        {
+          "name": "exists_by_name",
+          "params": [
+            {
+              "name": "name",
+              "type": "str"
+            },
+            {
+              "name": "exclude_id",
+              "type": "str"
+            }
+          ],
+          "returns": "bool",
+          "traces": [
+            "REQ-002"
+          ],
+          "description": null
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-021"
+      ],
+      "rationale": "Persists and queries clients, including the case-insensitive duplicate-name check."
+    },
+    {
+      "id": "CLS-InvoiceRepository",
+      "name": "InvoiceRepository",
+      "kind": "class",
+      "layer": "repository",
+      "attributes": [
+        {
+          "name": "json_store",
+          "type": "JsonStore"
+        }
+      ],
+      "methods": [
+        {
+          "name": "save",
+          "params": [
+            {
+              "name": "invoice",
+              "type": "Invoice"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-006",
+            "REQ-021"
+          ],
+          "description": null
+        },
+        {
+          "name": "get",
+          "params": [
+            {
+              "name": "invoice_id",
+              "type": "str"
+            }
+          ],
+          "returns": "Invoice",
+          "traces": [
+            "REQ-007"
+          ],
+          "description": null
+        },
+        {
+          "name": "list_all",
+          "params": [],
+          "returns": "list[Invoice]",
+          "traces": [
+            "REQ-022"
+          ],
+          "description": null
+        },
+        {
+          "name": "list_by_client",
+          "params": [
+            {
+              "name": "client_id",
+              "type": "str"
+            }
+          ],
+          "returns": "list[Invoice]",
+          "traces": [
+            "REQ-003"
+          ],
+          "description": null
+        },
+        {
+          "name": "delete",
+          "params": [
+            {
+              "name": "invoice_id",
+              "type": "str"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-007"
+          ],
+          "description": null
+        },
+        {
+          "name": "next_invoice_number",
+          "params": [],
+          "returns": "str",
+          "traces": [
+            "REQ-005"
+          ],
+          "description": null
+        },
+        {
+          "name": "count_issued_using_rate",
+          "params": [
+            {
+              "name": "currency",
+              "type": "Currency"
+            },
+            {
+              "name": "effective_date",
+              "type": "date"
+            }
+          ],
+          "returns": "int",
+          "traces": [
+            "REQ-012"
+          ],
+          "description": null
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-003",
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-012",
+        "REQ-021",
+        "REQ-022"
+      ],
+      "rationale": "Saves whole invoices with their lines and payments and hands out never-reused invoice numbers."
+    },
+    {
+      "id": "CLS-ExchangeRateRepository",
+      "name": "ExchangeRateRepository",
+      "kind": "class",
+      "layer": "repository",
+      "attributes": [
+        {
+          "name": "json_store",
+          "type": "JsonStore"
+        }
+      ],
+      "methods": [
+        {
+          "name": "save",
+          "params": [
+            {
+              "name": "rate",
+              "type": "ExchangeRate"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-010",
+            "REQ-021"
+          ],
+          "description": null
+        },
+        {
+          "name": "get",
+          "params": [
+            {
+              "name": "rate_id",
+              "type": "str"
+            }
+          ],
+          "returns": "ExchangeRate",
+          "traces": [
+            "REQ-012"
+          ],
+          "description": null
+        },
+        {
+          "name": "list_all",
+          "params": [],
+          "returns": "list[ExchangeRate]",
+          "traces": [
+            "REQ-010"
+          ],
+          "description": null
+        },
+        {
+          "name": "delete",
+          "params": [
+            {
+              "name": "rate_id",
+              "type": "str"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-012"
+          ],
+          "description": null
+        },
+        {
+          "name": "find_latest_on_or_before",
+          "params": [
+            {
+              "name": "currency",
+              "type": "Currency"
+            },
+            {
+              "name": "as_of_date",
+              "type": "date"
+            }
+          ],
+          "returns": "ExchangeRate",
+          "traces": [
+            "REQ-011"
+          ],
+          "description": null
+        },
+        {
+          "name": "exists",
+          "params": [
+            {
+              "name": "currency",
+              "type": "Currency"
+            },
+            {
+              "name": "effective_date",
+              "type": "date"
+            },
+            {
+              "name": "exclude_id",
+              "type": "str"
+            }
+          ],
+          "returns": "bool",
+          "traces": [
+            "REQ-010"
+          ],
+          "description": null
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-010",
+        "REQ-011",
+        "REQ-012",
+        "REQ-021"
+      ],
+      "rationale": "Stores manual rates and resolves the latest rate effective on or before a given date."
+    },
+    {
+      "id": "CLS-JsonStore",
+      "name": "JsonStore",
+      "kind": "class",
+      "layer": "repository",
+      "attributes": [
+        {
+          "name": "path",
+          "type": "str"
+        }
+      ],
+      "methods": [
+        {
+          "name": "load",
+          "params": [],
+          "returns": "dict",
+          "traces": [
+            "REQ-021"
+          ],
+          "description": null
+        },
+        {
+          "name": "save",
+          "params": [
+            {
+              "name": "data",
+              "type": "dict"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-021"
+          ],
+          "description": null
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-021"
+      ],
+      "rationale": "Writes the single local JSON file atomically so an interrupted save leaves the previous complete file intact."
+    },
+    {
+      "id": "CLS-ClientView",
+      "name": "ClientView",
+      "kind": "class",
+      "layer": "ui",
+      "attributes": [
+        {
+          "name": "client_service",
+          "type": "ClientService"
+        }
+      ],
+      "methods": [
+        {
+          "name": "render_client_list",
+          "params": [],
+          "returns": "None",
+          "traces": [
+            "REQ-001"
+          ],
+          "description": null
+        },
+        {
+          "name": "submit_client",
+          "params": [
+            {
+              "name": "name",
+              "type": "str"
+            },
+            {
+              "name": "country",
+              "type": "str"
+            },
+            {
+              "name": "contact_email",
+              "type": "str"
+            },
+            {
+              "name": "billing_currency",
+              "type": "Currency"
+            },
+            {
+              "name": "default_terms_days",
+              "type": "int"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-001",
+            "REQ-002",
+            "REQ-026"
+          ],
+          "description": null
+        },
+        {
+          "name": "delete_client",
+          "params": [
+            {
+              "name": "client_id",
+              "type": "str"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-003"
+          ],
+          "description": null
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-026"
+      ],
+      "rationale": "Client screen that collects validated client input and shows the resulting client list."
+    },
+    {
+      "id": "CLS-InvoiceView",
+      "name": "InvoiceView",
+      "kind": "class",
+      "layer": "ui",
+      "attributes": [
+        {
+          "name": "invoice_service",
+          "type": "InvoiceService"
+        }
+      ],
+      "methods": [
+        {
+          "name": "render_invoice_list",
+          "params": [
+            {
+              "name": "search",
+              "type": "str"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-022"
+          ],
+          "description": null
+        },
+        {
+          "name": "submit_draft",
+          "params": [
+            {
+              "name": "client_id",
+              "type": "str"
+            },
+            {
+              "name": "issue_date",
+              "type": "date"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-005",
+            "REQ-008"
+          ],
+          "description": null
+        },
+        {
+          "name": "submit_line",
+          "params": [
+            {
+              "name": "invoice_id",
+              "type": "str"
+            },
+            {
+              "name": "quantity",
+              "type": "Decimal"
+            },
+            {
+              "name": "unit_price",
+              "type": "Money"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-006"
+          ],
+          "description": null
+        },
+        {
+          "name": "submit_line_update",
+          "params": [
+            {
+              "name": "invoice_id",
+              "type": "str"
+            },
+            {
+              "name": "line_id",
+              "type": "str"
+            },
+            {
+              "name": "quantity",
+              "type": "Decimal"
+            },
+            {
+              "name": "unit_price",
+              "type": "Money"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-007"
+          ],
+          "description": null
+        },
+        {
+          "name": "submit_issue",
+          "params": [
+            {
+              "name": "invoice_id",
+              "type": "str"
+            },
+            {
+              "name": "issue_date",
+              "type": "date"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-008",
+            "REQ-009"
+          ],
+          "description": null
+        },
+        {
+          "name": "submit_notes",
+          "params": [
+            {
+              "name": "invoice_id",
+              "type": "str"
+            },
+            {
+              "name": "notes",
+              "type": "str"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-007",
+            "REQ-026"
+          ],
+          "description": null
+        },
+        {
+          "name": "submit_void",
+          "params": [
+            {
+              "name": "invoice_id",
+              "type": "str"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-007",
+            "REQ-023"
+          ],
+          "description": null
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-008",
+        "REQ-009",
+        "REQ-022",
+        "REQ-023",
+        "REQ-026"
+      ],
+      "rationale": "Invoice screen for drafts, lines, notes, issuing, voiding and the searchable newest-first list."
+    },
+    {
+      "id": "CLS-PaymentView",
+      "name": "PaymentView",
+      "kind": "class",
+      "layer": "ui",
+      "attributes": [
+        {
+          "name": "payment_service",
+          "type": "PaymentService"
+        }
+      ],
+      "methods": [
+        {
+          "name": "submit_payment",
+          "params": [
+            {
+              "name": "invoice_id",
+              "type": "str"
+            },
+            {
+              "name": "amount",
+              "type": "Money"
+            },
+            {
+              "name": "payment_date",
+              "type": "date"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-014"
+          ],
+          "description": null
+        },
+        {
+          "name": "delete_payment",
+          "params": [
+            {
+              "name": "invoice_id",
+              "type": "str"
+            },
+            {
+              "name": "payment_id",
+              "type": "str"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-015"
+          ],
+          "description": null
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-014",
+        "REQ-015",
+        "REQ-016"
+      ],
+      "rationale": "Payment screen that offers recording and deletion only, never editing, and shows outstanding balances."
+    },
+    {
+      "id": "CLS-RateView",
+      "name": "RateView",
+      "kind": "class",
+      "layer": "ui",
+      "attributes": [
+        {
+          "name": "fx_rate_service",
+          "type": "FxRateService"
+        }
+      ],
+      "methods": [
+        {
+          "name": "render_rate_list",
+          "params": [],
+          "returns": "None",
+          "traces": [
+            "REQ-010"
+          ],
+          "description": null
+        },
+        {
+          "name": "submit_rate",
+          "params": [
+            {
+              "name": "currency",
+              "type": "Currency"
+            },
+            {
+              "name": "rate",
+              "type": "Decimal"
+            },
+            {
+              "name": "effective_date",
+              "type": "date"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-010"
+          ],
+          "description": null
+        },
+        {
+          "name": "delete_rate",
+          "params": [
+            {
+              "name": "rate_id",
+              "type": "str"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-012"
+          ],
+          "description": null
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-010",
+        "REQ-012"
+      ],
+      "rationale": "Exchange-rate screen for maintaining manual CHF-per-unit rates with effective dates."
+    },
+    {
+      "id": "CLS-ReportView",
+      "name": "ReportView",
+      "kind": "class",
+      "layer": "ui",
+      "attributes": [
+        {
+          "name": "aging_service",
+          "type": "AgingService"
+        },
+        {
+          "name": "dashboard_service",
+          "type": "DashboardService"
+        }
+      ],
+      "methods": [
+        {
+          "name": "render_overdue",
+          "params": [
+            {
+              "name": "as_of_date",
+              "type": "date"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-017"
+          ],
+          "description": null
+        },
+        {
+          "name": "render_aging",
+          "params": [
+            {
+              "name": "as_of_date",
+              "type": "date"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-018"
+          ],
+          "description": null
+        },
+        {
+          "name": "download_csv",
+          "params": [
+            {
+              "name": "as_of_date",
+              "type": "date"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-019"
+          ],
+          "description": null
+        },
+        {
+          "name": "render_dashboard",
+          "params": [
+            {
+              "name": "as_of_date",
+              "type": "date"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-020"
+          ],
+          "description": null
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-017",
+        "REQ-018",
+        "REQ-019",
+        "REQ-020"
+      ],
+      "rationale": "Reporting screen that shares one as-of date across the overdue list, aging report, CSV download and dashboard."
+    },
+    {
+      "id": "CLS-AppShell",
+      "name": "AppShell",
+      "kind": "class",
+      "layer": "ui",
+      "attributes": [
+        {
+          "name": "json_store",
+          "type": "JsonStore"
+        },
+        {
+          "name": "client_repository",
+          "type": "ClientRepository"
+        },
+        {
+          "name": "invoice_repository",
+          "type": "InvoiceRepository"
+        },
+        {
+          "name": "exchange_rate_repository",
+          "type": "ExchangeRateRepository"
+        },
+        {
+          "name": "client_service",
+          "type": "ClientService"
+        },
+        {
+          "name": "invoice_service",
+          "type": "InvoiceService"
+        },
+        {
+          "name": "payment_service",
+          "type": "PaymentService"
+        },
+        {
+          "name": "fx_rate_service",
+          "type": "FxRateService"
+        },
+        {
+          "name": "aging_service",
+          "type": "AgingService"
+        },
+        {
+          "name": "dashboard_service",
+          "type": "DashboardService"
+        },
+        {
+          "name": "client_view",
+          "type": "ClientView"
+        },
+        {
+          "name": "invoice_view",
+          "type": "InvoiceView"
+        },
+        {
+          "name": "payment_view",
+          "type": "PaymentView"
+        },
+        {
+          "name": "rate_view",
+          "type": "RateView"
+        },
+        {
+          "name": "report_view",
+          "type": "ReportView"
+        },
+        {
+          "name": "as_of_date",
+          "type": "date"
+        }
+      ],
+      "methods": [
+        {
+          "name": "run",
+          "params": [],
+          "returns": "None",
+          "traces": [
+            "REQ-020",
+            "REQ-027"
+          ],
+          "description": "Entry point: wires JsonStore, the three repositories, the services (FxRateService as RateProvider) and the five views, then shows the sidebar navigation with the as-of date chosen once (default today) and passed to every page."
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-020",
+        "REQ-021",
+        "REQ-027"
+      ],
+      "rationale": "Single entry point that builds the whole object graph and owns the one sidebar as-of date shared by every page, so no login or per-page date is needed."
+    }
+  ],
+  "relations": [
+    {
+      "from": "CLS-ClientService",
+      "to": "CLS-ClientRepository",
+      "kind": "association",
+      "label": "client_repository",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-ClientService",
+      "to": "CLS-InvoiceRepository",
+      "kind": "association",
+      "label": "invoice_repository",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-InvoiceService",
+      "to": "CLS-InvoiceRepository",
+      "kind": "association",
+      "label": "invoice_repository",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-InvoiceService",
+      "to": "CLS-ClientRepository",
+      "kind": "association",
+      "label": "client_repository",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-InvoiceService",
+      "to": "CLS-RateProvider",
+      "kind": "association",
+      "label": "rate_provider",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-PaymentService",
+      "to": "CLS-InvoiceRepository",
+      "kind": "association",
+      "label": "invoice_repository",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-FxRateService",
+      "to": "CLS-ExchangeRateRepository",
+      "kind": "association",
+      "label": "exchange_rate_repository",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-FxRateService",
+      "to": "CLS-InvoiceRepository",
+      "kind": "association",
+      "label": "invoice_repository",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-AgingService",
+      "to": "CLS-InvoiceRepository",
+      "kind": "association",
+      "label": "invoice_repository",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-AgingService",
+      "to": "CLS-ClientRepository",
+      "kind": "association",
+      "label": "client_repository",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-DashboardService",
+      "to": "CLS-InvoiceRepository",
+      "kind": "association",
+      "label": "invoice_repository",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-ClientRepository",
+      "to": "CLS-JsonStore",
+      "kind": "association",
+      "label": "json_store",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-InvoiceRepository",
+      "to": "CLS-JsonStore",
+      "kind": "association",
+      "label": "json_store",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-ExchangeRateRepository",
+      "to": "CLS-JsonStore",
+      "kind": "association",
+      "label": "json_store",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-ClientView",
+      "to": "CLS-ClientService",
+      "kind": "association",
+      "label": "client_service",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-InvoiceView",
+      "to": "CLS-InvoiceService",
+      "kind": "association",
+      "label": "invoice_service",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-PaymentView",
+      "to": "CLS-PaymentService",
+      "kind": "association",
+      "label": "payment_service",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-RateView",
+      "to": "CLS-FxRateService",
+      "kind": "association",
+      "label": "fx_rate_service",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-ReportView",
+      "to": "CLS-AgingService",
+      "kind": "association",
+      "label": "aging_service",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-ReportView",
+      "to": "CLS-DashboardService",
+      "kind": "association",
+      "label": "dashboard_service",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-Invoice",
+      "to": "CLS-InvoiceLine",
+      "kind": "composition",
+      "label": "lines",
+      "source_multiplicity": "1",
+      "target_multiplicity": "*"
+    },
+    {
+      "from": "CLS-Invoice",
+      "to": "CLS-Payment",
+      "kind": "composition",
+      "label": "payments",
+      "source_multiplicity": "1",
+      "target_multiplicity": "*"
+    },
+    {
+      "from": "CLS-Invoice",
+      "to": "CLS-Money",
+      "kind": "association",
+      "label": "chf_value",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-Invoice",
+      "to": "CLS-Currency",
+      "kind": "association",
+      "label": "currency",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-Invoice",
+      "to": "CLS-InvoiceStatus",
+      "kind": "association",
+      "label": "status",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-Invoice",
+      "to": "CLS-AgingBucket",
+      "kind": "dependency",
+      "label": "aging_bucket",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-InvoiceLine",
+      "to": "CLS-Money",
+      "kind": "association",
+      "label": "unit_price",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-Payment",
+      "to": "CLS-Money",
+      "kind": "association",
+      "label": "amount",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-Client",
+      "to": "CLS-Currency",
+      "kind": "association",
+      "label": "billing_currency",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-ExchangeRate",
+      "to": "CLS-Currency",
+      "kind": "association",
+      "label": "currency",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-AgingRow",
+      "to": "CLS-Money",
+      "kind": "association",
+      "label": "outstanding",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-AgingRow",
+      "to": "CLS-AgingBucket",
+      "kind": "association",
+      "label": "bucket",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-AgingRow",
+      "to": "CLS-Currency",
+      "kind": "association",
+      "label": "currency",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-AgingReport",
+      "to": "CLS-AgingRow",
+      "kind": "composition",
+      "label": "rows",
+      "source_multiplicity": "1",
+      "target_multiplicity": "*"
+    },
+    {
+      "from": "CLS-AgingReport",
+      "to": "CLS-AgingBucket",
+      "kind": "association",
+      "label": "bucket_totals",
+      "source_multiplicity": "1",
+      "target_multiplicity": "*"
+    },
+    {
+      "from": "CLS-DashboardSummary",
+      "to": "CLS-Money",
+      "kind": "association",
+      "label": "total_receivables_chf",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-FxRateService",
+      "to": "CLS-RateProvider",
+      "kind": "realization",
+      "label": null,
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-MockRateProvider",
+      "to": "CLS-RateProvider",
+      "kind": "realization",
+      "label": null,
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-InvoiceService",
+      "to": "CLS-Invoice",
+      "kind": "dependency",
+      "label": "works on",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-PaymentService",
+      "to": "CLS-Invoice",
+      "kind": "dependency",
+      "label": "works on",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-ClientService",
+      "to": "CLS-Client",
+      "kind": "dependency",
+      "label": "works on",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-FxRateService",
+      "to": "CLS-ExchangeRate",
+      "kind": "dependency",
+      "label": "works on",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-AgingService",
+      "to": "CLS-AgingReport",
+      "kind": "dependency",
+      "label": "creates",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-DashboardService",
+      "to": "CLS-DashboardSummary",
+      "kind": "dependency",
+      "label": "creates",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-PaymentService",
+      "to": "CLS-Payment",
+      "kind": "dependency",
+      "label": "creates",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-AppShell",
+      "to": "CLS-JsonStore",
+      "kind": "association",
+      "label": "json_store",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-AppShell",
+      "to": "CLS-ClientRepository",
+      "kind": "association",
+      "label": "client_repository",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-AppShell",
+      "to": "CLS-InvoiceRepository",
+      "kind": "association",
+      "label": "invoice_repository",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-AppShell",
+      "to": "CLS-ExchangeRateRepository",
+      "kind": "association",
+      "label": "exchange_rate_repository",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-AppShell",
+      "to": "CLS-ClientService",
+      "kind": "association",
+      "label": "client_service",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-AppShell",
+      "to": "CLS-InvoiceService",
+      "kind": "association",
+      "label": "invoice_service",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-AppShell",
+      "to": "CLS-PaymentService",
+      "kind": "association",
+      "label": "payment_service",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-AppShell",
+      "to": "CLS-FxRateService",
+      "kind": "association",
+      "label": "fx_rate_service",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-AppShell",
+      "to": "CLS-AgingService",
+      "kind": "association",
+      "label": "aging_service",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-AppShell",
+      "to": "CLS-DashboardService",
+      "kind": "association",
+      "label": "dashboard_service",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-AppShell",
+      "to": "CLS-ClientView",
+      "kind": "association",
+      "label": "client_view",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-AppShell",
+      "to": "CLS-InvoiceView",
+      "kind": "association",
+      "label": "invoice_view",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-AppShell",
+      "to": "CLS-PaymentView",
+      "kind": "association",
+      "label": "payment_view",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-AppShell",
+      "to": "CLS-RateView",
+      "kind": "association",
+      "label": "rate_view",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-AppShell",
+      "to": "CLS-ReportView",
+      "kind": "association",
+      "label": "report_view",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-Client",
+      "to": "CLS-ValidationError",
+      "kind": "dependency",
+      "label": "raises",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-Invoice",
+      "to": "CLS-ValidationError",
+      "kind": "dependency",
+      "label": "raises",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-Payment",
+      "to": "CLS-ValidationError",
+      "kind": "dependency",
+      "label": "raises",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-ExchangeRate",
+      "to": "CLS-ValidationError",
+      "kind": "dependency",
+      "label": "raises",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-ClientService",
+      "to": "CLS-ValidationError",
+      "kind": "dependency",
+      "label": "raises",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-InvoiceService",
+      "to": "CLS-ValidationError",
+      "kind": "dependency",
+      "label": "raises",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-PaymentService",
+      "to": "CLS-ValidationError",
+      "kind": "dependency",
+      "label": "raises",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-FxRateService",
+      "to": "CLS-ValidationError",
+      "kind": "dependency",
+      "label": "raises",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-ClientView",
+      "to": "CLS-ValidationError",
+      "kind": "dependency",
+      "label": "catches",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-InvoiceView",
+      "to": "CLS-ValidationError",
+      "kind": "dependency",
+      "label": "catches",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-PaymentView",
+      "to": "CLS-ValidationError",
+      "kind": "dependency",
+      "label": "catches",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-RateView",
+      "to": "CLS-ValidationError",
+      "kind": "dependency",
+      "label": "catches",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-ReportView",
+      "to": "CLS-ValidationError",
+      "kind": "dependency",
+      "label": "catches",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    }
+  ],
+  "components": [
+    {
+      "id": "CMP-StreamlitUI",
+      "name": "Streamlit UI",
+      "description": "Screens for clients, invoices, payments, rates and reports.",
+      "depends_on": [
+        "CMP-Services"
+      ]
+    },
+    {
+      "id": "CMP-Services",
+      "name": "Service layer",
+      "description": "Client, invoice, payment, FX, aging and dashboard services.",
+      "depends_on": [
+        "CMP-Repositories",
+        "CMP-Domain"
+      ]
+    },
+    {
+      "id": "CMP-Repositories",
+      "name": "Repository layer",
+      "description": "Client, invoice and exchange-rate repositories.",
+      "depends_on": [
+        "CMP-Persistence",
+        "CMP-Domain"
+      ]
+    },
+    {
+      "id": "CMP-Persistence",
+      "name": "JSON persistence",
+      "description": "Atomic single-file JSON store.",
+      "depends_on": []
+    },
+    {
+      "id": "CMP-Domain",
+      "name": "Domain model",
+      "description": "Money, Client, Invoice, InvoiceLine, Payment, ExchangeRate and report value objects.",
+      "depends_on": []
+    }
+  ],
+  "deployment": [
+    {
+      "id": "NODE-Laptop",
+      "name": "Local laptop",
+      "runs": [
+        "CMP-StreamlitUI",
+        "CMP-Services",
+        "CMP-Repositories",
+        "CMP-Persistence",
+        "CMP-Domain"
+      ]
+    }
+  ],
+  "behavior": [
+    {
+      "id": "SEQ-UC-01",
+      "kind": "sequence",
+      "use_case": "UC-01",
+      "file": "design/behavior/seq_uc01.puml",
+      "traces": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-026"
+      ]
+    },
+    {
+      "id": "SEQ-UC-02",
+      "kind": "sequence",
+      "use_case": "UC-02",
+      "file": "design/behavior/seq_uc02.puml",
+      "traces": [
+        "REQ-003"
+      ]
+    },
+    {
+      "id": "SEQ-UC-03",
+      "kind": "sequence",
+      "use_case": "UC-03",
+      "file": "design/behavior/seq_uc03.puml",
+      "traces": [
+        "REQ-005",
+        "REQ-006",
+        "REQ-007"
+      ]
+    },
+    {
+      "id": "SEQ-UC-04",
+      "kind": "sequence",
+      "use_case": "UC-04",
+      "file": "design/behavior/seq_uc04.puml",
+      "traces": [
+        "REQ-004",
+        "REQ-008",
+        "REQ-009",
+        "REQ-011"
+      ]
+    },
+    {
+      "id": "SEQ-UC-05",
+      "kind": "sequence",
+      "use_case": "UC-05",
+      "file": "design/behavior/seq_uc05.puml",
+      "traces": [
+        "REQ-007",
+        "REQ-023"
+      ]
+    },
+    {
+      "id": "SEQ-UC-06",
+      "kind": "sequence",
+      "use_case": "UC-06",
+      "file": "design/behavior/seq_uc06.puml",
+      "traces": [
+        "REQ-010",
+        "REQ-012"
+      ]
+    },
+    {
+      "id": "SEQ-UC-07",
+      "kind": "sequence",
+      "use_case": "UC-07",
+      "file": "design/behavior/seq_uc07.puml",
+      "traces": [
+        "REQ-014",
+        "REQ-015",
+        "REQ-016"
+      ]
+    },
+    {
+      "id": "SEQ-UC-08",
+      "kind": "sequence",
+      "use_case": "UC-08",
+      "file": "design/behavior/seq_uc08.puml",
+      "traces": [
+        "REQ-017"
+      ]
+    },
+    {
+      "id": "SEQ-UC-09",
+      "kind": "sequence",
+      "use_case": "UC-09",
+      "file": "design/behavior/seq_uc09.puml",
+      "traces": [
+        "REQ-018",
+        "REQ-019"
+      ]
+    },
+    {
+      "id": "SEQ-UC-10",
+      "kind": "sequence",
+      "use_case": "UC-10",
+      "file": "design/behavior/seq_uc10.puml",
+      "traces": [
+        "REQ-020"
+      ]
+    }
+  ]
+}

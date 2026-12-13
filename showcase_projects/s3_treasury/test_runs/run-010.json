@@ -1,0 +1,731 @@
+{
+  "id": "run-010",
+  "started_at": "2026-12-07T20:50:56+00:00",
+  "source": "approved",
+  "tests_version": 4,
+  "code_version": 4,
+  "files": [
+    "tests/test_req001_bank_accounts.py",
+    "tests/test_req002_ar_import.py",
+    "tests/test_req003_scheduled_flows.py",
+    "tests/test_req004_validation.py",
+    "tests/test_req005_fx_provider.py",
+    "tests/test_req006_fx_conversion.py",
+    "tests/test_req007_stale_balance.py",
+    "tests/test_req008_forecast_daily_series.py",
+    "tests/test_req009_ar_scenarios.py",
+    "tests/test_req010_forecast_summary.py",
+    "tests/test_req011_sqlite_persistence.py",
+    "tests/test_req012_deterministic_forecast.py",
+    "tests/test_req013_decimal_arithmetic.py",
+    "tests/test_req014_single_user_scope.py",
+    "tests/test_req015_cash_position_overview.py",
+    "tests/test_req016_dashboard_sections.py",
+    "tests/test_smoke_app.py"
+  ],
+  "status": "passed",
+  "exit_code": 0,
+  "duration": 1.42,
+  "cases": [
+    {
+      "nodeid": "tests/test_req001_bank_accounts.py::test_create_account_appears_in_list",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-001"
+      ],
+      "duration": 0.011,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req001_bank_accounts.py::test_edit_account_balance_leaves_scheduled_flow_unchanged",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-001"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req001_bank_accounts.py::test_delete_account",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-001"
+      ],
+      "duration": 0.004,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req001_bank_accounts.py::test_seq_uc01_manage_bank_accounts",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-001"
+      ],
+      "duration": 0.006,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req002_ar_import.py::test_import_two_valid_rows",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-002"
+      ],
+      "duration": 0.004,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req002_ar_import.py::test_import_rejects_row_with_more_than_two_decimals",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-002"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req002_ar_import.py::test_seq_uc02_import_ar_schedule_csv",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-002"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req003_scheduled_flows.py::test_record_inflow",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-003"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req003_scheduled_flows.py::test_record_flow_rejects_invalid_date",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-003"
+      ],
+      "duration": 0.004,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req003_scheduled_flows.py::test_seq_uc03_record_scheduled_flows",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-003"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req004_validation.py::test_parse_amount_rejects_more_than_two_decimals",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-004"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req004_validation.py::test_parse_amount_rejects_malformed",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-004"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req004_validation.py::test_parse_amount_rejects_unknown_currency",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-004"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req004_validation.py::test_parse_date_rejects_invalid_date",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-004"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req004_validation.py::test_parse_currency_rejects_unknown_currency",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-004"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req004_validation.py::test_account_service_rejects_more_than_two_decimals",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-004"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req004_validation.py::test_ar_import_rejects_unknown_currency_row",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-004"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req004_validation.py::test_scheduled_flow_rejects_malformed_amount",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-004"
+      ],
+      "duration": 0.004,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req005_fx_provider.py::test_mock_provider_returns_fixture_rate_effective_on_as_of_date",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-005"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req005_fx_provider.py::test_fx_service_uses_rate_effective_on_as_of_date",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-005"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req005_fx_provider.py::test_missing_rate_raises_validation_error_naming_pair_and_date",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-005"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req005_fx_provider.py::test_cash_position_overview_uses_mock_fx_provider",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-005"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req006_fx_conversion.py::test_eur_conversion_returns_worked_example_chf_equivalent",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-006"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req006_fx_conversion.py::test_eur_conversion_records_pair_rate_effective_date_and_source",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-006"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req006_fx_conversion.py::test_usd_conversion_returns_worked_example_chf_equivalent",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-006"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req006_fx_conversion.py::test_usd_conversion_records_pair_rate_effective_date_and_source",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-006"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req006_fx_conversion.py::test_chf_amount_is_unchanged_and_provenance_source_is_base",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-006"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req007_stale_balance.py::test_balance_14_days_before_as_of_date_is_stale",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-007"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req007_stale_balance.py::test_balance_exactly_7_days_before_as_of_date_is_not_stale",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-007"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req008_forecast_daily_series.py::test_forecast_has_90_daily_points_and_opening_cash",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req008_forecast_daily_series.py::test_forecast_full_example_closing_balance",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req008_forecast_daily_series.py::test_ar_receipt_added_on_expected_date_only",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.006,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req008_forecast_daily_series.py::test_scheduled_outflow_deducted_on_its_date_in_every_scenario",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.006,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req008_forecast_daily_series.py::test_seq_uc05_forecast_service_reads_repositories_and_summarizes",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.009,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req009_ar_scenarios.py::test_three_scenarios_collect_90_100_75_percent_of_ar",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-009"
+      ],
+      "duration": 0.006,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req009_ar_scenarios.py::test_scheduled_flows_unchanged_across_scenarios",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-009"
+      ],
+      "duration": 0.006,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req010_forecast_summary.py::test_base_summary_30_60_90",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req010_forecast_summary.py::test_optimistic_and_pessimistic_90d_balances",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.006,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req010_forecast_summary.py::test_summarize_returns_summary_for_scenario",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req011_sqlite_persistence.py::test_core_records_survive_restart",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-011"
+      ],
+      "duration": 0.006,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req011_sqlite_persistence.py::test_schema_has_no_history_version_or_audit_tables",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-011"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req011_sqlite_persistence.py::test_account_created_through_service_survives_restart",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-011"
+      ],
+      "duration": 0.004,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req011_sqlite_persistence.py::test_flow_recorded_through_service_survives_restart",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-011"
+      ],
+      "duration": 0.006,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req011_sqlite_persistence.py::test_ar_import_through_service_survives_restart",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-011"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req012_deterministic_forecast.py::test_forecast_is_deterministic_for_identical_inputs",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-012"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req012_deterministic_forecast.py::test_forecast_service_has_no_model_or_random_dependency",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-012"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req013_decimal_arithmetic.py::test_total_cash_is_exact_decimal",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-013"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req013_decimal_arithmetic.py::test_round_to_cents_uses_half_up",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-013"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req013_decimal_arithmetic.py::test_conversion_rounds_only_computed_result_and_keeps_rate_and_amount_exact",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-013"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req014_single_user_scope.py::test_app_starts_without_login_or_role_selection",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-014"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req014_single_user_scope.py::test_delivered_feature_set_excludes_out_of_scope_functions",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-014"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req015_cash_position_overview.py::test_overview_lists_every_account_with_own_currency_balance_and_chf_equivalent",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-015"
+      ],
+      "duration": 0.004,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req015_cash_position_overview.py::test_overview_shows_subtotal_per_currency",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-015"
+      ],
+      "duration": 0.004,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req015_cash_position_overview.py::test_overview_total_cash_in_chf_matches_worked_example",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-015"
+      ],
+      "duration": 0.004,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req015_cash_position_overview.py::test_overview_flags_only_the_stale_eur_account",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-015"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req015_cash_position_overview.py::test_overview_exposes_provenance_for_every_chf_equivalent",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-015"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req015_cash_position_overview.py::test_seq_uc04_view_cash_position_overview_scenario",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-015"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req016_dashboard_sections.py::test_app_builds_all_dashboard_services",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-016"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req016_dashboard_sections.py::test_select_as_of_date_returns_user_selection",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-016"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req016_dashboard_sections.py::test_forecast_page_draws_three_scenarios_and_summary_values",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-016"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req016_dashboard_sections.py::test_ar_import_page_returns_per_row_report_with_rejected_row",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-016"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req016_dashboard_sections.py::test_forecast_service_produces_three_scenarios_and_summaries",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-016"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req016_dashboard_sections.py::test_app_run_reaches_all_dashboard_sections",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-016"
+      ],
+      "duration": 0.01,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_smoke_app.py::test_smoke_app_account_page",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-001"
+      ],
+      "duration": 0.089,
+      "message": null
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "title": "Bank account registry",
+      "status": "passed",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "id": "REQ-002",
+      "title": "AR schedule CSV import with per-row report",
+      "status": "passed",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "id": "REQ-003",
+      "title": "Manually entered scheduled flows",
+      "status": "passed",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "id": "REQ-004",
+      "title": "Rejection of invalid typed and imported values",
+      "status": "passed",
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "id": "REQ-005",
+      "title": "FX provider interface with mock fixture rates",
+      "status": "passed",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "id": "REQ-006",
+      "title": "CHF conversion with recorded provenance",
+      "status": "passed",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "id": "REQ-007",
+      "title": "Stale balance flag",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-008",
+      "title": "90-day daily cash forecast in CHF",
+      "status": "passed",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "id": "REQ-009",
+      "title": "Three AR collection scenarios",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-010",
+      "title": "30/60/90-day summary",
+      "status": "passed",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "id": "REQ-011",
+      "title": "SQLite persistence of core data",
+      "status": "passed",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "id": "REQ-012",
+      "title": "Deterministic rule-based forecast",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-013",
+      "title": "Exact decimal arithmetic",
+      "status": "passed",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "id": "REQ-014",
+      "title": "Single-user local application scope",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-015",
+      "title": "Cash position overview as of the as_of_date",
+      "status": "passed",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "id": "REQ-016",
+      "title": "Streamlit dashboard with four sections",
+      "status": "passed",
+      "passed": 6,
+      "failed": 0
+    }
+  ],
+  "output": "................................................................         [100%]\n64 passed in 0.88s\n",
+  "error": null,
+  "diagnoses": {},
+  "fingerprint": "434b3ded8cf045a6d8ec8363f9b7602de2f77d391d58c9d4be2d5a74849723c6",
+  "staged": [],
+  "inputs": {
+    "requirements": 1,
+    "design": 1
+  },
+  "isolation": "os-sandbox"
+}

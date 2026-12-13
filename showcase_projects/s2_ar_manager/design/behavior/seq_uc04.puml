@@ -1,0 +1,25 @@
+@startuml
+actor "AR clerk" as ACT_ARClerk
+participant "CLS_InvoiceView" as InvoiceView
+participant "CLS_InvoiceService" as InvoiceService
+participant "CLS_InvoiceRepository" as InvoiceRepository
+participant "CLS_ClientRepository" as ClientRepository
+participant "CLS_RateProvider" as RateProvider
+participant "CLS_Invoice" as Invoice
+
+ACT_ARClerk -> InvoiceView : submit_issue(invoice_id, issue_date)
+InvoiceView -> InvoiceService : issue_invoice(invoice_id, issue_date, as_of_date)
+InvoiceService -> InvoiceRepository : get(invoice_id)
+InvoiceRepository --> InvoiceService : invoice
+InvoiceService -> ClientRepository : get(client_id)
+ClientRepository --> InvoiceService : client
+InvoiceService -> RateProvider : get_rate(currency, issue_date)
+RateProvider --> InvoiceService : exchange_rate
+InvoiceService -> Invoice : issue(issue_date, terms_days, exchange_rate, rate_effective_date, as_of_date)
+Invoice -> Invoice : compute_total()
+Invoice -> Invoice : derive_status()
+Invoice --> InvoiceService : None
+InvoiceService -> InvoiceRepository : save(invoice)
+InvoiceRepository --> InvoiceService : None
+InvoiceService --> InvoiceView : invoice
+@enduml

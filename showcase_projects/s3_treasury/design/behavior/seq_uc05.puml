@@ -1,0 +1,33 @@
+@startuml
+title UC-05 View 90-day forecast and 30/60/90 summary
+actor "Treasury user" as ACT_TreasuryUser
+participant "App" as CLS_App
+participant "ForecastPage" as CLS_ForecastPage
+participant "ForecastService" as CLS_ForecastService
+participant "AccountRepository" as CLS_AccountRepository
+participant "ArItemRepository" as CLS_ArItemRepository
+participant "ScheduledFlowRepository" as CLS_ScheduledFlowRepository
+participant "FxService" as CLS_FxService
+participant "FxRateProvider" as CLS_FxRateProvider
+
+ACT_TreasuryUser -> CLS_App : run
+CLS_App -> CLS_App : build_services
+note right of CLS_App : MockFxRateProvider wired with fixtures EUR/CHF 0.9412, USD/CHF 0.8815, MXN/CHF 0.0440
+CLS_App -> CLS_App : select_as_of_date
+CLS_App -> CLS_ForecastPage : render
+note right of CLS_ForecastPage : collections delay input, whole days 0 to 60, default 0
+ACT_TreasuryUser -> CLS_ForecastPage : render
+CLS_ForecastPage -> CLS_ForecastService : generate_forecast
+note right of CLS_ForecastService : collections_delay_days validated 0 to 60, default 0
+CLS_ForecastService -> CLS_AccountRepository : find_all
+CLS_ForecastService -> CLS_ArItemRepository : find_all
+CLS_ForecastService -> CLS_ScheduledFlowRepository : find_all
+CLS_ForecastService -> CLS_FxService : convert
+CLS_FxService -> CLS_FxRateProvider : get_rate
+note right of CLS_FxRateProvider : fixture rate for the pair stamped with the requested as_of_date, source 'mock'
+CLS_ForecastService -> CLS_ForecastService : _ar_receipts_chf
+note right of CLS_ForecastService : AR receipt dates shifted by the delay, items past the horizon dropped, scheduled flows undelayed
+CLS_ForecastService -> CLS_ForecastService : summarize
+CLS_ForecastPage -> CLS_ForecastPage : render
+note right of CLS_ForecastPage : three-scenario chart and 30/60/90 summary with the delay used
+@enduml

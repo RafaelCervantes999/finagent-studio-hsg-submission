@@ -1,0 +1,24 @@
+@startuml
+title UC-03 Record scheduled flows
+actor "Treasury user" as ACT_TreasuryUser
+participant "App" as CLS_App
+participant "ScheduledFlowPage" as CLS_ScheduledFlowPage
+participant "ScheduledFlowService" as CLS_ScheduledFlowService
+participant "ValueParser" as CLS_ValueParser
+participant "AccountRepository" as CLS_AccountRepository
+participant "ScheduledFlowRepository" as CLS_ScheduledFlowRepository
+
+ACT_TreasuryUser -> CLS_App : run
+CLS_App -> CLS_App : build_services
+CLS_App -> CLS_ScheduledFlowPage : render
+ACT_TreasuryUser -> CLS_ScheduledFlowPage : record_flow
+CLS_ScheduledFlowPage -> CLS_ScheduledFlowService : record_flow
+CLS_ScheduledFlowService -> CLS_ValueParser : parse_currency
+CLS_ScheduledFlowService -> CLS_ValueParser : parse_amount
+CLS_ScheduledFlowService -> CLS_ValueParser : parse_date
+CLS_ScheduledFlowService -> CLS_AccountRepository : find_by_id
+CLS_ScheduledFlowService -> CLS_ScheduledFlowRepository : save
+CLS_ScheduledFlowPage -> CLS_ScheduledFlowService : list_flows
+CLS_ScheduledFlowService -> CLS_ScheduledFlowRepository : find_all
+CLS_ScheduledFlowPage -> CLS_ScheduledFlowPage : render
+@enduml

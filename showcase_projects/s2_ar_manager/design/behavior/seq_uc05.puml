@@ -1,0 +1,18 @@
+@startuml
+actor "AR clerk" as ACT_ARClerk
+participant "CLS_InvoiceView" as InvoiceView
+participant "CLS_InvoiceService" as InvoiceService
+participant "CLS_InvoiceRepository" as InvoiceRepository
+participant "CLS_Invoice" as Invoice
+
+ACT_ARClerk -> InvoiceView : submit_void(invoice_id)
+InvoiceView -> InvoiceService : void_invoice(invoice_id)
+InvoiceService -> InvoiceRepository : get(invoice_id)
+InvoiceRepository --> InvoiceService : invoice
+InvoiceService -> Invoice : void()
+Invoice -> Invoice : derive_status()
+Invoice --> InvoiceService : None
+InvoiceService -> InvoiceRepository : save(invoice)
+InvoiceRepository --> InvoiceService : None
+InvoiceService --> InvoiceView : invoice
+@enduml

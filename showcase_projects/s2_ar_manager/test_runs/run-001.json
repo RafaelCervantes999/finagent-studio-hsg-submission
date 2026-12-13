@@ -1,0 +1,724 @@
+{
+  "id": "run-001",
+  "started_at": "2026-12-06T11:13:52+00:00",
+  "source": "proposal",
+  "tests_version": 1,
+  "code_version": 1,
+  "files": [
+    "tests/test_clients.py",
+    "tests/test_invoices.py",
+    "tests/test_payments.py",
+    "tests/test_persistence.py",
+    "tests/test_rates.py",
+    "tests/test_reports.py",
+    "tests/test_smoke.py"
+  ],
+  "status": "failed",
+  "exit_code": 1,
+  "duration": 0.84,
+  "cases": [
+    {
+      "nodeid": "tests/test_clients.py::test_create_client_saves_and_lists_exact_values",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-002",
+        "REQ-001"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_clients.py::test_update_client_terms",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-004",
+        "REQ-001"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_clients.py::test_duplicate_name_case_insensitive",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-002"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_clients.py::test_invalid_email_and_terms",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-002"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_clients.py::test_currency_sek_not_offered",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-002"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_clients.py::test_delete_client_with_invoice_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-003"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_clients.py::test_delete_client_without_invoices",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-003"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_clients.py::test_client_field_length_limits",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-026"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_clients.py::test_update_client_invalid_is_atomic",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-002",
+        "REQ-001"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_invoice_numbering_never_reuses",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-005"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_line_total_and_invoice_total",
+      "outcome": "failed",
+      "requirements": [
+        "REQ-006"
+      ],
+      "duration": 0.003,
+      "message": "client_service = <src.client_service.ClientService object at 0x10712c250>\ninvoice_service = <src.invoice_service.InvoiceService object at 0x10708d090>\n\n    @pytest.mark.req(\"REQ-006\")\n    def test_line_total_and_invoice_total(client_service, invoice_service):\n        client = create_client(client_service)\n        draft = create_draft(invoice_service, client.id)\n        line1 = add_line(invoice_service, draft.id, \"10\", \"150.00\")\n        line2 = add_line(invoice_service, draft.id, \"1\", \"99.99\")\n>       assert line1.line_total == Money(Decimal(\"1500.00\"), \"EUR\")\n               ^^^^^^^^^^^^^^^^\nE       AttributeError: 'Invoice' object has no attribute 'line_total'\n\ntests/test_invoices.py:96: AttributeError"
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_line_validation",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-006"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_issue_requires_line",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-006"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_issue_date_default_and_future",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_issue_snapshots_terms_and_due_date",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-009"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_issue_snapshots_rate",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-011"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_issue_no_rate_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-011"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_issued_invoice_lines_immutable",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-007"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_void_issued_invoice",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-023",
+        "REQ-007"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_void_with_payment_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-007"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_notes_max_length",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-026",
+        "REQ-007"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_invoice_list_search_and_sort",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-022"
+      ],
+      "duration": 0.004,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_exact_decimal_arithmetic",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-024"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_money_precision_jpy",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-025"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_draft_keeps_currency_and_takes_new_terms_on_issue",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-004"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_issued_invoice_keeps_snapshotted_terms",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-004"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_payments.py::test_record_payment",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-016",
+        "REQ-014"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_payments.py::test_payment_exceeds_outstanding",
+      "outcome": "failed",
+      "requirements": [
+        "REQ-014"
+      ],
+      "duration": 0.003,
+      "message": "issued_invoice = Invoice(id='7e16fd3969bb4deabf577da4482c16cc', number='INV-0001', client_id='CLI-63e83374f467424bb6cf100977708773', currency=<Currency.EUR: 'EUR'>, status=<InvoiceStatus.ISSUED: 'ISSUED'>)\npayment_service = <src.payment_service.PaymentService object at 0x10708d450>\n\n    @pytest.mark.req(\"REQ-014\")\n    def test_payment_exceeds_outstanding(issued_invoice, payment_service):\n>       with pytest.raises(ValidationError):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE ValidationError\n\ntests/test_payments.py:101: Failed"
+    },
+    {
+      "nodeid": "tests/test_payments.py::test_payment_date_validation",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-014"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_payments.py::test_payment_on_draft_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-014"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_payments.py::test_delete_payment_status",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-015"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_payments.py::test_delete_partial_payment_status",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-015"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_payments.py::test_payment_edit_not_offered",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-015"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_persistence.py::test_json_store_roundtrip",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-021"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_persistence.py::test_json_store_atomic_save",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-021"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_persistence.py::test_data_survives_restart",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-021"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_rates.py::test_create_rate",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_rates.py::test_duplicate_rate_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_rates.py::test_rate_validation",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_rates.py::test_future_rate_accepted",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_rates.py::test_rate_selection_latest",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-011"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_rates.py::test_chf_fixed",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-011",
+        "REQ-010"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_rates.py::test_rate_edit_delete_restriction",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-012"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_reports.py::test_overdue_list",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-017"
+      ],
+      "duration": 0.004,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_reports.py::test_due_on_as_of_not_overdue",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-017"
+      ],
+      "duration": 0.006,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_reports.py::test_aging_report",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-018"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_reports.py::test_aging_due_on_as_of_current",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-018"
+      ],
+      "duration": 0.006,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_reports.py::test_aging_excludes_paid_draft_void",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-018"
+      ],
+      "duration": 0.009,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_reports.py::test_aging_csv",
+      "outcome": "failed",
+      "requirements": [
+        "REQ-019"
+      ],
+      "duration": 0.005,
+      "message": "report_data = (<src.client.Client object at 0x107133550>, <src.client.Client object at 0x1071313d0>, Invoice(id='2873d2cef9244f95a2a...nt_id='CLI-da5e4d764cbc42128452e8389bbb9caf', currency=<Currency.EUR: 'EUR'>, status=<InvoiceStatus.ISSUED: 'ISSUED'>))\naging_service = <src.aging_service.AgingService object at 0x106fd79b0>\n\n    @pytest.mark.req(\"REQ-019\")\n    def test_aging_csv(report_data, aging_service):\n        csv_text = aging_service.export_csv(date(2026, 3, 15))\n        reader = csv.reader(io.StringIO(csv_text))\n        rows = list(reader)\n        header = rows[0]\n        assert len(header) == 8\n        assert \"INV-0001\" in csv_text\n        assert \"31-60\" in csv_text\n        bucket_labels = {\"current\", \"1-30\", \"31-60\", \"61-90\", \"over 90\"}\n        total_rows = [r for r in rows if r and r[0].lower() in bucket_labels]\n>       assert len(total_rows) >= 1\nE       assert 0 >= 1\nE        +  where 0 = len([])\n\ntests/test_reports.py:174: AssertionError"
+    },
+    {
+      "nodeid": "tests/test_reports.py::test_aging_csv_filename",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-019"
+      ],
+      "duration": 0.017,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_reports.py::test_dashboard",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-020"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_reports.py::test_dashboard_as_of_date_consistency",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-020"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_smoke.py::test_app_smoke",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-027"
+      ],
+      "duration": 0.062,
+      "message": null
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "title": "Client profiles",
+      "status": "passed",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "id": "REQ-002",
+      "title": "Client field validation",
+      "status": "passed",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "id": "REQ-003",
+      "title": "Client deletion restriction",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-004",
+      "title": "Scope of client changes",
+      "status": "passed",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "id": "REQ-005",
+      "title": "Invoice numbering",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "id": "REQ-006",
+      "title": "Line items and invoice total",
+      "status": "failed",
+      "passed": 2,
+      "failed": 1
+    },
+    {
+      "id": "REQ-007",
+      "title": "Invoice editing and voiding",
+      "status": "passed",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "id": "REQ-008",
+      "title": "Issue date validation",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "id": "REQ-009",
+      "title": "Payment terms snapshot and due date",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "id": "REQ-010",
+      "title": "Exchange rate maintenance",
+      "status": "passed",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "id": "REQ-011",
+      "title": "Rate selection and snapshot on issue",
+      "status": "passed",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "id": "REQ-012",
+      "title": "Rate edit and delete restriction",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "id": "REQ-013",
+      "title": "Invoice CHF value",
+      "status": "untested",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "id": "REQ-014",
+      "title": "Recording payments",
+      "status": "failed",
+      "passed": 3,
+      "failed": 1
+    },
+    {
+      "id": "REQ-015",
+      "title": "Payment deletion and derived status",
+      "status": "passed",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "id": "REQ-016",
+      "title": "Outstanding balance",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "id": "REQ-017",
+      "title": "Overdue invoices list",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-018",
+      "title": "Aging report",
+      "status": "passed",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "id": "REQ-019",
+      "title": "Aging CSV export",
+      "status": "failed",
+      "passed": 1,
+      "failed": 1
+    },
+    {
+      "id": "REQ-020",
+      "title": "Dashboard",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-021",
+      "title": "Local persistence",
+      "status": "passed",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "id": "REQ-022",
+      "title": "Invoice list search and sort",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "id": "REQ-023",
+      "title": "Void invoice display",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "id": "REQ-024",
+      "title": "Exact decimal arithmetic",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "id": "REQ-025",
+      "title": "Money storage precision",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "id": "REQ-026",
+      "title": "Field length limits",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-027",
+      "title": "Single-user operation",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0
+    }
+  ],
+  "output": "..........F................F....................F....                    [100%]\n=================================== FAILURES ===================================\n______________________ test_line_total_and_invoice_total _______________________\n\nclient_service = <src.client_service.ClientService object at 0x10712c250>\ninvoice_service = <src.invoice_service.InvoiceService object at 0x10708d090>\n\n    @pytest.mark.req(\"REQ-006\")\n    def test_line_total_and_invoice_total(client_service, invoice_service):\n        client = create_client(client_service)\n        draft = create_draft(invoice_service, client.id)\n        line1 = add_line(invoice_service, draft.id, \"10\", \"150.00\")\n        line2 = add_line(invoice_service, draft.id, \"1\", \"99.99\")\n>       assert line1.line_total == Money(Decimal(\"1500.00\"), \"EUR\")\n               ^^^^^^^^^^^^^^^^\nE       AttributeError: 'Invoice' object has no attribute 'line_total'\n\ntests/test_invoices.py:96: AttributeError\n_______________________ test_payment_exceeds_outstanding _______________________\n\nissued_invoice = Invoice(id='7e16fd3969bb4deabf577da4482c16cc', number='INV-0001', client_id='CLI-63e83374f467424bb6cf100977708773', currency=<Currency.EUR: 'EUR'>, status=<InvoiceStatus.ISSUED: 'ISSUED'>)\npayment_service = <src.payment_service.PaymentService object at 0x10708d450>\n\n    @pytest.mark.req(\"REQ-014\")\n    def test_payment_exceeds_outstanding(issued_invoice, payment_service):\n>       with pytest.raises(ValidationError):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE ValidationError\n\ntests/test_payments.py:101: Failed\n________________________________ test_aging_csv ________________________________\n\nreport_data = (<src.client.Client object at 0x107133550>, <src.client.Client object at 0x1071313d0>, Invoice(id='2873d2cef9244f95a2a...nt_id='CLI-da5e4d764cbc42128452e8389bbb9caf', currency=<Currency.EUR: 'EUR'>, status=<InvoiceStatus.ISSUED: 'ISSUED'>))\naging_service = <src.aging_service.AgingService object at 0x106fd79b0>\n\n    @pytest.mark.req(\"REQ-019\")\n    def test_aging_csv(report_data, aging_service):\n        csv_text = aging_service.export_csv(date(2026, 3, 15))\n        reader = csv.reader(io.StringIO(csv_text))\n        rows = list(reader)\n        header = rows[0]\n        assert len(header) == 8\n        assert \"INV-0001\" in csv_text\n        assert \"31-60\" in csv_text\n        bucket_labels = {\"current\", \"1-30\", \"31-60\", \"61-90\", \"over 90\"}\n        total_rows = [r for r in rows if r and r[0].lower() in bucket_labels]\n>       assert len(total_rows) >= 1\nE       assert 0 >= 1\nE        +  where 0 = len([])\n\ntests/test_reports.py:174: AssertionError\n3 failed, 50 passed in 0.48s\n",
+  "error": null,
+  "diagnoses": {
+    "tests/test_payments.py::test_payment_exceeds_outstanding": {
+      "route": "rewrite_test",
+      "diagnosis": "test_payment_exceeds_outstanding records a 1000.00 EUR payment against the issued_invoice fixture whose outstanding is 1599.99 EUR (no prior payment), so the payment does not exceed the balance and correctly raises nothing; REQ-014's worked example assumes 999.99 EUR outstanding after a 600.00 EUR payment, so the test is missing that set-up.",
+      "refs": [
+        "REQ-014",
+        "test_payment_exceeds_outstanding"
+      ],
+      "proposed_fix": "First record a 600.00 EUR payment (bringing outstanding to 999.99 EUR) and then attempt the 1000.00 EUR payment, or change the attempted amount to exceed 1599.99 EUR (e.g. 1600.00 EUR), so the payment genuinely exceeds the outstanding balance as REQ-014 requires."
+    }
+  },
+  "fingerprint": "5f07ecd1268a67db65717b911a1a593008aa78d9131c122be5517edacc3ecb5d",
+  "staged": [
+    "tests/test_clients.py",
+    "tests/test_invoices.py",
+    "tests/test_payments.py",
+    "tests/test_persistence.py",
+    "tests/test_rates.py",
+    "tests/test_reports.py",
+    "tests/test_smoke.py"
+  ],
+  "inputs": {
+    "requirements": 1,
+    "design": 2
+  },
+  "isolation": "os-sandbox"
+}

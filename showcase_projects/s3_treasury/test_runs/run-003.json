@@ -1,0 +1,798 @@
+{
+  "id": "run-003",
+  "started_at": "2026-12-07T18:04:31+00:00",
+  "source": "proposal",
+  "tests_version": 1,
+  "code_version": 3,
+  "files": [
+    "tests/test_req001_bank_accounts.py",
+    "tests/test_req002_ar_import.py",
+    "tests/test_req003_scheduled_flows.py",
+    "tests/test_req004_validation.py",
+    "tests/test_req005_fx_provider.py",
+    "tests/test_req006_fx_conversion.py",
+    "tests/test_req007_stale_balance.py",
+    "tests/test_req008_forecast_daily_series.py",
+    "tests/test_req009_ar_scenarios.py",
+    "tests/test_req010_forecast_summary.py",
+    "tests/test_req011_sqlite_persistence.py",
+    "tests/test_req012_deterministic_forecast.py",
+    "tests/test_req013_decimal_arithmetic.py",
+    "tests/test_req014_single_user_scope.py",
+    "tests/test_req015_cash_position_overview.py",
+    "tests/test_req016_dashboard_sections.py",
+    "tests/test_smoke_app.py"
+  ],
+  "status": "failed",
+  "exit_code": 1,
+  "duration": 2.2,
+  "cases": [
+    {
+      "nodeid": "tests/test_req001_bank_accounts.py::test_create_account_appears_in_list",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-001"
+      ],
+      "duration": 0.015,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req001_bank_accounts.py::test_edit_account_balance_leaves_scheduled_flow_unchanged",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-001"
+      ],
+      "duration": 0.009,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req001_bank_accounts.py::test_delete_account",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-001"
+      ],
+      "duration": 0.006,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req001_bank_accounts.py::test_seq_uc01_manage_bank_accounts",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-001"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req002_ar_import.py::test_import_two_valid_rows",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-002"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req002_ar_import.py::test_import_rejects_row_with_more_than_two_decimals",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-002"
+      ],
+      "duration": 0.004,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req002_ar_import.py::test_seq_uc02_import_ar_schedule_csv",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-002"
+      ],
+      "duration": 0.004,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req003_scheduled_flows.py::test_record_inflow",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-003"
+      ],
+      "duration": 0.008,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req003_scheduled_flows.py::test_record_flow_rejects_invalid_date",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-003"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req003_scheduled_flows.py::test_seq_uc03_record_scheduled_flows",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-003"
+      ],
+      "duration": 0.008,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req004_validation.py::test_parse_amount_rejects_more_than_two_decimals",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-004"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req004_validation.py::test_parse_amount_rejects_malformed",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-004"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req004_validation.py::test_parse_amount_rejects_unknown_currency",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-004"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req004_validation.py::test_parse_date_rejects_invalid_date",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-004"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req004_validation.py::test_parse_currency_rejects_unknown_currency",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-004"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req004_validation.py::test_account_service_rejects_more_than_two_decimals",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-004"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req004_validation.py::test_ar_import_rejects_unknown_currency_row",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-004"
+      ],
+      "duration": 0.004,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req004_validation.py::test_scheduled_flow_rejects_malformed_amount",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-004"
+      ],
+      "duration": 0.006,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req005_fx_provider.py::test_mock_provider_returns_fixture_rate_effective_on_as_of_date",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-005"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req005_fx_provider.py::test_fx_service_uses_rate_effective_on_as_of_date",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-005"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req005_fx_provider.py::test_missing_rate_raises_validation_error_naming_pair_and_date",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-005"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req005_fx_provider.py::test_cash_position_overview_uses_mock_fx_provider",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-005"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req006_fx_conversion.py::test_eur_conversion_returns_worked_example_chf_equivalent",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-006"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req006_fx_conversion.py::test_eur_conversion_records_pair_rate_effective_date_and_source",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-006"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req006_fx_conversion.py::test_usd_conversion_returns_worked_example_chf_equivalent",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-006"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req006_fx_conversion.py::test_usd_conversion_records_pair_rate_effective_date_and_source",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-006"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req006_fx_conversion.py::test_chf_amount_is_unchanged_and_provenance_source_is_base",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-006"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req007_stale_balance.py::test_balance_14_days_before_as_of_date_is_stale",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-007"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req007_stale_balance.py::test_balance_exactly_7_days_before_as_of_date_is_not_stale",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-007"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req008_forecast_daily_series.py::test_forecast_has_90_daily_points_and_opening_cash",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req008_forecast_daily_series.py::test_forecast_full_example_closing_balance",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.01,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req008_forecast_daily_series.py::test_ar_receipt_added_on_expected_date_only",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.008,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req008_forecast_daily_series.py::test_scheduled_outflow_deducted_on_its_date_in_every_scenario",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.008,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req008_forecast_daily_series.py::test_seq_uc05_forecast_service_reads_repositories_and_summarizes",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.011,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req009_ar_scenarios.py::test_three_scenarios_collect_90_100_75_percent_of_ar",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-009"
+      ],
+      "duration": 0.011,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req009_ar_scenarios.py::test_scheduled_flows_unchanged_across_scenarios",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-009"
+      ],
+      "duration": 0.014,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req010_forecast_summary.py::test_base_summary_30_60_90",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.017,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req010_forecast_summary.py::test_optimistic_and_pessimistic_90d_balances",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.01,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req010_forecast_summary.py::test_summarize_returns_summary_for_scenario",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.01,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req011_sqlite_persistence.py::test_core_records_survive_restart",
+      "outcome": "failed",
+      "requirements": [
+        "REQ-011"
+      ],
+      "duration": 0.009,
+      "message": "tmp_path = PosixPath('<run>/home/pytest-of-benjamingoh/pytest-0/test_core_records_survive_rest0')\n\n    @pytest.mark.req('REQ-011')\n    def test_core_records_survive_restart(tmp_path):\n        db_path = tmp_path / 'treasury.db'\n        database = Database(str(db_path))\n        database.initialize_schema()\n    \n        account = _make_account()\n        flow = _make_flow()\n        ar_item = _make_ar_item()\n    \n        AccountRepository(database).save(account)\n        ScheduledFlowRepository(database).save(flow)\n        ArItemRepository(database).save_many([ar_item])\n    \n        restarted_database = Database(str(db_path))\n        restarted_database.initialize_schema()\n    \n        accounts = AccountRepository(restarted_database).find_all()\n        flows = ScheduledFlowRepository(restarted_database).find_all()\n        ar_items = ArItemRepository(restarted_database).find_all()\n    \n        assert len(accounts) == 1\n        stored_account = accounts[0]\n        assert stored_account.account_id == account.account_id\n        assert stored_account.name == account.name\n        assert stored_account.bank == account.bank\n        assert stored_account.currency == account.currency\n        assert stored_account.balance == account.balance\n        assert stored_account.balance_date == account.balance_date\n    \n        assert flows == [flow]\n>       assert ar_items == [ar_item]\nE       AssertionError: assert [ArItem(ar_it...2026, 4, 10))] == [ArItem(ar_it...2026, 4, 10))]\nE         \nE         At index 0 diff: ArItem(ar_item_id='1', customer='Acme', invoice_id='INV-1', currency='CHF', amount=Money(amount=Decimal('2000.00'), currency='CHF'), expected_receipt_date=datetime.date(2026, 4, 10)) != ArItem(ar_item_id='ar-1', customer='Acme', invoice_id='INV-1', currency='CHF', amount=Money(amount=Decimal('2000.00'), currency='CHF'), expected_receipt_date=datetime.date(2026, 4, 10))\nE         Use -v to get more diff\n\ntests/test_req011_sqlite_persistence.py:86: AssertionError"
+    },
+    {
+      "nodeid": "tests/test_req011_sqlite_persistence.py::test_schema_has_no_history_version_or_audit_tables",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-011"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req011_sqlite_persistence.py::test_account_created_through_service_survives_restart",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-011"
+      ],
+      "duration": 0.006,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req011_sqlite_persistence.py::test_flow_recorded_through_service_survives_restart",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-011"
+      ],
+      "duration": 0.008,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req011_sqlite_persistence.py::test_ar_import_through_service_survives_restart",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-011"
+      ],
+      "duration": 0.004,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req012_deterministic_forecast.py::test_forecast_is_deterministic_for_identical_inputs",
+      "outcome": "failed",
+      "requirements": [
+        "REQ-012"
+      ],
+      "duration": 0.011,
+      "message": "tmp_path = PosixPath('<run>/home/pytest-of-benjamingoh/pytest-0/test_forecast_is_deterministic0')\n\n    @pytest.mark.req(\"REQ-012\")\n    def test_forecast_is_deterministic_for_identical_inputs(tmp_path):\n        account_repo, ar_repo, flow_repo, forecast_service = make_services(tmp_path)\n        seed_full_example(account_repo, ar_repo, flow_repo)\n    \n        first = forecast_service.generate_forecast(AS_OF)\n        second = forecast_service.generate_forecast(AS_OF)\n    \n>       assert first == second\nE       AssertionError: assert ForecastResult(as_of_date=datetime.date(2026, 3, 15), scenarios=[<src.forecast_scenario.ForecastScenario object at 0x1...60d=Money(amount=Decimal('43871.95'), currency='CHF'), balance_90d=Money(amount=Decimal('43871.95'), currency='CHF'))]) == ForecastResult(as_of_date=datetime.date(2026, 3, 15), scenarios=[<src.forecast_scenario.ForecastScenario object at 0x1...60d=Money(amount=Decimal('43871.95'), currency='CHF'), balance_90d=Money(amount=Decimal('43871.95'), currency='CHF'))])\n\ntests/test_req012_deterministic_forecast.py:102: AssertionError"
+    },
+    {
+      "nodeid": "tests/test_req012_deterministic_forecast.py::test_forecast_service_has_no_model_or_random_dependency",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-012"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req013_decimal_arithmetic.py::test_total_cash_is_exact_decimal",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-013"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req013_decimal_arithmetic.py::test_round_to_cents_uses_half_up",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-013"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req013_decimal_arithmetic.py::test_conversion_rounds_only_computed_result_and_keeps_rate_and_amount_exact",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-013"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req014_single_user_scope.py::test_app_starts_without_login_or_role_selection",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-014"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req014_single_user_scope.py::test_delivered_feature_set_excludes_out_of_scope_functions",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-014"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req015_cash_position_overview.py::test_overview_lists_every_account_with_own_currency_balance_and_chf_equivalent",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-015"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req015_cash_position_overview.py::test_overview_shows_subtotal_per_currency",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-015"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req015_cash_position_overview.py::test_overview_total_cash_in_chf_matches_worked_example",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-015"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req015_cash_position_overview.py::test_overview_flags_only_the_stale_eur_account",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-015"
+      ],
+      "duration": 0.006,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req015_cash_position_overview.py::test_overview_exposes_provenance_for_every_chf_equivalent",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-015"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req015_cash_position_overview.py::test_seq_uc04_view_cash_position_overview_scenario",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-015"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req016_dashboard_sections.py::test_app_builds_all_dashboard_services",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-016"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req016_dashboard_sections.py::test_select_as_of_date_returns_user_selection",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-016"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req016_dashboard_sections.py::test_forecast_page_draws_three_scenarios_and_summary_values",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-016"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req016_dashboard_sections.py::test_ar_import_page_returns_per_row_report_with_rejected_row",
+      "outcome": "failed",
+      "requirements": [
+        "REQ-016"
+      ],
+      "duration": 0.005,
+      "message": "monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x…>\ntmp_path = PosixPath('<run>/home/pytest-of-benjamingoh/pytest-0/test_ar_import_page_returns_pe0')\n\n    @pytest.mark.req('REQ-016')\n    def test_ar_import_page_returns_per_row_report_with_rejected_row(monkeypatch, tmp_path):\n        database = Database(str(tmp_path / 'treasury.db'))\n        database.initialize_schema()\n        service = ArImportService(ArItemRepository(database), ValueParser())\n        page = ArImportPage(service)\n        csv_path = tmp_path / 'ar.csv'\n        csv_path.write_text(\n            'customer,invoice_id,currency,amount,expected_receipt_date\\n'\n            'Acme,INV-1,CHF,1000.00,2026-04-01\\n'\n            'Beta,INV-2,CHF,not-a-number,2026-04-02\\n',\n            encoding='utf-8',\n        )\n    \n        report = page.import_csv(str(csv_path))\n    \n        assert report.imported_count == 1\n        assert len(report.rejected_rows) == 1\n        assert report.rejected_rows[0].row_number == 3\n        assert report.rejected_rows[0].reason\n    \n        mock_st = MagicMock()\n        monkeypatch.setattr('src.ar_import_page.st', mock_st)\n>       page.render(report)\n\ntests/test_req016_dashboard_sections.py:158: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <src.ar_import_page.ArImportPage object at 0x…>\nreport = ImportReport(imported_count=1, rejected_rows=[RejectedRow(row_number=3, reason=\"The amount 'not-a-number CHF' is a malformed number: please enter digits with at most 2 decimals, for example 1234.56 EUR.\")])\n\n    def render(self, report: ImportReport) -> None:\n        '''Draws the per-row import report with imported and rejected rows and their reasons (REQ-002, REQ-016).'''\n        st.header('AR schedule import')\n        st.caption(\n            'Import the accounts-receivable schedule from a CSV file and review every row. '\n            'The file must contain the columns customer, invoice id, currency, amount and expected receipt date.'\n        )\n    \n        kept_message: tuple[str, str] | None = st.session_state.pop(\n            'ar_import_message', None\n        )\n        if kept_message is not None:\n>           level, text = kept_message\n            ^^^^^^^^^^^\nE           ValueError: not enough values to unpack (expected 2, got 0)\n\nsrc/ar_import_page.py:38: ValueError"
+    },
+    {
+      "nodeid": "tests/test_req016_dashboard_sections.py::test_forecast_service_produces_three_scenarios_and_summaries",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-016"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req016_dashboard_sections.py::test_app_run_reaches_all_dashboard_sections",
+      "outcome": "failed",
+      "requirements": [
+        "REQ-016"
+      ],
+      "duration": 0.008,
+      "message": "monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x…>\ntmp_path = PosixPath('<run>/home/pytest-of-benjamingoh/pytest-0/test_app_run_reaches_all_dashb0')\n\n    @pytest.mark.req('REQ-016')\n    def test_app_run_reaches_all_dashboard_sections(monkeypatch, tmp_path):\n        monkeypatch.chdir(tmp_path)\n        app = App()\n        monkeypatch.setattr(App, 'select_as_of_date', lambda self: date(2026, 3, 15))\n        mock_st = MagicMock()\n        monkeypatch.setattr('src.app.st', mock_st)\n    \n        page_classes = {}\n        for name in [\n            'CashPositionPage',\n            'AccountPage',\n            'ScheduledFlowPage',\n            'ArImportPage',\n            'ForecastPage',\n        ]:\n            mock_class = MagicMock()\n            page_classes[name] = mock_class\n            monkeypatch.setattr(f'src.app.{name}', mock_class)\n    \n        app.run()\n    \n        for name, mock_class in page_classes.items():\n>           assert mock_class.called, f'{name} was not constructed'\nE           AssertionError: CashPositionPage was not constructed\nE           assert False\nE            +  where False = <MagicMock id='4456873136'>.called\n\ntests/test_req016_dashboard_sections.py:221: AssertionError"
+    },
+    {
+      "nodeid": "tests/test_smoke_app.py::test_smoke_app_account_page",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-001"
+      ],
+      "duration": 0.108,
+      "message": null
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "title": "Bank account registry",
+      "status": "passed",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "id": "REQ-002",
+      "title": "AR schedule CSV import with per-row report",
+      "status": "passed",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "id": "REQ-003",
+      "title": "Manually entered scheduled flows",
+      "status": "passed",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "id": "REQ-004",
+      "title": "Rejection of invalid typed and imported values",
+      "status": "passed",
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "id": "REQ-005",
+      "title": "FX provider interface with mock fixture rates",
+      "status": "passed",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "id": "REQ-006",
+      "title": "CHF conversion with recorded provenance",
+      "status": "passed",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "id": "REQ-007",
+      "title": "Stale balance flag",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-008",
+      "title": "90-day daily cash forecast in CHF",
+      "status": "passed",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "id": "REQ-009",
+      "title": "Three AR collection scenarios",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-010",
+      "title": "30/60/90-day summary",
+      "status": "passed",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "id": "REQ-011",
+      "title": "SQLite persistence of core data",
+      "status": "failed",
+      "passed": 4,
+      "failed": 1
+    },
+    {
+      "id": "REQ-012",
+      "title": "Deterministic rule-based forecast",
+      "status": "failed",
+      "passed": 1,
+      "failed": 1
+    },
+    {
+      "id": "REQ-013",
+      "title": "Exact decimal arithmetic",
+      "status": "passed",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "id": "REQ-014",
+      "title": "Single-user local application scope",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-015",
+      "title": "Cash position overview as of the as_of_date",
+      "status": "passed",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "id": "REQ-016",
+      "title": "Streamlit dashboard with four sections",
+      "status": "failed",
+      "passed": 4,
+      "failed": 2
+    }
+  ],
+  "output": ".......................................F....F...............F.F.         [100%]\n=================================== FAILURES ===================================\n______________________ test_core_records_survive_restart _______________________\n\ntmp_path = PosixPath('/private/var/folders/90/rsd90l394t1gbdvqflt19dfr0000gp/T/finagent-tests-m8lnx7ri/home/pytest-of-benjamingoh/pytest-0/test_core_records_survive_rest0')\n\n    @pytest.mark.req('REQ-011')\n    def test_core_records_survive_restart(tmp_path):\n        db_path = tmp_path / 'treasury.db'\n        database = Database(str(db_path))\n        database.initialize_schema()\n    \n        account = _make_account()\n        flow = _make_flow()\n        ar_item = _make_ar_item()\n    \n        AccountRepository(database).save(account)\n        ScheduledFlowRepository(database).save(flow)\n        ArItemRepository(database).save_many([ar_item])\n    \n        restarted_database = Database(str(db_path))\n        restarted_database.initialize_schema()\n    \n        accounts = AccountRepository(restarted_database).find_all()\n        flows = ScheduledFlowRepository(restarted_database).find_all()\n        ar_items = ArItemRepository(restarted_database).find_all()\n    \n        assert len(accounts) == 1\n        stored_account = accounts[0]\n        assert stored_account.account_id == account.account_id\n        assert stored_account.name == account.name\n        assert stored_account.bank == account.bank\n        assert stored_account.currency == account.currency\n        assert stored_account.balance == account.balance\n        assert stored_account.balance_date == account.balance_date\n    \n        assert flows == [flow]\n>       assert ar_items == [ar_item]\nE       AssertionError: assert [ArItem(ar_it...2026, 4, 10))] == [ArItem(ar_it...2026, 4, 10))]\nE         \nE         At index 0 diff: ArItem(ar_item_id='1', customer='Acme', invoice_id='INV-1', currency='CHF', amount=Money(amount=Decimal('2000.00'), currency='CHF'), expected_receipt_date=datetime.date(2026, 4, 10)) != ArItem(ar_item_id='ar-1', customer='Acme', invoice_id='INV-1', currency='CHF', amount=Money(amount=Decimal('2000.00'), currency='CHF'), expected_receipt_date=datetime.date(2026, 4, 10))\nE         Use -v to get more diff\n\ntests/test_req011_sqlite_persistence.py:86: AssertionError\n_____________ test_forecast_is_deterministic_for_identical_inputs ______________\n\ntmp_path = PosixPath('/private/var/folders/90/rsd90l394t1gbdvqflt19dfr0000gp/T/finagent-tests-m8lnx7ri/home/pytest-of-benjamingoh/pytest-0/test_forecast_is_deterministic0')\n\n    @pytest.mark.req(\"REQ-012\")\n    def test_forecast_is_deterministic_for_identical_inputs(tmp_path):\n        account_repo, ar_repo, flow_repo, forecast_service = make_services(tmp_path)\n        seed_full_example(account_repo, ar_repo, flow_repo)\n    \n        first = forecast_service.generate_forecast(AS_OF)\n        second = forecast_service.generate_forecast(AS_OF)\n    \n>       assert first == second\nE       AssertionError: assert ForecastResult(as_of_date=datetime.date(2026, 3, 15), scenarios=[<src.forecast_scenario.ForecastScenario object at 0x1...60d=Money(amount=Decimal('43871.95'), currency='CHF'), balance_90d=Money(amount=Decimal('43871.95'), currency='CHF'))]) == ForecastResult(as_of_date=datetime.date(2026, 3, 15), scenarios=[<src.forecast_scenario.ForecastScenario object at 0x1...60d=Money(amount=Decimal('43871.95'), currency='CHF'), balance_90d=Money(amount=Decimal('43871.95'), currency='CHF'))])\n\ntests/test_req012_deterministic_forecast.py:102: AssertionError\n_________ test_ar_import_page_returns_per_row_report_with_rejected_row _________\n\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x109956cf0>\ntmp_path = PosixPath('/private/var/folders/90/rsd90l394t1gbdvqflt19dfr0000gp/T/finagent-tests-m8lnx7ri/home/pytest-of-benjamingoh/pytest-0/test_ar_import_page_returns_pe0')\n\n    @pytest.mark.req('REQ-016')\n    def test_ar_import_page_returns_per_row_report_with_rejected_row(monkeypatch, tmp_path):\n        database = Database(str(tmp_path / 'treasury.db'))\n        database.initialize_schema()\n        service = ArImportService(ArItemRepository(database), ValueParser())\n        page = ArImportPage(service)\n        csv_path = tmp_path / 'ar.csv'\n        csv_path.write_text(\n            'customer,invoice_id,currency,amount,expected_receipt_date\\n'\n            'Acme,INV-1,CHF,1000.00,2026-04-01\\n'\n            'Beta,INV-2,CHF,not-a-number,2026-04-02\\n',\n            encoding='utf-8',\n        )\n    \n        report = page.import_csv(str(csv_path))\n    \n        assert report.imported_count == 1\n        assert len(report.rejected_rows) == 1\n        assert report.rejected_rows[0].row_number == 3\n        assert report.rejected_rows[0].reason\n    \n        mock_st = MagicMock()\n        monkeypatch.setattr('src.ar_import_page.st', mock_st)\n>       page.render(report)\n\ntests/test_req016_dashboard_sections.py:158: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <src.ar_import_page.ArImportPage object at 0x109a67770>\nreport = ImportReport(imported_count=1, rejected_rows=[RejectedRow(row_number=3, reason=\"The amount 'not-a-number CHF' is a malformed number: please enter digits with at most 2 decimals, for example 1234.56 EUR.\")])\n\n    def render(self, report: ImportReport) -> None:\n        '''Draws the per-row import report with imported and rejected rows and their reasons (REQ-002, REQ-016).'''\n        st.header('AR schedule import')\n        st.caption(\n            'Import the accounts-receivable schedule from a CSV file and review every row. '\n            'The file must contain the columns customer, invoice id, currency, amount and expected receipt date.'\n        )\n    \n        kept_message: tuple[str, str] | None = st.session_state.pop(\n            'ar_import_message', None\n        )\n        if kept_message is not None:\n>           level, text = kept_message\n            ^^^^^^^^^^^\nE           ValueError: not enough values to unpack (expected 2, got 0)\n\nsrc/ar_import_page.py:38: ValueError\n_________________ test_app_run_reaches_all_dashboard_sections __________________\n\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x109a6d250>\ntmp_path = PosixPath('/private/var/folders/90/rsd90l394t1gbdvqflt19dfr0000gp/T/finagent-tests-m8lnx7ri/home/pytest-of-benjamingoh/pytest-0/test_app_run_reaches_all_dashb0')\n\n    @pytest.mark.req('REQ-016')\n    def test_app_run_reaches_all_dashboard_sections(monkeypatch, tmp_path):\n        monkeypatch.chdir(tmp_path)\n        app = App()\n        monkeypatch.setattr(App, 'select_as_of_date', lambda self: date(2026, 3, 15))\n        mock_st = MagicMock()\n        monkeypatch.setattr('src.app.st', mock_st)\n    \n        page_classes = {}\n        for name in [\n            'CashPositionPage',\n            'AccountPage',\n            'ScheduledFlowPage',\n            'ArImportPage',\n            'ForecastPage',\n        ]:\n            mock_class = MagicMock()\n            page_classes[name] = mock_class\n            monkeypatch.setattr(f'src.app.{name}', mock_class)\n    \n        app.run()\n    \n        for name, mock_class in page_classes.items():\n>           assert mock_class.called, f'{name} was not constructed'\nE           AssertionError: CashPositionPage was not constructed\nE           assert False\nE            +  where False = <MagicMock id='4456873136'>.called\n\n/private/var/folders/90/rsd90l394t1gbdvqflt19dfr0000gp/T/finagent-tests-m8lnx7ri/project/tests/test_req016_dashboard_sections.py:221: AssertionError\n4 failed, 60 passed in 1.41s\n",
+  "error": null,
+  "diagnoses": {
+    "tests/test_req011_sqlite_persistence.py::test_core_records_survive_restart": {
+      "route": "developer",
+      "diagnosis": "ArItemRepository.save_many never persists ar_item_id and find_all rebuilds it from the SQLite autoincrement id (row[0]), so the reloaded AR item loses its identifier and is not identical, violating REQ-011's 'identical values' restart acceptance criterion.",
+      "refs": [
+        "REQ-011",
+        "src/ar_item_repository.py",
+        "ArItemRepository.save_many",
+        "ArItemRepository.find_all",
+        "tests/test_req011_sqlite_persistence.py",
+        "test_core_records_survive_restart"
+      ],
+      "proposed_fix": "Persist the AR item identifier like the other repositories persist account_id and flow_id: add an ar_item_id column to the ar_items table in Database.initialize_schema (with an ALTER TABLE migration for existing files), insert item.ar_item_id in save_many, and read that column in find_all instead of str(row[0]), so the full ArItem round-trips after restart."
+    },
+    "tests/test_req012_deterministic_forecast.py::test_forecast_is_deterministic_for_identical_inputs": {
+      "route": "rewrite_test",
+      "diagnosis": "The assertion `first == second` compares ForecastResult values, but the approved design gives CLS-ForecastScenario (traced to REQ-008/REQ-009) no value equality, so list comparison falls back to object identity and two identical-but-distinct forecast runs never compare equal — REQ-012 only requires identical daily series and summary values, which the test already checks field by field.",
+      "refs": [
+        "tests/test_req012_deterministic_forecast.py",
+        "test_forecast_is_deterministic_for_identical_inputs",
+        "REQ-012",
+        "CLS-ForecastResult",
+        "CLS-ForecastScenario"
+      ],
+      "proposed_fix": "Drop the wholesale `assert first == second` (and the unverifiable `assert first.summaries == second.summaries`) or replace them with field-by-field comparisons: same as_of_date, same scenario names in the same order, same point dates and balance_chf per point, and for each summary the same scenario_name, day_30/60/90 and balance_30d/60d/90d — matching REQ-012's 'identical daily series and summary values' wording. Keep the no-model/no-random AST test unchanged."
+    },
+    "tests/test_req016_dashboard_sections.py::test_ar_import_page_returns_per_row_report_with_rejected_row": {
+      "route": "rewrite_test",
+      "diagnosis": "The test replaces src.ar_import_page.st with a bare MagicMock, so st.session_state.pop('ar_import_message', None) returns a MagicMock instead of None and ArImportPage.render fails to unpack it (REQ-016); the test is missing the mock set-up that makes session_state.pop return None.",
+      "refs": [
+        "tests/test_req016_dashboard_sections.py",
+        "test_ar_import_page_returns_per_row_report_with_rejected_row",
+        "REQ-016",
+        "src/ar_import_page.py",
+        "ArImportPage.render"
+      ],
+      "proposed_fix": "Before calling page.render(report), configure the mock so the session-state lookup returns None: add `mock_st.session_state.pop.return_value = None` (and, if needed, `mock_st.session_state.get.return_value = report`) after `monkeypatch.setattr('src.ar_import_page.st', mock_st)`. Alternatively back the mock with a real dict for session_state. The production code is correct: real Streamlit session_state.pop returns None when the key is absent."
+    },
+    "tests/test_req016_dashboard_sections.py::test_app_run_reaches_all_dashboard_sections": {
+      "route": "rewrite_test",
+      "diagnosis": "The test asserts that one App.run() call constructs and renders all five page classes, but REQ-016 only requires the sections to be reachable via the dashboard's navigation (CLS-App.run selects one section per run), so the test over-specifies the approved design.",
+      "refs": [
+        "REQ-016",
+        "CLS-App",
+        "tests/test_req016_dashboard_sections.py",
+        "test_app_run_reaches_all_dashboard_sections"
+      ],
+      "proposed_fix": "Rewrite the test to exercise reachability instead of simultaneous construction: for each section label in NAVIGATION_OPTIONS, monkeypatch st.sidebar.radio to return that label, call app.run(), and assert only the matching page class was constructed and its render called (and that select_as_of_date returned 2026-03-15 was passed through). Keep the page-class monkeypatching, but assert per-section rather than requiring all five in a single run."
+    }
+  },
+  "fingerprint": "7ced69288d24da3ee2bad439d7aa6ccd2f3739c0d111cfb22ee8a9369f37431f",
+  "staged": [
+    "tests/test_req001_bank_accounts.py",
+    "tests/test_req002_ar_import.py",
+    "tests/test_req003_scheduled_flows.py",
+    "tests/test_req004_validation.py",
+    "tests/test_req005_fx_provider.py",
+    "tests/test_req006_fx_conversion.py",
+    "tests/test_req007_stale_balance.py",
+    "tests/test_req008_forecast_daily_series.py",
+    "tests/test_req009_ar_scenarios.py",
+    "tests/test_req010_forecast_summary.py",
+    "tests/test_req011_sqlite_persistence.py",
+    "tests/test_req012_deterministic_forecast.py",
+    "tests/test_req013_decimal_arithmetic.py",
+    "tests/test_req014_single_user_scope.py",
+    "tests/test_req015_cash_position_overview.py",
+    "tests/test_req016_dashboard_sections.py",
+    "tests/test_smoke_app.py"
+  ],
+  "inputs": {
+    "requirements": 1,
+    "design": 1
+  },
+  "isolation": "os-sandbox"
+}

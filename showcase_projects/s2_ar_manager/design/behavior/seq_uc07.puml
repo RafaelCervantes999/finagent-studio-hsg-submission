@@ -1,0 +1,34 @@
+@startuml
+actor "AR clerk" as ACT_ARClerk
+participant "CLS_PaymentView" as PaymentView
+participant "CLS_PaymentService" as PaymentService
+participant "CLS_InvoiceRepository" as InvoiceRepository
+participant "CLS_Invoice" as Invoice
+participant "CLS_Payment" as Payment
+
+ACT_ARClerk -> PaymentView : submit_payment(invoice_id, amount, payment_date)
+PaymentView -> PaymentService : record_payment(invoice_id, amount, currency, payment_date, as_of_date)
+PaymentService -> InvoiceRepository : get(invoice_id)
+InvoiceRepository --> PaymentService : invoice
+PaymentService -> Invoice : record_payment(amount, payment_date, as_of_date)
+Invoice -> Payment : validate(invoice_issue_date, outstanding, as_of_date)
+Payment --> Invoice : errors
+Invoice -> Invoice : derive_status()
+Invoice -> Invoice : outstanding()
+Invoice -> Invoice : outstanding_chf()
+Invoice --> PaymentService : payment
+PaymentService -> InvoiceRepository : save(invoice)
+InvoiceRepository --> PaymentService : None
+PaymentService --> PaymentView : payment
+
+ACT_ARClerk -> PaymentView : delete_payment(invoice_id, payment_id)
+PaymentView -> PaymentService : delete_payment(invoice_id, payment_id)
+PaymentService -> InvoiceRepository : get(invoice_id)
+InvoiceRepository --> PaymentService : invoice
+PaymentService -> Invoice : delete_payment(payment_id)
+Invoice -> Invoice : derive_status()
+Invoice --> PaymentService : None
+PaymentService -> InvoiceRepository : save(invoice)
+InvoiceRepository --> PaymentService : None
+PaymentService --> PaymentView : invoice
+@enduml

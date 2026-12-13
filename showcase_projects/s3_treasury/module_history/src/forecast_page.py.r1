@@ -1,0 +1,169 @@
+"""Streamlit page that draws the 90-day three-scenario forecast chart and the 30/60/90-day summary table (REQ-008, REQ-010, REQ-016)."""
+
+from __future__ import annotations
+
+from decimal import Decimal
+from typing import Any
+
+import streamlit as st
+
+from src.forecast_result import ForecastResult
+from src.forecast_service import ForecastService
+
+SCENARIO_ORDER: list[str] = ["base", "optimistic", "pessimistic"]
+
+
+class ForecastPage:
+    """Page that draws the three-scenario 90-day forecast chart and the 30/60/90-day summary table (REQ-008, REQ-010, REQ-016)."""
+
+    forecast_service: ForecastService
+
+    def __init__(self, forecast_service: ForecastService) -> None:
+        """Create the forecast page with the service that generates the forecast (REQ-008, REQ-010, REQ-016). Returns None."""
+        self.forecast_service = forecast_service
+
+    def render(self, result: ForecastResult) -> None:
+        """Draw the three-scenario chart and the 30/60/90-day summary table for the given forecast result (REQ-008, REQ-010, REQ-016). Returns None."""
+        st.header("90-Day Cash Forecast")
+        st.caption(
+            f"Projected daily cash balance in CHF from {result.as_of_date.isoformat()} "
+            "for the base, optimistic and pessimistic AR collection scenarios."
+        )
+        self._show_kept_message()
+
+        if not result.scenarios or not result.summaries:
+            st.info(
+                "No forecast data available yet. Add bank accounts and scheduled flows, "
+                "or import AR items, to generate the 90-day forecast."
+            )
+            return
+
+        if self._all_balances_zero(result):
+            st.info(
+                "No cash position or scheduled flows yet. Add bank accounts and scheduled flows, "
+                "or import AR items, to see the 90-day forecast."
+            )
+            return
+
+        summaries_by_name = {summary.scenario_name: summary for summary in result.summaries}
+        scenarios_by_name = {scenario.name: scenario for scenario in result.scenarios}
+
+        self._render_key_figures(summaries_by_name)
+        self._render_chart(scenarios_by_name)
+        self._render_summary_table(result, summaries_by_name)
+
+    def _render_key_figures(self, summaries_by_name: dict[str, Any]) -> None:
+        """Draw the 90-day balance of each scenario as a key figure with its change since day 30 (REQ-010, REQ-016). Returns None."""
+        cols = st.columns(3)
+        for index, name in enumerate(SCENARIO_ORDER):
+            summary = summaries_by_name.get(name)
+            if summary is None:
+                continue
+            change = summary.balance_90d.amount - summary.balance_30d.amount
+            with cols[index]:
+                st.metric(
+                    label=f"{name.capitalize()} balance at 90 days (CHF)",
+                    value=summary.balance_90d.amount,
+                    delta=f"{change:,.2f} CHF vs 30 days",
+                    delta_color="off",
+                    delta_arrow="off",
+                    border=True,
+                    format="%,.2f",
+                )
+
+    def _render_chart(self, scenarios_by_name: dict[str, Any]) -> None:
+        """Draw the daily CHF balance of the three scenarios as one line chart over the 90-day horizon (REQ-008, REQ-016). Returns None."""
+        base = scenarios_by_name.get("base")
+        optimistic = scenarios_by_name.get("optimistic")
+        pessimistic = scenarios_by_name.get("pessimistic")
+        if base is None or optimistic is None or pessimistic is None:
+            st.info("The forecast does not contain all three scenarios, so the chart cannot be drawn.")
+            return
+
+        length = min(len(base.points), len(optimistic.points), len(pessimistic.points))
+        if length == 0:
+            st.info("The forecast has no daily points yet, so the chart cannot be drawn.")
+            return
+
+        chart_rows: list[dict[str, Any]] = []
+        for index in range(length):
+            base_point = base.points[index]
+            optimistic_point = optimistic.points[index]
+            pessimistic_point = pessimistic.points[index]
+            chart_rows.append(
+                {
+                    "Date": base_point.point_date,
+                    "Base": float(base_point.balance_chf.amount),
+                    "Optimistic": float(optimistic_point.balance_chf.amount),
+                    "Pessimistic": float(pessimistic_point.balance_chf.amount),
+                }
+            )
+
+        st.line_chart(
+            chart_rows,
+            x="Date",
+            y=["Base", "Optimistic", "Pessimistic"],
+            x_label="Date",
+            y_label="Balance (CHF)",
+            sort=False,
+        )
+
+    def _render_summary_table(self, result: ForecastResult, summaries_by_name: dict[str, Any]) -> None:
+        """Draw the 30/60/90-day balances of every scenario as a table with the horizon dates (REQ-010, REQ-016). Returns None."""
+        st.subheader("30/60/90-Day Summary")
+        first_summary = result.summaries[0]
+        st.caption(
+            f"30 days = {first_summary.day_30.isoformat()}, "
+            f"60 days = {first_summary.day_60.isoformat()}, "
+            f"90 days = {first_summary.day_90.isoformat()}"
+        )
+
+        table_rows: list[dict[str, Any]] = []
+        for name in SCENARIO_ORDER:
+            summary = summaries_by_name.get(name)
+            if summary is None:
+                continue
+            table_rows.append(
+                {
+                    "Scenario": name.capitalize(),
+                    "30 days (CHF)": summary.balance_30d.amount,
+                    "60 days (CHF)": summary.balance_60d.amount,
+                    "90 days (CHF)": summary.balance_90d.amount,
+                }
+            )
+
+        if not table_rows:
+            st.info("No summary data available for the forecast scenarios.")
+            return
+
+        st.dataframe(
+            table_rows,
+            hide_index=True,
+            width="stretch",
+            column_config={
+                "30 days (CHF)": st.column_config.NumberColumn(format="%,.2f"),
+                "60 days (CHF)": st.column_config.NumberColumn(format="%,.2f"),
+                "90 days (CHF)": st.column_config.NumberColumn(format="%,.2f"),
+            },
+        )
+
+    def _all_balances_zero(self, result: ForecastResult) -> bool:
+        """Returns True when every daily balance of every scenario is exactly zero (REQ-008, REQ-016)."""
+        for scenario in result.scenarios:
+            for point in scenario.points:
+                if point.balance_chf.amount != Decimal("0"):
+                    return False
+        return True
+
+    def _show_kept_message(self) -> None:
+        """Show the success or error message kept in session state after the last action, then clear it (REQ-016). Returns None."""
+        message = st.session_state.pop("forecast_page_message", None)
+        if message is None:
+            return
+        kind, text = message
+        if kind == "success":
+            st.success(text)
+        elif kind == "error":
+            st.error(text)
+        else:
+            st.info(text)

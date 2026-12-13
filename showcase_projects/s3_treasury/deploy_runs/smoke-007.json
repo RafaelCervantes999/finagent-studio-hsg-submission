@@ -1,0 +1,47 @@
+{
+  "id": "smoke-007",
+  "kind": "smoke",
+  "started_at": "2026-12-12T20:21:22+00:00",
+  "source": "review",
+  "deployment_version": 9,
+  "code_version": 17,
+  "release_baseline": null,
+  "status": "passed",
+  "checks": [
+    {
+      "name": "deploy_check",
+      "ok": true,
+      "detail": "passed"
+    },
+    {
+      "name": "starts from deploy/run.sh",
+      "ok": true,
+      "detail": "health /_stcore/health: ok"
+    },
+    {
+      "name": "health check",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "page served",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "stops cleanly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page renders without errors",
+      "ok": true,
+      "detail": "rendered"
+    }
+  ],
+  "duration": 1.52,
+  "fingerprint": "f3e240cf923e13a5a22c8e678d86423aad3c6369b61b5a7c1cb395ecf0813c0f",
+  "isolation": "os-sandbox",
+  "log": "Starting on http://127.0.0.1:8513 (press Ctrl+C to stop)\n2026-12-12 21:21:23.111 Uvicorn server started on 127.0.0.1:8513\n\n  You can now view your Streamlit app in your browser.\n\n  URL: http://127.0.0.1:8513\n\n  For better performance, install the Watchdog module:\n\n  $ xcode-select --install\n  $ pip install watchdog\n            \n  Stopping...\n",
+  "app_kind": "streamlit"
+}

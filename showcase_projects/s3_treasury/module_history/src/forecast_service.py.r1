@@ -1,0 +1,153 @@
+"""Deterministic 90-day CHF cash forecast with three AR collection scenarios (REQ-008, REQ-009, REQ-010, REQ-012)."""
+
+from __future__ import annotations
+
+from datetime import date, timedelta
+from decimal import Decimal
+
+from src.account_repository import AccountRepository
+from src.ar_item import ArItem
+from src.ar_item_repository import ArItemRepository
+from src.forecast_point import ForecastPoint
+from src.forecast_result import ForecastResult
+from src.forecast_scenario import ForecastScenario
+from src.forecast_summary import ForecastSummary
+from src.fx_service import FxService
+from src.money import Money
+from src.scheduled_flow import ScheduledFlow
+from src.scheduled_flow_repository import ScheduledFlowRepository
+from src.validation_error import ValidationError
+
+HORIZON_DAYS: int = 90
+
+SCENARIO_FACTORS: list[tuple[str, Decimal]] = [
+    ("base", Decimal("0.90")),
+    ("optimistic", Decimal("1.00")),
+    ("pessimistic", Decimal("0.75")),
+]
+
+
+class ForecastService:
+    """Builds the 90-day daily CHF forecast and the three AR collection scenarios with plain arithmetic (REQ-008, REQ-009, REQ-012)."""
+
+    account_repository: AccountRepository
+    ar_item_repository: ArItemRepository
+    flow_repository: ScheduledFlowRepository
+    fx_service: FxService
+
+    def __init__(
+        self,
+        account_repository: AccountRepository,
+        ar_item_repository: ArItemRepository,
+        flow_repository: ScheduledFlowRepository,
+        fx_service: FxService,
+    ) -> None:
+        """Create the service from the account, AR item and scheduled flow repositories plus the FX service (REQ-008, REQ-012)."""
+        self.account_repository = account_repository
+        self.ar_item_repository = ar_item_repository
+        self.flow_repository = flow_repository
+        self.fx_service = fx_service
+
+    def generate_forecast(self, as_of_date: date) -> ForecastResult:
+        """Returns the three scenarios with their 90 daily CHF points and the 30/60/90-day summaries, computed by the same rule-based arithmetic on every run (REQ-008, REQ-009, REQ-010, REQ-012)."""
+        opening_balance = self._opening_cash_chf(as_of_date)
+        first_day = as_of_date + timedelta(days=1)
+        days: list[date] = [first_day + timedelta(days=offset) for offset in range(HORIZON_DAYS)]
+
+        ar_items = self.ar_item_repository.find_all()
+        flows = self.flow_repository.find_all()
+        flow_effects = self._flow_effects_chf(flows, as_of_date, first_day, days[-1])
+
+        scenarios: list[ForecastScenario] = []
+        summaries: list[ForecastSummary] = []
+        for scenario_name, factor in SCENARIO_FACTORS:
+            receipts = self._ar_receipts_chf(ar_items, factor, as_of_date, first_day, days[-1])
+            points: list[ForecastPoint] = []
+            balance = opening_balance
+            for day in days:
+                receipt = receipts.get(day)
+                if receipt is not None:
+                    balance = balance.add(receipt)
+                effect = flow_effects.get(day)
+                if effect is not None:
+                    balance = balance.add(effect)
+                points.append(ForecastPoint(day, balance))
+            scenario = ForecastScenario(scenario_name, points)
+            scenarios.append(scenario)
+            summaries.append(self.summarize(scenario, as_of_date))
+        return ForecastResult(as_of_date, scenarios, summaries)
+
+    def summarize(self, scenario: ForecastScenario, as_of_date: date) -> ForecastSummary:
+        """Returns the 30/60/90-day balances and dates of one scenario (REQ-010)."""
+        day_30 = as_of_date + timedelta(days=30)
+        day_60 = as_of_date + timedelta(days=60)
+        day_90 = as_of_date + timedelta(days=90)
+        return ForecastSummary(
+            scenario_name=scenario.name,
+            day_30=day_30,
+            day_60=day_60,
+            day_90=day_90,
+            balance_30d=scenario.balance_on(30),
+            balance_60d=scenario.balance_on(60),
+            balance_90d=scenario.balance_on(90),
+        )
+
+    def _opening_cash_chf(self, as_of_date: date) -> Money:
+        """Returns the total cash of all accounts converted to CHF on as_of_date (REQ-008)."""
+        total = Decimal("0")
+        for account in self.account_repository.find_all():
+            converted = self.fx_service.convert(account.balance, as_of_date)
+            total += converted.amount_chf.amount
+        return Money(total, "CHF")
+
+    def _ar_receipts_chf(
+        self,
+        items: list[ArItem],
+        factor: Decimal,
+        as_of_date: date,
+        window_start: date,
+        window_end: date,
+    ) -> dict[date, Money]:
+        """Returns the AR amounts collected per receipt date, in CHF and scaled by factor, rounded half-up to cents (REQ-008, REQ-009)."""
+        receipts: dict[date, Money] = {}
+        for item in items:
+            receipt_date = item.expected_receipt_date
+            if receipt_date < window_start or receipt_date > window_end:
+                continue
+            converted = self.fx_service.convert(item.amount, as_of_date)
+            collected = converted.amount_chf.multiply(factor).round_to_cents()
+            existing = receipts.get(receipt_date)
+            if existing is None:
+                receipts[receipt_date] = collected
+            else:
+                receipts[receipt_date] = existing.add(collected)
+        return receipts
+
+    def _flow_effects_chf(
+        self,
+        flows: list[ScheduledFlow],
+        as_of_date: date,
+        window_start: date,
+        window_end: date,
+    ) -> dict[date, Money]:
+        """Returns the signed CHF effect of the scheduled flows per date, identical in every scenario (REQ-008, REQ-009)."""
+        effects: dict[date, Money] = {}
+        for flow in flows:
+            flow_date = flow.flow_date
+            if flow_date < window_start or flow_date > window_end:
+                continue
+            converted = self.fx_service.convert(flow.amount, as_of_date).amount_chf
+            direction = flow.direction.strip().lower()
+            existing = effects.get(flow_date)
+            if existing is None:
+                existing = Money(Decimal("0"), "CHF")
+            if direction == "inflow":
+                effects[flow_date] = existing.add(converted)
+            elif direction == "outflow":
+                effects[flow_date] = existing.subtract(converted)
+            else:
+                raise ValidationError(
+                    "direction",
+                    f"The scheduled flow {flow.description} has no valid direction; please use inflow or outflow.",
+                )
+        return effects

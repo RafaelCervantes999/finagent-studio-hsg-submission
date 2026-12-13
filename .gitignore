@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+.venv/
+.runner-venv/
+__pycache__/
+.DS_Store
+workspaces/

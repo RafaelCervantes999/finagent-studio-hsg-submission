@@ -1,0 +1,17 @@
+@startuml
+title UC-02 View and sort expenses
+actor "User" as ACT_User
+participant "ExpenseApp" as CLS_ExpenseApp
+participant "ExpenseService" as CLS_ExpenseService
+participant "ExpenseRepository" as CLS_ExpenseRepository
+participant "ExpenseFilter" as CLS_ExpenseFilter
+
+ACT_User -> CLS_ExpenseApp : render_expense_list(sort_ascending)
+CLS_ExpenseApp -> CLS_ExpenseService : list_expenses(expense_filter, sort_ascending)
+CLS_ExpenseService -> CLS_ExpenseRepository : load_all()
+CLS_ExpenseRepository --> CLS_ExpenseService : list[Expense]
+CLS_ExpenseService -> CLS_ExpenseFilter : matches(expense)
+CLS_ExpenseFilter --> CLS_ExpenseService : bool
+CLS_ExpenseService --> CLS_ExpenseApp : list[Expense]
+CLS_ExpenseApp --> ACT_User : sorted expense list
+@enduml

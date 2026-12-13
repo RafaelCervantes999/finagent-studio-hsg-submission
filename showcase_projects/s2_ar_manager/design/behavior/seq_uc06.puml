@@ -1,0 +1,28 @@
+@startuml
+actor "AR clerk" as ACT_ARClerk
+participant "CLS_RateView" as RateView
+participant "CLS_FxRateService" as FxRateService
+participant "CLS_ExchangeRateRepository" as ExchangeRateRepository
+participant "CLS_InvoiceRepository" as InvoiceRepository
+participant "CLS_ExchangeRate" as ExchangeRate
+
+ACT_ARClerk -> RateView : submit_rate(currency, rate, effective_date)
+RateView -> FxRateService : create_rate(currency, rate, effective_date)
+FxRateService -> ExchangeRateRepository : exists(currency, effective_date, exclude_id)
+ExchangeRateRepository --> FxRateService : False
+FxRateService -> ExchangeRate : validate()
+ExchangeRate --> FxRateService : errors
+FxRateService -> ExchangeRateRepository : save(rate)
+ExchangeRateRepository --> FxRateService : None
+FxRateService --> RateView : rate
+
+ACT_ARClerk -> RateView : delete_rate(rate_id)
+RateView -> FxRateService : delete_rate(rate_id)
+FxRateService -> ExchangeRateRepository : get(rate_id)
+ExchangeRateRepository --> FxRateService : rate
+FxRateService -> InvoiceRepository : count_issued_using_rate(currency, effective_date)
+InvoiceRepository --> FxRateService : 0
+FxRateService -> ExchangeRateRepository : delete(rate_id)
+ExchangeRateRepository --> FxRateService : None
+FxRateService --> RateView : None
+@enduml

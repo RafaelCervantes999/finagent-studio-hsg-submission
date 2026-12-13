@@ -1,0 +1,202 @@
+[
+  {
+    "fingerprint": "277240a7861a952e",
+    "element": "ForecastService.summarize",
+    "kind": "signature",
+    "reason": "Design gap, not a code error: ForecastService.summarize takes collections_delay_days for REQ-017 and some modules import value types the design does not relate. The code is the reference; a design-follows-code remediation (B) follows right after this request closes.",
+    "accepted_at": "2026-12-07T21:53:33+00:00",
+    "request_id": null
+  },
+  {
+    "fingerprint": "4361b09842b05cf0",
+    "element": "CLS-AccountRepository",
+    "kind": "undeclared_dependency",
+    "reason": "Design gap, not a code error: ForecastService.summarize takes collections_delay_days for REQ-017 and some modules import value types the design does not relate. The code is the reference; a design-follows-code remediation (B) follows right after this request closes.",
+    "accepted_at": "2026-12-07T21:53:33+00:00",
+    "request_id": null
+  },
+  {
+    "fingerprint": "73e229b27cce11fa",
+    "element": "CLS-AccountService",
+    "kind": "undeclared_dependency",
+    "reason": "Design gap, not a code error: ForecastService.summarize takes collections_delay_days for REQ-017 and some modules import value types the design does not relate. The code is the reference; a design-follows-code remediation (B) follows right after this request closes.",
+    "accepted_at": "2026-12-07T21:53:33+00:00",
+    "request_id": null
+  },
+  {
+    "fingerprint": "1f7dac9cadaa8167",
+    "element": "CLS-App",
+    "kind": "undeclared_dependency",
+    "reason": "Design gap, not a code error: ForecastService.summarize takes collections_delay_days for REQ-017 and some modules import value types the design does not relate. The code is the reference; a design-follows-code remediation (B) follows right after this request closes.",
+    "accepted_at": "2026-12-07T21:53:33+00:00",
+    "request_id": null
+  },
+  {
+    "fingerprint": "5b447b3f9262d140",
+    "element": "CLS-App",
+    "kind": "undeclared_dependency",
+    "reason": "Design gap, not a code error: ForecastService.summarize takes collections_delay_days for REQ-017 and some modules import value types the design does not relate. The code is the reference; a design-follows-code remediation (B) follows right after this request closes.",
+    "accepted_at": "2026-12-07T21:53:33+00:00",
+    "request_id": null
+  },
+  {
+    "fingerprint": "fbbe7fb00ecf2719",
+    "element": "CLS-App",
+    "kind": "undeclared_dependency",
+    "reason": "Design gap, not a code error: ForecastService.summarize takes collections_delay_days for REQ-017 and some modules import value types the design does not relate. The code is the reference; a design-follows-code remediation (B) follows right after this request closes.",
+    "accepted_at": "2026-12-07T21:53:33+00:00",
+    "request_id": null
+  },
+  {
+    "fingerprint": "9ad3b95206d742f4",
+    "element": "CLS-App",
+    "kind": "undeclared_dependency",
+    "reason": "Design gap, not a code error: ForecastService.summarize takes collections_delay_days for REQ-017 and some modules import value types the design does not relate. The code is the reference; a design-follows-code remediation (B) follows right after this request closes.",
+    "accepted_at": "2026-12-07T21:53:33+00:00",
+    "request_id": null
+  },
+  {
+    "fingerprint": "90237a7429d11b97",
+    "element": "CLS-App",
+    "kind": "undeclared_dependency",
+    "reason": "Design gap, not a code error: ForecastService.summarize takes collections_delay_days for REQ-017 and some modules import value types the design does not relate. The code is the reference; a design-follows-code remediation (B) follows right after this request closes.",
+    "accepted_at": "2026-12-07T21:53:33+00:00",
+    "request_id": null
+  },
+  {
+    "fingerprint": "c5c8fd888f013f04",
+    "element": "CLS-App",
+    "kind": "undeclared_dependency",
+    "reason": "Design gap, not a code error: ForecastService.summarize takes collections_delay_days for REQ-017 and some modules import value types the design does not relate. The code is the reference; a design-follows-code remediation (B) follows right after this request closes.",
+    "accepted_at": "2026-12-07T21:53:33+00:00",
+    "request_id": null
+  },
+  {
+    "fingerprint": "781afe9d02a1a26d",
+    "element": "CLS-App",
+    "kind": "undeclared_dependency",
+    "reason": "Design gap, not a code error: ForecastService.summarize takes collections_delay_days for REQ-017 and some modules import value types the design does not relate. The code is the reference; a design-follows-code remediation (B) follows right after this request closes.",
+    "accepted_at": "2026-12-07T21:53:33+00:00",
+    "request_id": null
+  },
+  {
+    "fingerprint": "2729929a7295ecaa",
+    "element": "CLS-App",
+    "kind": "undeclared_dependency",
+    "reason": "Design gap, not a code error: ForecastService.summarize takes collections_delay_days for REQ-017 and some modules import value types the design does not relate. The code is the reference; a design-follows-code remediation (B) follows right after this request closes.",
+    "accepted_at": "2026-12-07T21:53:33+00:00",
+    "request_id": null
+  },
+  {
+    "fingerprint": "0602474ce44cbb13",
+    "element": "CLS-ArImportService",
+    "kind": "undeclared_dependency",
+    "reason": "Design gap, not a code error: ForecastService.summarize takes collections_delay_days for REQ-017 and some modules import value types the design does not relate. The code is the reference; a design-follows-code remediation (B) follows right after this request closes.",
+    "accepted_at": "2026-12-07T21:53:33+00:00",
+    "request_id": null
+  },
+  {
+    "fingerprint": "391322a296017257",
+    "element": "CLS-ArImportService",
+    "kind": "undeclared_dependency",
+    "reason": "Design gap, not a code error: ForecastService.summarize takes collections_delay_days for REQ-017 and some modules import value types the design does not relate. The code is the reference; a design-follows-code remediation (B) follows right after this request closes.",
+    "accepted_at": "2026-12-07T21:53:33+00:00",
+    "request_id": null
+  },
+  {
+    "fingerprint": "26a458655d06496f",
+    "element": "CLS-ArItemRepository",
+    "kind": "undeclared_dependency",
+    "reason": "Design gap, not a code error: ForecastService.summarize takes collections_delay_days for REQ-017 and some modules import value types the design does not relate. The code is the reference; a design-follows-code remediation (B) follows right after this request closes.",
+    "accepted_at": "2026-12-07T21:53:33+00:00",
+    "request_id": null
+  },
+  {
+    "fingerprint": "f2b014e5bc03d941",
+    "element": "CLS-CashPositionPage",
+    "kind": "undeclared_dependency",
+    "reason": "Design gap, not a code error: ForecastService.summarize takes collections_delay_days for REQ-017 and some modules import value types the design does not relate. The code is the reference; a design-follows-code remediation (B) follows right after this request closes.",
+    "accepted_at": "2026-12-07T21:53:33+00:00",
+    "request_id": null
+  },
+  {
+    "fingerprint": "4590fce44b699c89",
+    "element": "CLS-CashPositionPage",
+    "kind": "undeclared_dependency",
+    "reason": "Design gap, not a code error: ForecastService.summarize takes collections_delay_days for REQ-017 and some modules import value types the design does not relate. The code is the reference; a design-follows-code remediation (B) follows right after this request closes.",
+    "accepted_at": "2026-12-07T21:53:33+00:00",
+    "request_id": null
+  },
+  {
+    "fingerprint": "26fdc8f1435cdea3",
+    "element": "CLS-CashPositionService",
+    "kind": "undeclared_dependency",
+    "reason": "Design gap, not a code error: ForecastService.summarize takes collections_delay_days for REQ-017 and some modules import value types the design does not relate. The code is the reference; a design-follows-code remediation (B) follows right after this request closes.",
+    "accepted_at": "2026-12-07T21:53:33+00:00",
+    "request_id": null
+  },
+  {
+    "fingerprint": "0f773cfc68cb1bed",
+    "element": "CLS-CashPositionService",
+    "kind": "undeclared_dependency",
+    "reason": "Design gap, not a code error: ForecastService.summarize takes collections_delay_days for REQ-017 and some modules import value types the design does not relate. The code is the reference; a design-follows-code remediation (B) follows right after this request closes.",
+    "accepted_at": "2026-12-07T21:53:33+00:00",
+    "request_id": null
+  },
+  {
+    "fingerprint": "6f179c3b00a7c23f",
+    "element": "CLS-CashPositionService",
+    "kind": "undeclared_dependency",
+    "reason": "Design gap, not a code error: ForecastService.summarize takes collections_delay_days for REQ-017 and some modules import value types the design does not relate. The code is the reference; a design-follows-code remediation (B) follows right after this request closes.",
+    "accepted_at": "2026-12-07T21:53:33+00:00",
+    "request_id": null
+  },
+  {
+    "fingerprint": "d73395af60bd71b8",
+    "element": "CLS-CashPositionService",
+    "kind": "undeclared_dependency",
+    "reason": "Design gap, not a code error: ForecastService.summarize takes collections_delay_days for REQ-017 and some modules import value types the design does not relate. The code is the reference; a design-follows-code remediation (B) follows right after this request closes.",
+    "accepted_at": "2026-12-07T21:53:33+00:00",
+    "request_id": null
+  },
+  {
+    "fingerprint": "98494bd9c2588b20",
+    "element": "CLS-ForecastPage",
+    "kind": "undeclared_dependency",
+    "reason": "Design gap, not a code error: ForecastService.summarize takes collections_delay_days for REQ-017 and some modules import value types the design does not relate. The code is the reference; a design-follows-code remediation (B) follows right after this request closes.",
+    "accepted_at": "2026-12-07T21:53:33+00:00",
+    "request_id": null
+  },
+  {
+    "fingerprint": "7df400490da5533f",
+    "element": "CLS-ForecastPage",
+    "kind": "undeclared_dependency",
+    "reason": "Design gap, not a code error: ForecastService.summarize takes collections_delay_days for REQ-017 and some modules import value types the design does not relate. The code is the reference; a design-follows-code remediation (B) follows right after this request closes.",
+    "accepted_at": "2026-12-07T21:53:33+00:00",
+    "request_id": null
+  },
+  {
+    "fingerprint": "9e9ed8e31f5bbb4d",
+    "element": "CLS-ForecastService",
+    "kind": "undeclared_dependency",
+    "reason": "Design gap, not a code error: ForecastService.summarize takes collections_delay_days for REQ-017 and some modules import value types the design does not relate. The code is the reference; a design-follows-code remediation (B) follows right after this request closes.",
+    "accepted_at": "2026-12-07T21:53:33+00:00",
+    "request_id": null
+  },
+  {
+    "fingerprint": "394ff92ef4519176",
+    "element": "CLS-ForecastService",
+    "kind": "undeclared_dependency",
+    "reason": "Design gap, not a code error: ForecastService.summarize takes collections_delay_days for REQ-017 and some modules import value types the design does not relate. The code is the reference; a design-follows-code remediation (B) follows right after this request closes.",
+    "accepted_at": "2026-12-07T21:53:33+00:00",
+    "request_id": null
+  },
+  {
+    "fingerprint": "15d816f1ceb81afc",
+    "element": "CLS-ScheduledFlowRepository",
+    "kind": "undeclared_dependency",
+    "reason": "Design gap, not a code error: ForecastService.summarize takes collections_delay_days for REQ-017 and some modules import value types the design does not relate. The code is the reference; a design-follows-code remediation (B) follows right after this request closes.",
+    "accepted_at": "2026-12-07T21:53:33+00:00",
+    "request_id": null
+  }
+]

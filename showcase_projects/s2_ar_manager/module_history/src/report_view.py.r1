@@ -1,0 +1,344 @@
+"""Reporting screens for the Global Accounts Receivable Manager.
+
+Implements REQ-017 (overdue list), REQ-018 (aging report), REQ-019 (aging CSV
+export) and REQ-020 (dashboard).
+"""
+
+from __future__ import annotations
+
+from datetime import date
+
+import streamlit as st
+
+from src.aging_bucket import AgingBucket
+from src.aging_report import AgingReport
+from src.aging_service import AgingService
+from src.dashboard_service import DashboardService
+from src.dashboard_summary import DashboardSummary
+from src.invoice import Invoice
+from src.money import Money
+from src.validation_error import ValidationError
+
+
+_BUCKET_LABELS: dict[AgingBucket, str] = {
+    AgingBucket.CURRENT: "Current",
+    AgingBucket.DAYS_1_30: "1-30 days",
+    AgingBucket.DAYS_31_60: "31-60 days",
+    AgingBucket.DAYS_61_90: "61-90 days",
+    AgingBucket.OVER_90: "Over 90 days",
+}
+
+_MESSAGE_KEY = "report_message"
+
+
+class ReportView:
+    """Reporting screen sharing one as-of date across all reports.
+
+    Implements REQ-017, REQ-018, REQ-019 and REQ-020.
+    """
+
+    aging_service: AgingService
+    dashboard_service: DashboardService
+
+    def __init__(
+        self,
+        aging_service: AgingService,
+        dashboard_service: DashboardService,
+    ) -> None:
+        """Create the reporting screen with its aging and dashboard services.
+
+        Implements REQ-017, REQ-018, REQ-019 and REQ-020.
+        """
+        self.aging_service = aging_service
+        self.dashboard_service = dashboard_service
+
+    def render_overdue(self, as_of_date: date) -> None:
+        """Show every overdue invoice for the as-of date (REQ-017).
+
+        Args:
+            as_of_date: Calendar date the overdue list is computed for.
+        """
+        st.header("Overdue invoices")
+        st.caption(
+            "Every issued or partially paid invoice past its due date, "
+            "most overdue first, with its outstanding balance in the invoice "
+            "currency and in CHF."
+        )
+        self._show_message()
+
+        try:
+            invoices = self.aging_service.list_overdue(as_of_date)
+        except ValidationError as error:
+            st.error(error.message)
+            return
+
+        if not invoices:
+            st.info(
+                "No invoice is overdue on this date. Issue an invoice with a due "
+                "date before the as-of date to see it listed here."
+            )
+            return
+
+        client_names = self._client_names()
+        rows: list[dict[str, object]] = []
+        for invoice in invoices:
+            rows.append(
+                {
+                    "Invoice": invoice.number,
+                    "Client": self._client_name(invoice, client_names),
+                    "Due date": self._due_date_text(invoice),
+                    "Days overdue": invoice.days_overdue(as_of_date),
+                    "Outstanding": self._format_money(invoice.outstanding()),
+                    "Outstanding CHF": self._format_money(
+                        invoice.outstanding_chf()
+                    ),
+                }
+            )
+
+        st.dataframe(rows, hide_index=True, width="stretch")
+        st.caption(
+            f"{len(rows)} overdue invoice(s) as of {as_of_date.isoformat()}."
+        )
+
+    def render_aging(self, as_of_date: date) -> None:
+        """Show the bucketed aging report for the as-of date (REQ-018).
+
+        Args:
+            as_of_date: Calendar date the aging report is computed for.
+        """
+        st.header("Aging report")
+        st.caption(
+            "Outstanding CHF per invoice, placed in exactly one aging bucket "
+            "by how many days it is past its due date."
+        )
+        self._show_message()
+
+        try:
+            report = self.aging_service.build_aging_report(as_of_date)
+        except ValidationError as error:
+            st.error(error.message)
+            return
+
+        if not report.rows:
+            st.info(
+                "No open invoice balance to age on this date. Issue an invoice "
+                "to see it in the aging report."
+            )
+            return
+
+        rows: list[dict[str, object]] = []
+        for row in report.rows:
+            rows.append(
+                {
+                    "Invoice": row.invoice_number,
+                    "Client": row.client_name,
+                    "Currency": row.currency.value,
+                    "Outstanding": self._format_money(row.outstanding),
+                    "Outstanding CHF": self._format_money(row.outstanding_chf),
+                    "Due date": row.due_date.isoformat(),
+                    "Days overdue": row.days_overdue,
+                    "Bucket": self._bucket_label(row.bucket),
+                }
+            )
+        st.dataframe(rows, hide_index=True, width="stretch")
+
+        st.subheader("Totals per bucket")
+        totals_rows: list[dict[str, object]] = []
+        chart_data: dict[str, float] = {}
+        for bucket in AgingBucket:
+            total = report.total_for_bucket(bucket)
+            totals_rows.append(
+                {
+                    "Bucket": self._bucket_label(bucket),
+                    "Outstanding CHF": self._format_money(total),
+                }
+            )
+            chart_data[self._bucket_label(bucket)] = float(total.amount)
+        st.dataframe(totals_rows, hide_index=True, width="stretch")
+        st.bar_chart(chart_data)
+        st.caption(
+            f"Total outstanding CHF: {self._format_money(report.total_chf())} "
+            f"as of {as_of_date.isoformat()}."
+        )
+
+    def download_csv(self, as_of_date: date) -> None:
+        """Offer the aging report as a CSV download (REQ-019).
+
+        Args:
+            as_of_date: Calendar date the aging report is computed for.
+        """
+        st.header("Aging CSV export")
+        st.caption(
+            "Download the aging report of the chosen as-of date as a CSV file "
+            "with one total row per aging bucket."
+        )
+        self._show_message()
+
+        try:
+            csv_text = self.aging_service.export_csv(as_of_date)
+        except ValidationError as error:
+            st.error(error.message)
+            return
+
+        file_name = f"aging_{as_of_date.isoformat()}.csv"
+        clicked = st.download_button(
+            label="Download aging CSV",
+            data=csv_text,
+            file_name=file_name,
+            mime="text/csv",
+            key="aging_csv_download",
+        )
+        if clicked:
+            st.success(f"The aging report was downloaded as {file_name}.")
+
+    def render_dashboard(self, as_of_date: date) -> None:
+        """Show the receivables dashboard for the as-of date (REQ-020).
+
+        Args:
+            as_of_date: Calendar date the dashboard is computed for.
+        """
+        st.header("Dashboard")
+        st.caption(
+            "Total receivables and overdue amounts in CHF, broken down by "
+            "client and by currency, for the same as-of date as the aging report."
+        )
+        self._show_message()
+
+        try:
+            summary = self.dashboard_service.build_dashboard(as_of_date)
+        except ValidationError as error:
+            st.error(error.message)
+            return
+
+        if summary.total_receivables_chf.is_zero():
+            st.info(
+                "No open receivable on this date. Issue an invoice to see the "
+                "dashboard figures."
+            )
+            return
+
+        client_names = self._client_names()
+
+        metric_columns = st.columns(3)
+        metric_columns[0].metric(
+            "Total receivables (CHF)",
+            self._format_money(summary.total_receivables_chf),
+        )
+        metric_columns[1].metric(
+            "Overdue (CHF)",
+            self._format_money(summary.overdue_chf),
+        )
+        metric_columns[2].metric(
+            "Currencies with receivables",
+            str(len(summary.receivables_by_currency)),
+        )
+
+        st.subheader("Overdue amounts per currency")
+        if summary.overdue_by_currency:
+            overdue_rows: list[dict[str, object]] = []
+            overdue_chart: dict[str, float] = {}
+            for currency_key in sorted(summary.overdue_by_currency):
+                amount = summary.overdue_by_currency[currency_key]
+                overdue_rows.append(
+                    {
+                        "Currency": currency_key,
+                        "Overdue": self._format_money(amount),
+                    }
+                )
+                overdue_chart[currency_key] = float(amount.amount)
+            st.dataframe(overdue_rows, hide_index=True, width="stretch")
+            st.bar_chart(overdue_chart)
+        else:
+            st.info("No invoice is overdue on this date.")
+
+        st.subheader("Receivables by client (CHF)")
+        client_rows: list[dict[str, object]] = []
+        client_chart: dict[str, float] = {}
+        for client_id in sorted(summary.receivables_by_client):
+            amount = summary.receivables_by_client[client_id]
+            name = client_names.get(client_id, "Unknown client")
+            client_rows.append(
+                {
+                    "Client": name,
+                    "Outstanding CHF": self._format_money(amount),
+                }
+            )
+            client_chart[name] = float(amount.amount)
+        st.dataframe(client_rows, hide_index=True, width="stretch")
+        st.bar_chart(client_chart)
+
+        st.subheader("Receivables by currency (CHF)")
+        currency_rows: list[dict[str, object]] = []
+        currency_chart: dict[str, float] = {}
+        for currency_key in sorted(summary.receivables_by_currency):
+            amount = summary.receivables_by_currency[currency_key]
+            currency_rows.append(
+                {
+                    "Currency": currency_key,
+                    "Outstanding CHF": self._format_money(amount),
+                }
+            )
+            currency_chart[currency_key] = float(amount.amount)
+        st.dataframe(currency_rows, hide_index=True, width="stretch")
+        st.bar_chart(currency_chart)
+
+        st.subheader("Totals per currency in the original currency")
+        original_rows: list[dict[str, object]] = []
+        for currency_key in sorted(summary.totals_by_currency):
+            amount = summary.totals_by_currency[currency_key]
+            original_rows.append(
+                {
+                    "Currency": currency_key,
+                    "Outstanding": self._format_money(amount),
+                }
+            )
+        st.dataframe(original_rows, hide_index=True, width="stretch")
+        st.caption(f"Figures as of {as_of_date.isoformat()}.")
+
+    def _client_names(self) -> dict[str, str]:
+        """Return the stored client names by client identifier (REQ-017, REQ-020)."""
+        return {
+            client.id: client.name
+            for client in self.aging_service.client_repository.list_all()
+        }
+
+    @staticmethod
+    def _client_name(invoice: Invoice, client_names: dict[str, str]) -> str:
+        """Return the client name of an invoice for display (REQ-017)."""
+        return client_names.get(invoice.client_id, "Unknown client")
+
+    @staticmethod
+    def _due_date_text(invoice: Invoice) -> str:
+        """Return the due date of an invoice as text for display (REQ-017)."""
+        if invoice.due_date is None:
+            return ""
+        return invoice.due_date.isoformat()
+
+    @staticmethod
+    def _format_money(money: Money) -> str:
+        """Format a monetary amount with two decimals and its currency (REQ-017, REQ-020)."""
+        return f"{money.amount:.2f} {money.currency}"
+
+    @staticmethod
+    def _bucket_label(bucket: AgingBucket) -> str:
+        """Return the user-facing label of an aging bucket (REQ-018)."""
+        return _BUCKET_LABELS[bucket]
+
+    @staticmethod
+    def _show_message() -> None:
+        """Show the message kept from the previous action, if any (REQ-017, REQ-018, REQ-019, REQ-020)."""
+        message = st.session_state.pop(_MESSAGE_KEY, None)
+        if not message:
+            return
+        kind = message.get("kind", "success")
+        text = message.get("text", "")
+        if kind == "error":
+            st.error(text)
+        else:
+            st.success(text)
+
+    @staticmethod
+    def _keep_message(kind: str, text: str) -> None:
+        """Keep a message for the next page run and refresh the page (REQ-017, REQ-018, REQ-019, REQ-020)."""
+        st.session_state[_MESSAGE_KEY] = {"kind": kind, "text": text}
+        st.rerun()

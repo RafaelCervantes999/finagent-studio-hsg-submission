@@ -1,0 +1,11 @@
+@startuml
+title UC-08 Start the local Streamlit app
+actor "User" as ACT_User
+participant "ExpenseApp" as CLS_ExpenseApp
+participant "ExpenseService" as CLS_ExpenseService
+
+ACT_User -> CLS_ExpenseApp : run()
+CLS_ExpenseApp -> CLS_ExpenseService : load_expenses()
+CLS_ExpenseService --> CLS_ExpenseApp : list[Expense]
+CLS_ExpenseApp --> ACT_User : expense tracker page without login
+@enduml

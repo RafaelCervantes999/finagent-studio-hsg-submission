@@ -1,0 +1,421 @@
+{
+  "id": "run-001",
+  "started_at": "2026-12-07T18:00:19+00:00",
+  "source": "proposal",
+  "tests_version": 1,
+  "code_version": 1,
+  "files": [
+    "tests/test_req001_bank_accounts.py",
+    "tests/test_req002_ar_import.py",
+    "tests/test_req003_scheduled_flows.py",
+    "tests/test_req004_validation.py",
+    "tests/test_req005_fx_provider.py",
+    "tests/test_req006_fx_conversion.py",
+    "tests/test_req007_stale_balance.py",
+    "tests/test_req008_forecast_daily_series.py",
+    "tests/test_req009_ar_scenarios.py",
+    "tests/test_req010_forecast_summary.py",
+    "tests/test_req011_sqlite_persistence.py",
+    "tests/test_req012_deterministic_forecast.py",
+    "tests/test_req013_decimal_arithmetic.py",
+    "tests/test_req014_single_user_scope.py",
+    "tests/test_req015_cash_position_overview.py",
+    "tests/test_req016_dashboard_sections.py",
+    "tests/test_smoke_app.py"
+  ],
+  "status": "failed",
+  "exit_code": 1,
+  "duration": 2.09,
+  "cases": [
+    {
+      "nodeid": "tests/test_req001_bank_accounts.py",
+      "outcome": "error",
+      "requirements": [
+        "REQ-001"
+      ],
+      "duration": 0.0,
+      "message": "tests/test_req001_bank_accounts.py:6: in <module>\n    from src.account_repository import AccountRepository\nsrc/account_repository.py:8: in <module>\n    from src.bank_account import BankAccount\nsrc/bank_account.py:5: in <module>\n    from src.money import Money\nsrc/money.py:8: in <module>\n    class Money:\nsrc/money.py:19: in Money\n    def add(self, other: Money) -> Money:\n                         ^^^^^\nE   NameError: name 'Money' is not defined"
+    },
+    {
+      "nodeid": "tests/test_req002_ar_import.py",
+      "outcome": "error",
+      "requirements": [
+        "REQ-002"
+      ],
+      "duration": 0.0,
+      "message": "tests/test_req002_ar_import.py:7: in <module>\n    from src.ar_item_repository import ArItemRepository\nsrc/ar_item_repository.py:7: in <module>\n    from src.ar_item import ArItem\nsrc/ar_item.py:5: in <module>\n    from src.money import Money\nsrc/money.py:8: in <module>\n    class Money:\nsrc/money.py:19: in Money\n    def add(self, other: Money) -> Money:\n                         ^^^^^\nE   NameError: name 'Money' is not defined"
+    },
+    {
+      "nodeid": "tests/test_req003_scheduled_flows.py",
+      "outcome": "error",
+      "requirements": [
+        "REQ-003"
+      ],
+      "duration": 0.0,
+      "message": "tests/test_req003_scheduled_flows.py:6: in <module>\n    from src.account_repository import AccountRepository\nsrc/account_repository.py:8: in <module>\n    from src.bank_account import BankAccount\nsrc/bank_account.py:5: in <module>\n    from src.money import Money\nsrc/money.py:8: in <module>\n    class Money:\nsrc/money.py:19: in Money\n    def add(self, other: Money) -> Money:\n                         ^^^^^\nE   NameError: name 'Money' is not defined"
+    },
+    {
+      "nodeid": "tests/test_req004_validation.py",
+      "outcome": "error",
+      "requirements": [
+        "REQ-004"
+      ],
+      "duration": 0.0,
+      "message": "tests/test_req004_validation.py:5: in <module>\n    from src.account_repository import AccountRepository\nsrc/account_repository.py:8: in <module>\n    from src.bank_account import BankAccount\nsrc/bank_account.py:5: in <module>\n    from src.money import Money\nsrc/money.py:8: in <module>\n    class Money:\nsrc/money.py:19: in Money\n    def add(self, other: Money) -> Money:\n                         ^^^^^\nE   NameError: name 'Money' is not defined"
+    },
+    {
+      "nodeid": "tests/test_req005_fx_provider.py",
+      "outcome": "error",
+      "requirements": [
+        "REQ-005"
+      ],
+      "duration": 0.0,
+      "message": "tests/test_req005_fx_provider.py:6: in <module>\n    from src.account_repository import AccountRepository\nsrc/account_repository.py:8: in <module>\n    from src.bank_account import BankAccount\nsrc/bank_account.py:5: in <module>\n    from src.money import Money\nsrc/money.py:8: in <module>\n    class Money:\nsrc/money.py:19: in Money\n    def add(self, other: Money) -> Money:\n                         ^^^^^\nE   NameError: name 'Money' is not defined"
+    },
+    {
+      "nodeid": "tests/test_req006_fx_conversion.py",
+      "outcome": "error",
+      "requirements": [
+        "REQ-006"
+      ],
+      "duration": 0.0,
+      "message": "tests/test_req006_fx_conversion.py:8: in <module>\n    from src.conversion_result import ConversionResult\nsrc/conversion_result.py:7: in <module>\n    from src.money import Money\nsrc/money.py:8: in <module>\n    class Money:\nsrc/money.py:19: in Money\n    def add(self, other: Money) -> Money:\n                         ^^^^^\nE   NameError: name 'Money' is not defined"
+    },
+    {
+      "nodeid": "tests/test_req007_stale_balance.py",
+      "outcome": "error",
+      "requirements": [
+        "REQ-007"
+      ],
+      "duration": 0.0,
+      "message": "tests/test_req007_stale_balance.py:8: in <module>\n    from src.bank_account import BankAccount\nsrc/bank_account.py:5: in <module>\n    from src.money import Money\nsrc/money.py:8: in <module>\n    class Money:\nsrc/money.py:19: in Money\n    def add(self, other: Money) -> Money:\n                         ^^^^^\nE   NameError: name 'Money' is not defined"
+    },
+    {
+      "nodeid": "tests/test_req008_forecast_daily_series.py",
+      "outcome": "error",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.0,
+      "message": "tests/test_req008_forecast_daily_series.py:8: in <module>\n    from src.account_repository import AccountRepository\nsrc/account_repository.py:8: in <module>\n    from src.bank_account import BankAccount\nsrc/bank_account.py:5: in <module>\n    from src.money import Money\nsrc/money.py:8: in <module>\n    class Money:\nsrc/money.py:19: in Money\n    def add(self, other: Money) -> Money:\n                         ^^^^^\nE   NameError: name 'Money' is not defined"
+    },
+    {
+      "nodeid": "tests/test_req009_ar_scenarios.py",
+      "outcome": "error",
+      "requirements": [
+        "REQ-009"
+      ],
+      "duration": 0.0,
+      "message": "tests/test_req009_ar_scenarios.py:8: in <module>\n    from src.account_repository import AccountRepository\nsrc/account_repository.py:8: in <module>\n    from src.bank_account import BankAccount\nsrc/bank_account.py:5: in <module>\n    from src.money import Money\nsrc/money.py:8: in <module>\n    class Money:\nsrc/money.py:19: in Money\n    def add(self, other: Money) -> Money:\n                         ^^^^^\nE   NameError: name 'Money' is not defined"
+    },
+    {
+      "nodeid": "tests/test_req010_forecast_summary.py",
+      "outcome": "error",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.0,
+      "message": "tests/test_req010_forecast_summary.py:8: in <module>\n    from src.account_repository import AccountRepository\nsrc/account_repository.py:8: in <module>\n    from src.bank_account import BankAccount\nsrc/bank_account.py:5: in <module>\n    from src.money import Money\nsrc/money.py:8: in <module>\n    class Money:\nsrc/money.py:19: in Money\n    def add(self, other: Money) -> Money:\n                         ^^^^^\nE   NameError: name 'Money' is not defined"
+    },
+    {
+      "nodeid": "tests/test_req011_sqlite_persistence.py",
+      "outcome": "error",
+      "requirements": [
+        "REQ-011"
+      ],
+      "duration": 0.0,
+      "message": "tests/test_req011_sqlite_persistence.py:7: in <module>\n    from src.account_repository import AccountRepository\nsrc/account_repository.py:8: in <module>\n    from src.bank_account import BankAccount\nsrc/bank_account.py:5: in <module>\n    from src.money import Money\nsrc/money.py:8: in <module>\n    class Money:\nsrc/money.py:19: in Money\n    def add(self, other: Money) -> Money:\n                         ^^^^^\nE   NameError: name 'Money' is not defined"
+    },
+    {
+      "nodeid": "tests/test_req012_deterministic_forecast.py",
+      "outcome": "error",
+      "requirements": [
+        "REQ-012"
+      ],
+      "duration": 0.0,
+      "message": "tests/test_req012_deterministic_forecast.py:11: in <module>\n    from src.account_repository import AccountRepository\nsrc/account_repository.py:8: in <module>\n    from src.bank_account import BankAccount\nsrc/bank_account.py:5: in <module>\n    from src.money import Money\nsrc/money.py:8: in <module>\n    class Money:\nsrc/money.py:19: in Money\n    def add(self, other: Money) -> Money:\n                         ^^^^^\nE   NameError: name 'Money' is not defined"
+    },
+    {
+      "nodeid": "tests/test_req013_decimal_arithmetic.py",
+      "outcome": "error",
+      "requirements": [
+        "REQ-013"
+      ],
+      "duration": 0.0,
+      "message": "tests/test_req013_decimal_arithmetic.py:7: in <module>\n    from src.fx_service import FxService\nsrc/fx_service.py:8: in <module>\n    from src.conversion_result import ConversionResult\nsrc/conversion_result.py:7: in <module>\n    from src.money import Money\nsrc/money.py:8: in <module>\n    class Money:\nsrc/money.py:19: in Money\n    def add(self, other: Money) -> Money:\n                         ^^^^^\nE   NameError: name 'Money' is not defined"
+    },
+    {
+      "nodeid": "tests/test_req014_single_user_scope.py",
+      "outcome": "error",
+      "requirements": [
+        "REQ-014"
+      ],
+      "duration": 0.0,
+      "message": "tests/test_req014_single_user_scope.py:6: in <module>\n    from src.account_service import AccountService\nsrc/account_service.py:8: in <module>\n    from src.account_repository import AccountRepository\nsrc/account_repository.py:8: in <module>\n    from src.bank_account import BankAccount\nsrc/bank_account.py:5: in <module>\n    from src.money import Money\nsrc/money.py:8: in <module>\n    class Money:\nsrc/money.py:19: in Money\n    def add(self, other: Money) -> Money:\n                         ^^^^^\nE   NameError: name 'Money' is not defined"
+    },
+    {
+      "nodeid": "tests/test_req015_cash_position_overview.py",
+      "outcome": "error",
+      "requirements": [
+        "REQ-015"
+      ],
+      "duration": 0.0,
+      "message": "tests/test_req015_cash_position_overview.py:8: in <module>\n    from src.account_repository import AccountRepository\nsrc/account_repository.py:8: in <module>\n    from src.bank_account import BankAccount\nsrc/bank_account.py:5: in <module>\n    from src.money import Money\nsrc/money.py:8: in <module>\n    class Money:\nsrc/money.py:19: in Money\n    def add(self, other: Money) -> Money:\n                         ^^^^^\nE   NameError: name 'Money' is not defined"
+    },
+    {
+      "nodeid": "tests/test_req016_dashboard_sections.py",
+      "outcome": "error",
+      "requirements": [
+        "REQ-016"
+      ],
+      "duration": 0.0,
+      "message": "tests/test_req016_dashboard_sections.py:7: in <module>\n    from src.account_repository import AccountRepository\nsrc/account_repository.py:8: in <module>\n    from src.bank_account import BankAccount\nsrc/bank_account.py:5: in <module>\n    from src.money import Money\nsrc/money.py:8: in <module>\n    class Money:\nsrc/money.py:19: in Money\n    def add(self, other: Money) -> Money:\n                         ^^^^^\nE   NameError: name 'Money' is not defined"
+    },
+    {
+      "nodeid": "tests/test_smoke_app.py::test_smoke_app_account_page",
+      "outcome": "failed",
+      "requirements": [
+        "REQ-001"
+      ],
+      "duration": 0.142,
+      "message": "@pytest.mark.req('REQ-001')\n    def test_smoke_app_account_page():\n        app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / 'src/app.py'), default_timeout=30)\n        app.run()\n>       assert not app.exception\nE       assert not ElementList(_list=[Exception(message=\"name 'Money' is not defined\", stack_trace=['File \"/private/var/folders/90/rsd90l...roject/src/money.py\", line 19, in Money\\n    def add(self, other: Money) -> Money:\\n                         ^^^^^'])])\nE        +  where ElementList(_list=[Exception(message=\"name 'Money' is not defined\", stack_trace=['File \"/private/var/folders/90/rsd90l...roject/src/money.py\", line 19, in Money\\n    def add(self, other: Money) -> Money:\\n                         ^^^^^'])]) = AppTest(\\n    _script_path='sr...SpecialBlock(\\n            type='sidebar'\\n        ),\\n        2: SpecialBlock(\\n            type='event'\\n        )\\n    }\\n).exception\n\ntests/test_smoke_app.py:10: AssertionError"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "title": "Bank account registry",
+      "status": "failed",
+      "passed": 0,
+      "failed": 2
+    },
+    {
+      "id": "REQ-002",
+      "title": "AR schedule CSV import with per-row report",
+      "status": "failed",
+      "passed": 0,
+      "failed": 1
+    },
+    {
+      "id": "REQ-003",
+      "title": "Manually entered scheduled flows",
+      "status": "failed",
+      "passed": 0,
+      "failed": 1
+    },
+    {
+      "id": "REQ-004",
+      "title": "Rejection of invalid typed and imported values",
+      "status": "failed",
+      "passed": 0,
+      "failed": 1
+    },
+    {
+      "id": "REQ-005",
+      "title": "FX provider interface with mock fixture rates",
+      "status": "failed",
+      "passed": 0,
+      "failed": 1
+    },
+    {
+      "id": "REQ-006",
+      "title": "CHF conversion with recorded provenance",
+      "status": "failed",
+      "passed": 0,
+      "failed": 1
+    },
+    {
+      "id": "REQ-007",
+      "title": "Stale balance flag",
+      "status": "failed",
+      "passed": 0,
+      "failed": 1
+    },
+    {
+      "id": "REQ-008",
+      "title": "90-day daily cash forecast in CHF",
+      "status": "failed",
+      "passed": 0,
+      "failed": 1
+    },
+    {
+      "id": "REQ-009",
+      "title": "Three AR collection scenarios",
+      "status": "failed",
+      "passed": 0,
+      "failed": 1
+    },
+    {
+      "id": "REQ-010",
+      "title": "30/60/90-day summary",
+      "status": "failed",
+      "passed": 0,
+      "failed": 1
+    },
+    {
+      "id": "REQ-011",
+      "title": "SQLite persistence of core data",
+      "status": "failed",
+      "passed": 0,
+      "failed": 1
+    },
+    {
+      "id": "REQ-012",
+      "title": "Deterministic rule-based forecast",
+      "status": "failed",
+      "passed": 0,
+      "failed": 1
+    },
+    {
+      "id": "REQ-013",
+      "title": "Exact decimal arithmetic",
+      "status": "failed",
+      "passed": 0,
+      "failed": 1
+    },
+    {
+      "id": "REQ-014",
+      "title": "Single-user local application scope",
+      "status": "failed",
+      "passed": 0,
+      "failed": 1
+    },
+    {
+      "id": "REQ-015",
+      "title": "Cash position overview as of the as_of_date",
+      "status": "failed",
+      "passed": 0,
+      "failed": 1
+    },
+    {
+      "id": "REQ-016",
+      "title": "Streamlit dashboard with four sections",
+      "status": "failed",
+      "passed": 0,
+      "failed": 1
+    }
+  ],
+  "output": "in <module>\n    from src.fx_service import FxService\nsrc/fx_service.py:8: in <module>\n    from src.conversion_result import ConversionResult\nsrc/conversion_result.py:7: in <module>\n    from src.money import Money\nsrc/money.py:8: in <module>\n    class Money:\nsrc/money.py:19: in Money\n    def add(self, other: Money) -> Money:\n                         ^^^^^\nE   NameError: name 'Money' is not defined\n______________ ERROR collecting test_req014_single_user_scope.py _______________\ntests/test_req014_single_user_scope.py:6: in <module>\n    from src.account_service import AccountService\nsrc/account_service.py:8: in <module>\n    from src.account_repository import AccountRepository\nsrc/account_repository.py:8: in <module>\n    from src.bank_account import BankAccount\nsrc/bank_account.py:5: in <module>\n    from src.money import Money\nsrc/money.py:8: in <module>\n    class Money:\nsrc/money.py:19: in Money\n    def add(self, other: Money) -> Money:\n                         ^^^^^\nE   NameError: name 'Money' is not defined\n____________ ERROR collecting test_req015_cash_position_overview.py ____________\ntests/test_req015_cash_position_overview.py:8: in <module>\n    from src.account_repository import AccountRepository\nsrc/account_repository.py:8: in <module>\n    from src.bank_account import BankAccount\nsrc/bank_account.py:5: in <module>\n    from src.money import Money\nsrc/money.py:8: in <module>\n    class Money:\nsrc/money.py:19: in Money\n    def add(self, other: Money) -> Money:\n                         ^^^^^\nE   NameError: name 'Money' is not defined\n______________ ERROR collecting test_req016_dashboard_sections.py ______________\ntests/test_req016_dashboard_sections.py:7: in <module>\n    from src.account_repository import AccountRepository\nsrc/account_repository.py:8: in <module>\n    from src.bank_account import BankAccount\nsrc/bank_account.py:5: in <module>\n    from src.money import Money\nsrc/money.py:8: in <module>\n    class Money:\nsrc/money.py:19: in Money\n    def add(self, other: Money) -> Money:\n                         ^^^^^\nE   NameError: name 'Money' is not defined\n=================================== FAILURES ===================================\n_________________________ test_smoke_app_account_page __________________________\n\n    @pytest.mark.req('REQ-001')\n    def test_smoke_app_account_page():\n        app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / 'src/app.py'), default_timeout=30)\n        app.run()\n>       assert not app.exception\nE       assert not ElementList(_list=[Exception(message=\"name 'Money' is not defined\", stack_trace=['File \"/private/var/folders/90/rsd90l...roject/src/money.py\", line 19, in Money\\n    def add(self, other: Money) -> Money:\\n                         ^^^^^'])])\nE        +  where ElementList(_list=[Exception(message=\"name 'Money' is not defined\", stack_trace=['File \"/private/var/folders/90/rsd90l...roject/src/money.py\", line 19, in Money\\n    def add(self, other: Money) -> Money:\\n                         ^^^^^'])]) = AppTest(\\n    _script_path='/private/var/folders/90/rsd90l394t1gbdvqflt19dfr0000gp/T/finagent-tests-te12chml/project/sr...SpecialBlock(\\n            type='sidebar'\\n        ),\\n        2: SpecialBlock(\\n            type='event'\\n        )\\n    }\\n).exception\n\ntests/test_smoke_app.py:10: AssertionError\n----------------------------- Captured stderr call -----------------------------\n2026-12-07 19:00:20.861 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n2026-12-07 19:00:20.963 Uncaught app execution\nTraceback (most recent call last):\n  File \"/Users/benjamingoh/Desktop/HSG Y4S1/Coding with AI/Project/finagent-studio-team/.runner-venv/lib/python3.13/site-packages/streamlit/runtime/scriptrunner/exec_code.py\", line 136, in exec_func_with_error_handling\n    result = func()\n  File \"/Users/benjamingoh/Desktop/HSG Y4S1/Coding with AI/Project/finagent-studio-team/.runner-venv/lib/python3.13/site-packages/streamlit/runtime/scriptrunner/script_runner.py\", line 936, in code_to_exec\n    exec(code, module.__dict__)  # noqa: S102\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/90/rsd90l394t1gbdvqflt19dfr0000gp/T/finagent-tests-te12chml/project/src/app.py\", line 10, in <module>\n    from src.account_page import AccountPage\n  File \"/private/var/folders/90/rsd90l394t1gbdvqflt19dfr0000gp/T/finagent-tests-te12chml/project/src/account_page.py\", line 9, in <module>\n    from src.account_service import AccountService\n  File \"/private/var/folders/90/rsd90l394t1gbdvqflt19dfr0000gp/T/finagent-tests-te12chml/project/src/account_service.py\", line 8, in <module>\n    from src.account_repository import AccountRepository\n  File \"/private/var/folders/90/rsd90l394t1gbdvqflt19dfr0000gp/T/finagent-tests-te12chml/project/src/account_repository.py\", line 8, in <module>\n    from src.bank_account import BankAccount\n  File \"/private/var/folders/90/rsd90l394t1gbdvqflt19dfr0000gp/T/finagent-tests-te12chml/project/src/bank_account.py\", line 5, in <module>\n    from src.money import Money\n  File \"/private/var/folders/90/rsd90l394t1gbdvqflt19dfr0000gp/T/finagent-tests-te12chml/project/src/money.py\", line 8, in <module>\n    class Money:\n    ...<45 lines>...\n            return f\"Money(amount={self.amount!r}, currency={self.currency!r})\"\n  File \"/private/var/folders/90/rsd90l394t1gbdvqflt19dfr0000gp/T/finagent-tests-te12chml/project/src/money.py\", line 19, in Money\n    def add(self, other: Money) -> Money:\n                         ^^^^^\nNameError: name 'Money' is not defined. Did you mean: 'None'?\n------------------------------ Captured log call -------------------------------\nWARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:522 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\nERROR    streamlit.error_util:error_util.py:117 Uncaught app execution\nTraceback (most recent call last):\n  File \"/Users/benjamingoh/Desktop/HSG Y4S1/Coding with AI/Project/finagent-studio-team/.runner-venv/lib/python3.13/site-packages/streamlit/runtime/scriptrunner/exec_code.py\", line 136, in exec_func_with_error_handling\n    result = func()\n  File \"/Users/benjamingoh/Desktop/HSG Y4S1/Coding with AI/Project/finagent-studio-team/.runner-venv/lib/python3.13/site-packages/streamlit/runtime/scriptrunner/script_runner.py\", line 936, in code_to_exec\n    exec(code, module.__dict__)  # noqa: S102\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/90/rsd90l394t1gbdvqflt19dfr0000gp/T/finagent-tests-te12chml/project/src/app.py\", line 10, in <module>\n    from src.account_page import AccountPage\n  File \"/private/var/folders/90/rsd90l394t1gbdvqflt19dfr0000gp/T/finagent-tests-te12chml/project/src/account_page.py\", line 9, in <module>\n    from src.account_service import AccountService\n  File \"/private/var/folders/90/rsd90l394t1gbdvqflt19dfr0000gp/T/finagent-tests-te12chml/project/src/account_service.py\", line 8, in <module>\n    from src.account_repository import AccountRepository\n  File \"/private/var/folders/90/rsd90l394t1gbdvqflt19dfr0000gp/T/finagent-tests-te12chml/project/src/account_repository.py\", line 8, in <module>\n    from src.bank_account import BankAccount\n  File \"/private/var/folders/90/rsd90l394t1gbdvqflt19dfr0000gp/T/finagent-tests-te12chml/project/src/bank_account.py\", line 5, in <module>\n    from src.money import Money\n  File \"/private/var/folders/90/rsd90l394t1gbdvqflt19dfr0000gp/T/finagent-tests-te12chml/project/src/money.py\", line 8, in <module>\n    class Money:\n    ...<45 lines>...\n            return f\"Money(amount={self.amount!r}, currency={self.currency!r})\"\n  File \"/private/var/folders/90/rsd90l394t1gbdvqflt19dfr0000gp/T/finagent-tests-te12chml/project/src/money.py\", line 19, in Money\n    def add(self, other: Money) -> Money:\n                         ^^^^^\nNameError: name 'Money' is not defined. Did you mean: 'None'?\n1 failed, 16 errors in 1.27s\n",
+  "error": null,
+  "diagnoses": {
+    "tests/test_req001_bank_accounts.py": {
+      "route": "developer",
+      "diagnosis": "src/money.py fails at import time with NameError because the Money class body annotates `add(self, other: Money) -> Money` before the class name is bound, so every test importing AccountRepository (REQ-001) errors during collection; the test and REQ-001/REQ-013 are correct and the implementation is wrong.",
+      "refs": [
+        "REQ-001",
+        "REQ-013",
+        "src/money.py",
+        "tests/test_req001_bank_accounts.py",
+        "test_create_account_appears_in_list"
+      ],
+      "proposed_fix": "Add `from __future__ import annotations` at the top of src/money.py (or quote the annotations as `'Money'`) so the forward reference in `def add(self, other: Money) -> Money` is not evaluated at class-definition time; keep the exact-decimal behaviour required by REQ-013 unchanged."
+    },
+    "tests/test_req002_ar_import.py": {
+      "route": "developer",
+      "diagnosis": "src/money.py fails at import time with NameError because the Money class body annotates add() with the unquoted, not-yet-defined name Money, so every test importing it (tests/test_req002_ar_import.py, REQ-002) errors during collection; the test and requirement agree and the defect is in the code.",
+      "refs": [
+        "REQ-002",
+        "REQ-013",
+        "src/money.py",
+        "tests/test_req002_ar_import.py",
+        "Money.add",
+        "test_import_two_valid_rows"
+      ],
+      "proposed_fix": "In src/money.py add `from __future__ import annotations` as the first statement (or quote the annotations, e.g. `def add(self, other: \"Money\") -> \"Money\":`) so the Money class body no longer references the name before it is bound."
+    },
+    "tests/test_req003_scheduled_flows.py": {
+      "route": "developer",
+      "diagnosis": "src/money.py fails at import time because the class-body annotations in CLS-Money (e.g. `def add(self, other: Money) -> Money`) are evaluated eagerly without `from __future__ import annotations`, so `Money` is not yet defined — a code defect, not a test defect, since REQ-013/REQ-006 require the Money value object and the test only imports it.",
+      "refs": [
+        "src/money.py",
+        "CLS-Money",
+        "REQ-013",
+        "REQ-006",
+        "tests/test_req003_scheduled_flows.py"
+      ],
+      "proposed_fix": "Add `from __future__ import annotations` as the first statement of src/money.py (or quote the annotations as `'Money'`), so the Money class body can reference its own type without a NameError at import time."
+    },
+    "tests/test_req004_validation.py": {
+      "route": "developer",
+      "diagnosis": "src/money.py fails at import time with NameError because the class-body annotations `other: Money` / `-> Money` in CLS-Money are evaluated eagerly without `from __future__ import annotations`, so the whole REQ-004 test module (tests/test_req004_validation.py) errors on collection before any test runs.",
+      "refs": [
+        "src/money.py",
+        "CLS-Money",
+        "REQ-013",
+        "REQ-004",
+        "tests/test_req004_validation.py"
+      ],
+      "proposed_fix": "Add `from __future__ import annotations` as the first statement of src/money.py (or quote the self-referential annotations as `other: \"Money\" -> \"Money\"`), so the Money class body no longer references the not-yet-bound name; no change to the test is needed since the test and REQ-004 agree."
+    },
+    "tests/test_req005_fx_provider.py": {
+      "route": "developer",
+      "diagnosis": "src/money.py is missing `from __future__ import annotations`, so the `Money` return annotation on `Money.add` is evaluated eagerly while the class body is still executing and raises NameError, which breaks the import chain (account_repository → bank_account → money) for every test in tests/test_req005_fx_provider.py (REQ-005); the test itself is correct.",
+      "refs": [
+        "REQ-005",
+        "src/money.py",
+        "Money.add",
+        "tests/test_req005_fx_provider.py",
+        "test_mock_provider_returns_fixture_rate_effective_on_as_of_date"
+      ],
+      "proposed_fix": "Add `from __future__ import annotations` as the first import in src/money.py (or quote the annotations, e.g. `def add(self, other: \"Money\") -> \"Money\":`), so the forward reference to Money is not resolved at class-definition time."
+    },
+    "tests/test_req006_fx_conversion.py": {
+      "route": "developer",
+      "diagnosis": "src/money.py fails at import time with NameError because the `Money` return annotations on `add`/`subtract`/`multiply`/`round_to_cents` are evaluated eagerly and the module lacks `from __future__ import annotations`, so the whole REQ-006 test module cannot even import — the test itself is correct and matches the approved worked examples (7529.60 CHF, 4407.50 CHF, source 'base').",
+      "refs": [
+        "REQ-006",
+        "src/money.py",
+        "tests/test_req006_fx_conversion.py"
+      ],
+      "proposed_fix": "Add `from __future__ import annotations` as the first statement of src/money.py (as already done in src/fx_rate.py, src/fx_service.py and src/mock_fx_rate_provider.py), or quote the forward references (e.g. `def add(self, other: \"Money\") -> \"Money\":`), so the class body no longer resolves `Money` before the class exists."
+    },
+    "tests/test_req007_stale_balance.py": {
+      "route": "developer",
+      "diagnosis": "src/money.py fails at import time with NameError because the method annotations in class Money reference 'Money' before the class is bound, so the REQ-007 test module cannot be collected; the test itself matches the REQ-007 acceptance criteria and worked examples exactly.",
+      "refs": [
+        "REQ-007",
+        "src/money.py",
+        "tests/test_req007_stale_balance.py",
+        "Money.add",
+        "test_balance_14_days_before_as_of_date_is_stale"
+      ],
+      "proposed_fix": "Add 'from __future__ import annotations' as the first import in src/money.py (or quote the annotations as 'Money') so the forward references in add/subtract/_require_same_currency resolve lazily; no change to the test or to the is_stale logic in src/bank_account.py is needed."
+    },
+    "tests/test_req008_forecast_daily_series.py": {
+      "route": "developer",
+      "diagnosis": "src/money.py defines add/subtract with `Money` annotations but has no `from __future__ import annotations`, so the annotation is evaluated at class-definition time and raises NameError, breaking the import chain used by tests/test_req008_forecast_daily_series.py (REQ-013, REQ-008).",
+      "refs": [
+        "src/money.py",
+        "REQ-013",
+        "REQ-008",
+        "tests/test_req008_forecast_daily_series.py"
+      ],
+      "proposed_fix": "Add `from __future__ import annotations` as the first import in src/money.py (matching the other modules), or quote the annotations as `other: \"Money\"` / `-> \"Money\"`; the test itself is correct and needs no change."
+    }
+  },
+  "fingerprint": "01f6c776eebb9b7a73e49676fe540f8fad856353e6b231e6676eab9a34d3d1c8",
+  "staged": [
+    "tests/test_req001_bank_accounts.py",
+    "tests/test_req002_ar_import.py",
+    "tests/test_req003_scheduled_flows.py",
+    "tests/test_req004_validation.py",
+    "tests/test_req005_fx_provider.py",
+    "tests/test_req006_fx_conversion.py",
+    "tests/test_req007_stale_balance.py",
+    "tests/test_req008_forecast_daily_series.py",
+    "tests/test_req009_ar_scenarios.py",
+    "tests/test_req010_forecast_summary.py",
+    "tests/test_req011_sqlite_persistence.py",
+    "tests/test_req012_deterministic_forecast.py",
+    "tests/test_req013_decimal_arithmetic.py",
+    "tests/test_req014_single_user_scope.py",
+    "tests/test_req015_cash_position_overview.py",
+    "tests/test_req016_dashboard_sections.py",
+    "tests/test_smoke_app.py"
+  ],
+  "inputs": {
+    "requirements": 1,
+    "design": 1
+  },
+  "isolation": "os-sandbox"
+}

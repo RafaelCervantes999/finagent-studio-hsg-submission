@@ -1,0 +1,693 @@
+{
+  "project": "Global Accounts Receivable Manager",
+  "version": 1,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "title": "Client profiles",
+      "statement": "The system shall let the user create and edit client profiles holding name, country, contact email, billing currency and default payment terms in days.",
+      "type": "functional",
+      "priority": "must",
+      "acceptance": [
+        {
+          "given": "no clients exist",
+          "when": "the user creates client 'Acme GmbH', country 'Germany', email 'billing@acme.de', currency EUR, default terms 30",
+          "then": "the client is saved and listed with exactly those values"
+        },
+        {
+          "given": "client 'Acme GmbH' exists with default terms 30",
+          "when": "the user edits the default terms to 45",
+          "then": "the client stores 45 days and previously issued invoices keep their snapshotted terms"
+        }
+      ],
+      "examples": [],
+      "assumptions": [
+        "Default payment terms are an integer number of days; 0 means due on receipt."
+      ]
+    },
+    {
+      "id": "REQ-002",
+      "title": "Client field validation",
+      "statement": "The system shall validate client input: name required and unique case-insensitively (max 100 characters), country required (max 60 characters), contact email mandatory and of the form something@domain.tld, billing currency from the fixed list CHF, EUR, USD, GBP, JPY, and default terms an integer from 0 to 365.",
+      "type": "functional",
+      "priority": "must",
+      "acceptance": [
+        {
+          "given": "an existing client named 'Acme GmbH'",
+          "when": "the user creates another client named 'acme gmbh'",
+          "then": "the save is rejected with a duplicate-name error"
+        },
+        {
+          "given": "the client form is open",
+          "when": "the user enters email 'acme.de' and default terms 366",
+          "then": "the save is rejected with an invalid-email error and an out-of-range terms error"
+        },
+        {
+          "given": "the client form is open",
+          "when": "the user selects billing currency 'SEK'",
+          "then": "the currency is not offered because only CHF, EUR, USD, GBP and JPY are allowed"
+        }
+      ],
+      "examples": [],
+      "assumptions": [
+        "Email validation is a format check only, not a deliverability check."
+      ]
+    },
+    {
+      "id": "REQ-003",
+      "title": "Client deletion restriction",
+      "statement": "The system shall allow deleting a client only when that client has no invoices.",
+      "type": "functional",
+      "priority": "must",
+      "acceptance": [
+        {
+          "given": "client 'Acme GmbH' has one invoice",
+          "when": "the user attempts to delete the client",
+          "then": "the deletion is rejected and the client remains"
+        },
+        {
+          "given": "client 'Beta Ltd' has no invoices",
+          "when": "the user deletes the client",
+          "then": "the client is removed from the client list"
+        }
+      ],
+      "examples": [],
+      "assumptions": []
+    },
+    {
+      "id": "REQ-004",
+      "title": "Scope of client changes",
+      "statement": "The system shall apply changes to a client's billing currency or default terms only to invoices created afterwards, while a draft invoice keeps the currency it was created with and takes the client's terms at the moment it is issued.",
+      "type": "functional",
+      "priority": "must",
+      "acceptance": [
+        {
+          "given": "client 'Acme GmbH' is EUR with terms 30 and has a draft invoice in EUR",
+          "when": "the user changes the client currency to USD and terms to 45",
+          "then": "the existing draft stays in EUR and, when issued, uses 45 days"
+        },
+        {
+          "given": "an issued invoice for 'Acme GmbH' with terms 30",
+          "when": "the user changes the client default terms to 45",
+          "then": "the issued invoice keeps its snapshotted 30 days and due date"
+        }
+      ],
+      "examples": [],
+      "assumptions": []
+    },
+    {
+      "id": "REQ-005",
+      "title": "Invoice numbering",
+      "statement": "The system shall assign continuous invoice numbers INV-0001, INV-0002, ... when a draft is created and shall never reuse a number, even after a draft is deleted.",
+      "type": "functional",
+      "priority": "must",
+      "acceptance": [
+        {
+          "given": "no invoices exist",
+          "when": "the user creates a draft",
+          "then": "the draft is numbered INV-0001"
+        },
+        {
+          "given": "draft INV-0001 was created and then deleted",
+          "when": "the user creates a new draft",
+          "then": "the new draft is numbered INV-0002"
+        }
+      ],
+      "examples": [],
+      "assumptions": []
+    },
+    {
+      "id": "REQ-006",
+      "title": "Line items and invoice total",
+      "statement": "The system shall compute each line total as quantity times unit price rounded half-up to 2 decimals and stored, and the invoice total as the sum of the stored line totals, with quantity greater than zero and up to 2 decimals and unit price greater than zero with 2 decimals.",
+      "type": "functional",
+      "priority": "must",
+      "acceptance": [
+        {
+          "given": "a draft invoice",
+          "when": "the user adds a line with quantity 2.5 and unit price 100.00",
+          "then": "the line total is stored as 250.00"
+        },
+        {
+          "given": "a draft invoice",
+          "when": "the user enters quantity 0 or unit price 0.00",
+          "then": "the line is rejected with a validation error"
+        },
+        {
+          "given": "a draft invoice with no lines",
+          "when": "the user tries to issue it",
+          "then": "issuing is rejected because at least one line is required"
+        }
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "line1_quantity": "10",
+            "line1_unit_price": "150.00 EUR",
+            "line2_quantity": "1",
+            "line2_unit_price": "99.99 EUR"
+          },
+          "expected": {
+            "line1_total": "1500.00 EUR",
+            "line2_total": "99.99 EUR",
+            "invoice_total": "1599.99 EUR"
+          },
+          "note": "Computed with decimal_calc, ROUND_HALF_UP to 2 decimals."
+        }
+      ],
+      "assumptions": []
+    },
+    {
+      "id": "REQ-007",
+      "title": "Invoice editing and voiding",
+      "statement": "The system shall allow editing and deleting draft invoices, allow issued invoices to change only their notes (max 500 characters), allow voiding an issued invoice that has no payments, and never allow a void invoice to be re-issued.",
+      "type": "functional",
+      "priority": "must",
+      "acceptance": [
+        {
+          "given": "an issued invoice",
+          "when": "the user attempts to change a line or the currency",
+          "then": "the change is rejected"
+        },
+        {
+          "given": "an issued invoice with no payments",
+          "when": "the user voids it",
+          "then": "its status becomes void and it cannot be re-issued"
+        },
+        {
+          "given": "an issued invoice with one payment",
+          "when": "the user attempts to void it",
+          "then": "the void is rejected"
+        },
+        {
+          "given": "an issued invoice",
+          "when": "the user enters notes of 501 characters",
+          "then": "the save is rejected"
+        }
+      ],
+      "examples": [],
+      "assumptions": []
+    },
+    {
+      "id": "REQ-008",
+      "title": "Issue date validation",
+      "statement": "The system shall default the invoice issue date to today and allow a past issue date but never a future one.",
+      "type": "functional",
+      "priority": "must",
+      "acceptance": [
+        {
+          "given": "the invoice form is open on 2026-01-10",
+          "when": "the user leaves the issue date untouched",
+          "then": "the issue date is 2026-01-10"
+        },
+        {
+          "given": "the invoice form is open on 2026-01-10",
+          "when": "the user sets the issue date to 2026-01-11",
+          "then": "the save is rejected because the issue date is in the future"
+        },
+        {
+          "given": "the invoice form is open on 2026-01-10",
+          "when": "the user sets the issue date to 2025-12-01",
+          "then": "the past issue date is accepted"
+        }
+      ],
+      "examples": [],
+      "assumptions": []
+    },
+    {
+      "id": "REQ-009",
+      "title": "Payment terms snapshot and due date",
+      "statement": "The system shall snapshot the client's payment terms in days and the due date on the invoice when it is issued, with due date equal to issue date plus the terms in calendar days.",
+      "type": "functional",
+      "priority": "must",
+      "acceptance": [
+        {
+          "given": "a draft for a client with Net 30 terms",
+          "when": "the user issues it with issue date 2026-01-10",
+          "then": "the invoice stores terms 30 and due date 2026-02-09"
+        }
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "issue_date": "2026-01-10",
+            "terms_days": "30"
+          },
+          "expected": {
+            "due_date": "2026-02-09"
+          },
+          "note": "Computed with date_calc (calendar days)."
+        }
+      ],
+      "assumptions": []
+    },
+    {
+      "id": "REQ-010",
+      "title": "Exchange rate maintenance",
+      "statement": "The system shall let the user maintain manual exchange rates expressed as units of CHF per 1 unit of foreign currency, greater than zero with up to 6 decimals, at most one rate per currency per effective date, allowing future effective dates, with CHF to CHF fixed at 1.",
+      "type": "functional",
+      "priority": "must",
+      "acceptance": [
+        {
+          "given": "a rate for EUR effective 2026-01-01 exists",
+          "when": "the user enters a second EUR rate for 2026-01-01",
+          "then": "the save is rejected as a duplicate"
+        },
+        {
+          "given": "the rate form is open",
+          "when": "the user enters rate 0 or a rate with 7 decimals",
+          "then": "the save is rejected"
+        },
+        {
+          "given": "the rate form is open on 2026-01-10",
+          "when": "the user enters a EUR rate effective 2026-03-01",
+          "then": "the future-dated rate is accepted and applies only from 2026-03-01"
+        }
+      ],
+      "examples": [],
+      "assumptions": []
+    },
+    {
+      "id": "REQ-011",
+      "title": "Rate selection and snapshot on issue",
+      "statement": "The system shall use for an invoice the latest exchange rate whose effective date is on or before the invoice date, store that rate and its effective date on the invoice when issued, and refuse to issue an invoice when no such rate exists.",
+      "type": "functional",
+      "priority": "must",
+      "acceptance": [
+        {
+          "given": "EUR rates 0.9400 effective 2026-01-01 and 0.9425 effective 2026-01-05",
+          "when": "an invoice dated 2026-01-10 is issued",
+          "then": "the invoice stores rate 0.9425 with effective date 2026-01-05"
+        },
+        {
+          "given": "no EUR rate effective on or before the invoice date",
+          "when": "the user tries to issue a EUR invoice",
+          "then": "issuing is rejected"
+        },
+        {
+          "given": "an issued invoice storing rate 0.9425",
+          "when": "the user later adds a newer EUR rate",
+          "then": "the issued invoice's stored rate and CHF value are unchanged"
+        }
+      ],
+      "examples": [],
+      "assumptions": []
+    },
+    {
+      "id": "REQ-012",
+      "title": "Rate edit and delete restriction",
+      "statement": "The system shall allow editing or deleting an exchange rate only when no issued invoice uses it.",
+      "type": "functional",
+      "priority": "must",
+      "acceptance": [
+        {
+          "given": "an issued invoice stores the EUR rate effective 2026-01-05",
+          "when": "the user attempts to delete that rate",
+          "then": "the deletion is rejected"
+        },
+        {
+          "given": "a EUR rate effective 2026-03-01 is used by no issued invoice",
+          "when": "the user edits or deletes it",
+          "then": "the change is accepted"
+        }
+      ],
+      "examples": [],
+      "assumptions": []
+    },
+    {
+      "id": "REQ-013",
+      "title": "Invoice CHF value",
+      "statement": "The system shall compute an issued invoice's CHF value as its invoice total in the invoice currency multiplied by the stored issue rate, rounded half-up to 2 decimals.",
+      "type": "functional",
+      "priority": "must",
+      "acceptance": [
+        {
+          "given": "an issued EUR invoice totalling 1599.99 EUR with stored rate 0.9425",
+          "when": "the invoice is displayed",
+          "then": "its CHF value is 1507.99 CHF"
+        }
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "invoice_total": "1599.99 EUR",
+            "stored_rate": "0.9425"
+          },
+          "expected": {
+            "chf_value": "1507.99 CHF"
+          },
+          "note": "1599.99 x 0.9425 = 1507.990575, ROUND_HALF_UP to 2 decimals, computed with decimal_calc."
+        }
+      ],
+      "assumptions": []
+    },
+    {
+      "id": "REQ-014",
+      "title": "Recording payments",
+      "statement": "The system shall record each payment against exactly one issued or partially paid invoice in that invoice's currency, allow partial payments, reject a payment exceeding the outstanding balance, and reject payment dates before the invoice issue date or in the future.",
+      "type": "functional",
+      "priority": "must",
+      "acceptance": [
+        {
+          "given": "an issued invoice with 999.99 EUR outstanding",
+          "when": "the user records a payment of 1000.00 EUR",
+          "then": "the payment is rejected because it exceeds the outstanding balance"
+        },
+        {
+          "given": "an issued invoice dated 2026-01-10",
+          "when": "the user records a payment dated 2026-01-09 or a future date",
+          "then": "the payment is rejected"
+        },
+        {
+          "given": "a draft invoice",
+          "when": "the user attempts to record a payment",
+          "then": "the payment is rejected"
+        },
+        {
+          "given": "an issued invoice with 1599.99 EUR outstanding",
+          "when": "the user records a payment of 600.00 EUR dated 2026-02-01",
+          "then": "the payment is saved and the outstanding balance becomes 999.99 EUR"
+        }
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "invoice_total": "1599.99 EUR",
+            "payment": "600.00 EUR"
+          },
+          "expected": {
+            "outstanding_eur": "999.99 EUR",
+            "outstanding_chf": "942.49 CHF"
+          },
+          "note": "999.99 x 0.9425 = 942.490575, ROUND_HALF_UP to 2 decimals, computed with decimal_calc."
+        }
+      ],
+      "assumptions": []
+    },
+    {
+      "id": "REQ-015",
+      "title": "Payment deletion and derived status",
+      "statement": "The system shall not allow editing a payment but shall allow deleting it, and shall always derive invoice status from its payments as draft, issued, partially paid, paid or void.",
+      "type": "functional",
+      "priority": "must",
+      "acceptance": [
+        {
+          "given": "a paid invoice",
+          "when": "the user deletes its only payment",
+          "then": "the status reverts to issued"
+        },
+        {
+          "given": "a partially paid invoice",
+          "when": "the user deletes one of several payments so that the outstanding balance is still above zero",
+          "then": "the status remains partially paid"
+        },
+        {
+          "given": "a recorded payment",
+          "when": "the user attempts to edit its amount or date",
+          "then": "editing is not offered; only deletion is available"
+        }
+      ],
+      "examples": [],
+      "assumptions": []
+    },
+    {
+      "id": "REQ-016",
+      "title": "Outstanding balance",
+      "statement": "The system shall show each invoice's outstanding balance in the invoice currency and in CHF, where the CHF outstanding is the invoice-currency outstanding multiplied by the stored issue rate, rounded half-up to 2 decimals.",
+      "type": "functional",
+      "priority": "must",
+      "acceptance": [
+        {
+          "given": "an issued EUR invoice totalling 1599.99 EUR with stored rate 0.9425 and one payment of 600.00 EUR",
+          "when": "the invoice is displayed",
+          "then": "the outstanding balance is 999.99 EUR and 942.49 CHF"
+        }
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "invoice_total": "1599.99 EUR",
+            "payment": "600.00 EUR",
+            "stored_rate": "0.9425"
+          },
+          "expected": {
+            "outstanding_eur": "999.99 EUR",
+            "outstanding_chf": "942.49 CHF"
+          },
+          "note": "Computed with decimal_calc, ROUND_HALF_UP to 2 decimals."
+        }
+      ],
+      "assumptions": []
+    },
+    {
+      "id": "REQ-017",
+      "title": "Overdue invoices list",
+      "statement": "The system shall list, for a chosen as-of date defaulting to today, every issued or partially paid invoice with days overdue greater than zero, sorted by days overdue descending, showing invoice number, client, due date, days overdue, outstanding in the invoice currency and outstanding in CHF.",
+      "type": "functional",
+      "priority": "must",
+      "acceptance": [
+        {
+          "given": "INV-0001 is due 2026-02-09 with 999.99 EUR outstanding and INV-0002 is due 2026-03-01 with 500.00 EUR outstanding",
+          "when": "the user views the overdue list as of 2026-03-15",
+          "then": "INV-0001 is listed first with 34 days overdue and INV-0002 second with 14 days overdue, each showing outstanding in EUR and CHF"
+        },
+        {
+          "given": "an invoice is due on the as-of date",
+          "when": "the user views the overdue list",
+          "then": "that invoice is not listed"
+        }
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "due_date": "2026-02-09",
+            "as_of_date": "2026-03-15"
+          },
+          "expected": {
+            "days_overdue": "34",
+            "bucket": "31-60"
+          },
+          "note": "Computed with date_calc (days between)."
+        }
+      ],
+      "assumptions": []
+    },
+    {
+      "id": "REQ-018",
+      "title": "Aging report",
+      "statement": "The system shall produce an aging report for a chosen as-of date defaulting to today, placing each issued or partially paid invoice's CHF outstanding into exactly one bucket of current, 1-30, 31-60, 61-90 or over 90 days overdue, excluding draft, paid and void invoices, and treating an invoice due on the as-of date as current.",
+      "type": "functional",
+      "priority": "must",
+      "acceptance": [
+        {
+          "given": "INV-0001 is due 2026-02-09 with 942.49 CHF outstanding",
+          "when": "the aging report is run as of 2026-03-15",
+          "then": "INV-0001 appears in the 31-60 bucket with 942.49 CHF"
+        },
+        {
+          "given": "an invoice due on the as-of date",
+          "when": "the aging report is run",
+          "then": "the invoice is in the current bucket"
+        },
+        {
+          "given": "a paid invoice, a draft invoice and a void invoice",
+          "when": "the aging report is run",
+          "then": "none of them appears in any bucket"
+        }
+      ],
+      "examples": [
+        {
+          "inputs": {
+            "due_date": "2026-02-09",
+            "as_of_date": "2026-03-15",
+            "outstanding_chf": "942.49 CHF"
+          },
+          "expected": {
+            "days_overdue": "34",
+            "bucket": "31-60"
+          },
+          "note": "Computed with date_calc and decimal_calc."
+        }
+      ],
+      "assumptions": []
+    },
+    {
+      "id": "REQ-019",
+      "title": "Aging CSV export",
+      "statement": "The system shall export the aging report as a CSV file named aging_<as-of-date>.csv with columns invoice number, client, currency, outstanding in invoice currency, outstanding CHF, due date, days overdue and bucket, followed by one total row per bucket.",
+      "type": "functional",
+      "priority": "must",
+      "acceptance": [
+        {
+          "given": "the aging report is run as of 2026-03-15",
+          "when": "the user downloads the CSV",
+          "then": "the file is named aging_2026-03-15.csv and contains the eight columns plus one total row per bucket"
+        }
+      ],
+      "examples": [],
+      "assumptions": []
+    },
+    {
+      "id": "REQ-020",
+      "title": "Dashboard",
+      "statement": "The system shall show a dashboard for the same as-of date as the aging report with total receivables in CHF, overdue amounts in CHF and per currency, receivables by client and by currency, and totals per currency in the original currency.",
+      "type": "functional",
+      "priority": "must",
+      "acceptance": [
+        {
+          "given": "issued invoices in EUR and USD with outstanding balances",
+          "when": "the user opens the dashboard as of 2026-03-15",
+          "then": "total receivables in CHF, overdue amounts in CHF and per currency, and receivables by client and currency are shown, plus EUR and USD totals in their original currencies"
+        },
+        {
+          "given": "the user changes the as-of date on the dashboard",
+          "when": "the dashboard refreshes",
+          "then": "the aging report uses the same as-of date"
+        }
+      ],
+      "examples": [],
+      "assumptions": []
+    },
+    {
+      "id": "REQ-021",
+      "title": "Local persistence",
+      "statement": "The system shall persist all data in a single local JSON file written atomically so that data survives application restarts.",
+      "type": "functional",
+      "priority": "must",
+      "acceptance": [
+        {
+          "given": "clients, invoices, payments and rates were entered",
+          "when": "the application is closed and reopened",
+          "then": "all data is present unchanged"
+        },
+        {
+          "given": "a save is interrupted",
+          "when": "the application restarts",
+          "then": "the previous complete JSON file is intact"
+        }
+      ],
+      "examples": [],
+      "assumptions": []
+    },
+    {
+      "id": "REQ-022",
+      "title": "Invoice list search and sort",
+      "statement": "The system shall let the user search the invoice list by client name or invoice number and shall sort the list newest invoice number first.",
+      "type": "functional",
+      "priority": "must",
+      "acceptance": [
+        {
+          "given": "invoices INV-0001 to INV-0005 exist",
+          "when": "the user opens the invoice list",
+          "then": "INV-0005 is shown first and INV-0001 last"
+        },
+        {
+          "given": "invoices for 'Acme GmbH' and 'Beta Ltd' exist",
+          "when": "the user searches 'acme'",
+          "then": "only the Acme GmbH invoices are listed"
+        }
+      ],
+      "examples": [],
+      "assumptions": []
+    },
+    {
+      "id": "REQ-023",
+      "title": "Void invoice display",
+      "statement": "The system shall keep a void invoice visible in the invoice list with status void, its stored CHF value and an outstanding balance of 0.00, and shall exclude it from the aging report and dashboard.",
+      "type": "functional",
+      "priority": "must",
+      "acceptance": [
+        {
+          "given": "an issued invoice with stored CHF value 1507.99 CHF is voided",
+          "when": "the invoice list is viewed",
+          "then": "the invoice shows status void, 1507.99 CHF and outstanding 0.00"
+        },
+        {
+          "given": "a void invoice",
+          "when": "the aging report or dashboard is viewed",
+          "then": "the void invoice is not included"
+        }
+      ],
+      "examples": [],
+      "assumptions": []
+    },
+    {
+      "id": "REQ-024",
+      "title": "Exact decimal arithmetic",
+      "statement": "The system shall perform all money calculations with exact decimal arithmetic, never using binary floating point, applying ROUND_HALF_UP to 2 decimals at each line total, invoice total, conversion and payment.",
+      "type": "non_functional",
+      "priority": "must",
+      "acceptance": [
+        {
+          "given": "an invoice total of 1599.99 EUR and a stored rate of 0.9425",
+          "when": "the CHF value is computed",
+          "then": "the result is exactly 1507.99 CHF, not 1507.990575"
+        },
+        {
+          "given": "any money input",
+          "when": "it is stored or computed",
+          "then": "no binary floating-point value is used"
+        }
+      ],
+      "examples": [],
+      "assumptions": []
+    },
+    {
+      "id": "REQ-025",
+      "title": "Money storage precision",
+      "statement": "The system shall store every monetary amount with 2 decimals in every supported currency, including JPY.",
+      "type": "non_functional",
+      "priority": "must",
+      "acceptance": [
+        {
+          "given": "a JPY invoice",
+          "when": "amounts are stored and displayed",
+          "then": "they are shown with 2 decimals"
+        }
+      ],
+      "examples": [],
+      "assumptions": []
+    },
+    {
+      "id": "REQ-026",
+      "title": "Field length limits",
+      "statement": "The system shall enforce maximum lengths of 100 characters for client name, 60 for country and 500 for invoice notes.",
+      "type": "functional",
+      "priority": "must",
+      "acceptance": [
+        {
+          "given": "the client form is open",
+          "when": "the user enters a 101-character client name or a 61-character country",
+          "then": "the save is rejected"
+        },
+        {
+          "given": "an issued invoice",
+          "when": "the user enters 500-character notes",
+          "then": "the notes are saved"
+        }
+      ],
+      "examples": [],
+      "assumptions": []
+    },
+    {
+      "id": "REQ-027",
+      "title": "Single-user operation",
+      "statement": "The system shall operate as a single-user local application without logins or roles.",
+      "type": "non_functional",
+      "priority": "should",
+      "acceptance": [
+        {
+          "given": "the application is started",
+          "when": "the user opens it",
+          "then": "no login is requested and all functions are available"
+        }
+      ],
+      "examples": [],
+      "assumptions": []
+    }
+  ],
+  "open_questions": [
+    "Should the overdue-invoices list also be exportable to CSV, or is on-screen display sufficient?",
+    "Should void invoices be included in the dashboard's per-currency original-currency totals, or only in the invoice list?"
+  ]
+}

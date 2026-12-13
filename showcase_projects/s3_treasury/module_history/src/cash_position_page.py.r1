@@ -1,0 +1,224 @@
+"""Streamlit page that draws the cash position overview (REQ-015, REQ-016)."""
+
+from __future__ import annotations
+
+from decimal import Decimal
+
+import streamlit as st
+
+from src.cash_position_overview import CashPositionOverview
+from src.cash_position_row import CashPositionRow
+from src.cash_position_service import CashPositionService
+from src.currency_subtotal import CurrencySubtotal
+
+MESSAGE_KEY: str = "cash_position_message"
+
+
+class CashPositionPage:
+    """Page that only formats and draws the cash position overview (REQ-015, REQ-016)."""
+
+    cash_position_service: CashPositionService
+
+    def __init__(self, cash_position_service: CashPositionService) -> None:
+        """Create the page with the service that computes the overview it draws (REQ-015)."""
+        self.cash_position_service = cash_position_service
+
+    def render(self, overview: CashPositionOverview) -> None:
+        """Draws the account rows, currency subtotals, total cash and stale flags of the overview (REQ-015, REQ-016).
+
+        Args:
+            overview: The already computed cash position overview for its as_of_date.
+
+        Returns:
+            None. The overview is drawn on the Streamlit page.
+        """
+        st.header("Cash position")
+        st.caption(
+            "Every account with its balance in its own currency and in CHF, the subtotal per "
+            f"currency and the total cash, as of {overview.as_of_date.isoformat()}."
+        )
+
+        message = st.session_state.pop(MESSAGE_KEY, None)
+        if message:
+            st.success(str(message))
+
+        if not overview.rows:
+            st.info(
+                "No accounts yet. Add an account on the Accounts page to see the cash position."
+            )
+            return
+
+        stale_rows: list[CashPositionRow] = [row for row in overview.rows if row.stale]
+        missing_rows: list[CashPositionRow] = [
+            row for row in overview.rows if row.chf_equivalent is None
+        ]
+
+        self._render_key_figures(overview, stale_rows, missing_rows)
+        self._render_accounts_table(overview)
+        self._render_subtotals(overview.subtotals)
+        self._render_provenance(overview)
+        self._render_chart(overview)
+        self._render_flags(stale_rows, missing_rows)
+
+    def _render_key_figures(
+        self,
+        overview: CashPositionOverview,
+        stale_rows: list[CashPositionRow],
+        missing_rows: list[CashPositionRow],
+    ) -> None:
+        """Draws the total cash in CHF and the counts of accounts, currencies and stale balances (REQ-015)."""
+        first, second, third, fourth = st.columns(4)
+        first.metric(
+            "Total cash (CHF)",
+            overview.total_cash_chf.amount,
+            format="%,.2f",
+            border=True,
+        )
+        second.metric("Accounts", len(overview.rows), border=True)
+        third.metric("Currencies", len(overview.subtotals), border=True)
+        fourth.metric(
+            "Stale balances",
+            len(stale_rows),
+            delta=(
+                "needs a fresh balance" if stale_rows else "all balances current"
+            ),
+            delta_color="off",
+            delta_arrow="off",
+            border=True,
+        )
+        if missing_rows:
+            st.caption(
+                f"{len(missing_rows)} account(s) have no CHF equivalent because no rate is available."
+            )
+
+    def _render_accounts_table(self, overview: CashPositionOverview) -> None:
+        """Draws one row per account with its own-currency balance, CHF equivalent and stale flag (REQ-015)."""
+        st.subheader("Accounts")
+        ordered = sorted(
+            overview.rows,
+            key=lambda row: (
+                row.chf_equivalent is None,
+                -row.chf_equivalent.amount_chf.amount
+                if row.chf_equivalent is not None
+                else Decimal("0"),
+                row.account.name,
+            ),
+        )
+        table_rows: list[dict[str, object]] = []
+        for row in ordered:
+            account = row.account
+            table_rows.append(
+                {
+                    "Account": account.name,
+                    "Bank": account.bank,
+                    "Currency": account.currency,
+                    "Balance": account.balance.amount,
+                    "Balance date": account.balance_date,
+                    "CHF equivalent": (
+                        row.chf_equivalent.amount_chf.amount
+                        if row.chf_equivalent is not None
+                        else None
+                    ),
+                    "Stale": "Yes" if row.stale else "No",
+                    "Note": row.message or "",
+                }
+            )
+        st.dataframe(
+            table_rows,
+            hide_index=True,
+            width="stretch",
+            column_config={
+                "Balance": st.column_config.NumberColumn(format="%,.2f"),
+                "Balance date": st.column_config.DateColumn(format="YYYY-MM-DD"),
+                "CHF equivalent": st.column_config.NumberColumn(format="%,.2f"),
+            },
+        )
+
+    def _render_subtotals(self, subtotals: list[CurrencySubtotal]) -> None:
+        """Draws the subtotal of all accounts held in each currency (REQ-015)."""
+        st.subheader("Subtotals per currency")
+        if not subtotals:
+            st.info("No currency subtotals yet.")
+            return
+        table_rows: list[dict[str, object]] = [
+            {"Currency": subtotal.currency, "Total": subtotal.total.amount}
+            for subtotal in subtotals
+        ]
+        st.dataframe(
+            table_rows,
+            hide_index=True,
+            width="stretch",
+            column_config={
+                "Total": st.column_config.NumberColumn(format="%,.2f"),
+            },
+        )
+
+    def _render_provenance(self, overview: CashPositionOverview) -> None:
+        """Draws the pair, rate, effective date and source behind every CHF equivalent (REQ-015)."""
+        st.subheader("Conversion details")
+        table_rows: list[dict[str, object]] = []
+        for row in overview.rows:
+            conversion = row.chf_equivalent
+            if conversion is None:
+                continue
+            table_rows.append(
+                {
+                    "Account": row.account.name,
+                    "Pair": conversion.pair,
+                    "Rate": conversion.rate,
+                    "Effective date": conversion.effective_date,
+                    "Source": conversion.source,
+                }
+            )
+        if not table_rows:
+            st.info("No CHF equivalents to show yet.")
+            return
+        st.dataframe(
+            table_rows,
+            hide_index=True,
+            width="stretch",
+            column_config={
+                "Rate": st.column_config.NumberColumn(format="%,.4f"),
+                "Effective date": st.column_config.DateColumn(format="YYYY-MM-DD"),
+            },
+        )
+
+    def _render_chart(self, overview: CashPositionOverview) -> None:
+        """Draws the CHF equivalent per account so the accounts can be compared at a glance (REQ-015)."""
+        chart_rows: list[dict[str, object]] = []
+        for row in overview.rows:
+            conversion = row.chf_equivalent
+            if conversion is None:
+                continue
+            amount = conversion.amount_chf.amount
+            if amount < 0:
+                continue
+            chart_rows.append(
+                {"Account": row.account.name, "CHF equivalent": float(amount)}
+            )
+        if len(chart_rows) < 2 or not any(
+            entry["CHF equivalent"] > 0 for entry in chart_rows
+        ):
+            return
+        st.subheader("CHF equivalent per account")
+        st.bar_chart(
+            chart_rows,
+            x="Account",
+            y="CHF equivalent",
+            sort=False,
+            x_label="Account",
+            y_label="CHF equivalent (CHF)",
+        )
+
+    def _render_flags(
+        self,
+        stale_rows: list[CashPositionRow],
+        missing_rows: list[CashPositionRow],
+    ) -> None:
+        """Draws the stale-balance warning and the missing-rate messages of the overview (REQ-015)."""
+        if stale_rows:
+            names = ", ".join(row.account.name for row in stale_rows)
+            st.warning(f"Balance is stale for: {names}. Please record a fresh balance.")
+        for row in missing_rows:
+            if row.message:
+                st.error(row.message)

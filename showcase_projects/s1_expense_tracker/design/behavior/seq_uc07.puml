@@ -1,0 +1,22 @@
+@startuml
+title UC-07 Load and persist expenses
+actor "User" as ACT_User
+participant "ExpenseApp" as CLS_ExpenseApp
+participant "ExpenseService" as CLS_ExpenseService
+participant "ExpenseRepository" as CLS_ExpenseRepository
+participant "JsonExpenseRepository" as CLS_JsonExpenseRepository
+
+ACT_User -> CLS_ExpenseApp : run()
+CLS_ExpenseApp -> CLS_ExpenseService : load_expenses()
+CLS_ExpenseService -> CLS_ExpenseRepository : load_all()
+CLS_ExpenseRepository -> CLS_JsonExpenseRepository : load_all()
+CLS_JsonExpenseRepository --> CLS_ExpenseRepository : list[Expense]
+CLS_ExpenseRepository --> CLS_ExpenseService : list[Expense]
+CLS_ExpenseService --> CLS_ExpenseApp : list[Expense]
+CLS_ExpenseApp -> CLS_ExpenseService : add_expense(amount_text, expense_date, category, description)
+CLS_ExpenseService -> CLS_ExpenseRepository : save_all(expenses)
+CLS_ExpenseRepository -> CLS_JsonExpenseRepository : save_all(expenses)
+CLS_JsonExpenseRepository --> CLS_ExpenseRepository : None
+CLS_ExpenseRepository --> CLS_ExpenseService : None
+CLS_ExpenseService --> CLS_ExpenseApp : Expense
+@enduml

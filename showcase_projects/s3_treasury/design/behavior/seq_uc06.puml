@@ -1,0 +1,20 @@
+@startuml
+title UC-06 Open dashboard and select as_of_date
+actor "Treasury user" as ACT_TreasuryUser
+participant "App" as CLS_App
+participant "CashPositionPage" as CLS_CashPositionPage
+participant "AccountPage" as CLS_AccountPage
+participant "ScheduledFlowPage" as CLS_ScheduledFlowPage
+participant "ArImportPage" as CLS_ArImportPage
+participant "ForecastPage" as CLS_ForecastPage
+
+ACT_TreasuryUser -> CLS_App : run
+CLS_App -> CLS_App : build_services
+note right of CLS_App : default FX provider built with the three fixture rates, valid for every as_of_date
+CLS_App -> CLS_App : select_as_of_date
+CLS_App -> CLS_CashPositionPage : render
+CLS_App -> CLS_AccountPage : render
+CLS_App -> CLS_ScheduledFlowPage : render
+CLS_App -> CLS_ArImportPage : render
+CLS_App -> CLS_ForecastPage : render
+@enduml

@@ -1,0 +1,30 @@
+@startuml
+actor "AR clerk" as ACT_ARClerk
+participant "CLS_ReportView" as ReportView
+participant "CLS_AgingService" as AgingService
+participant "CLS_InvoiceRepository" as InvoiceRepository
+participant "CLS_ClientRepository" as ClientRepository
+participant "CLS_Invoice" as Invoice
+participant "CLS_AgingReport" as AgingReport
+
+ACT_ARClerk -> ReportView : render_aging(as_of_date)
+ReportView -> AgingService : build_aging_report(as_of_date)
+AgingService -> InvoiceRepository : list_all()
+InvoiceRepository --> AgingService : invoices
+loop each issued or partially paid invoice
+AgingService -> Invoice : aging_bucket(as_of_date)
+Invoice --> AgingService : bucket
+AgingService -> Invoice : outstanding_chf()
+Invoice --> AgingService : outstanding_chf
+AgingService -> ClientRepository : get(client_id)
+ClientRepository --> AgingService : client
+AgingService -> AgingReport : add_invoice(invoice, client_name)
+end
+AgingService --> ReportView : report
+
+ACT_ARClerk -> ReportView : download_csv(as_of_date)
+ReportView -> AgingService : export_csv(as_of_date)
+AgingService -> AgingReport : total_for_bucket(bucket)
+AgingReport --> AgingService : total
+AgingService --> ReportView : csv_text
+@enduml

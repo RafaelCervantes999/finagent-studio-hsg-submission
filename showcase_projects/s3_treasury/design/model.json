@@ -1,0 +1,2341 @@
+{
+  "project": "Treasury Cash Position and 90-Day Forecast Dashboard",
+  "version": 5,
+  "actors": [
+    {
+      "id": "ACT-TreasuryUser",
+      "name": "Treasury user",
+      "kind": "human",
+      "description": "Single local user who maintains accounts and flows and reads the cash position and forecast."
+    }
+  ],
+  "use_cases": [
+    {
+      "id": "UC-01",
+      "name": "Manage bank accounts",
+      "actors": [
+        "ACT-TreasuryUser"
+      ],
+      "traces": [
+        "REQ-001",
+        "REQ-004"
+      ],
+      "description": "Create, edit and delete bank accounts with validated currency, balance and balance date."
+    },
+    {
+      "id": "UC-02",
+      "name": "Import AR schedule CSV",
+      "actors": [
+        "ACT-TreasuryUser"
+      ],
+      "traces": [
+        "REQ-002",
+        "REQ-004"
+      ],
+      "description": "Import the fixed-schema AR CSV, store valid rows and report every rejected row."
+    },
+    {
+      "id": "UC-03",
+      "name": "Record scheduled flows",
+      "actors": [
+        "ACT-TreasuryUser"
+      ],
+      "traces": [
+        "REQ-003",
+        "REQ-004"
+      ],
+      "description": "Record an inflow or outflow with description, account, currency, amount and date."
+    },
+    {
+      "id": "UC-04",
+      "name": "View cash position overview",
+      "actors": [
+        "ACT-TreasuryUser"
+      ],
+      "traces": [
+        "REQ-015",
+        "REQ-007",
+        "REQ-006"
+      ],
+      "description": "Show every account with own-currency balance, CHF equivalent and provenance, currency subtotals, total cash and the stale flag."
+    },
+    {
+      "id": "UC-05",
+      "name": "View 90-day forecast and 30/60/90 summary",
+      "actors": [
+        "ACT-TreasuryUser"
+      ],
+      "traces": [
+        "REQ-008",
+        "REQ-009",
+        "REQ-010",
+        "REQ-012",
+        "REQ-017"
+      ],
+      "description": "Enter the collections delay (whole days 0 to 60, default 0), compute the three AR collection scenarios as 90 daily CHF points with AR receipt dates shifted by that delay and summarise them at 30, 60 and 90 days, showing the delay used."
+    },
+    {
+      "id": "UC-06",
+      "name": "Open dashboard and select as_of_date",
+      "actors": [
+        "ACT-TreasuryUser"
+      ],
+      "traces": [
+        "REQ-016",
+        "REQ-014"
+      ],
+      "description": "Start the local Streamlit dashboard, choose the as_of_date and reach the four sections without login."
+    }
+  ],
+  "classes": [
+    {
+      "id": "CLS-Money",
+      "name": "Money",
+      "kind": "class",
+      "layer": "domain",
+      "attributes": [
+        {
+          "name": "amount",
+          "type": "Decimal"
+        },
+        {
+          "name": "currency",
+          "type": "str"
+        }
+      ],
+      "methods": [
+        {
+          "name": "add",
+          "params": [
+            {
+              "name": "other",
+              "type": "Money"
+            }
+          ],
+          "returns": "Money",
+          "traces": [
+            "REQ-013"
+          ],
+          "description": "Returns the sum of two amounts in the same currency."
+        },
+        {
+          "name": "subtract",
+          "params": [
+            {
+              "name": "other",
+              "type": "Money"
+            }
+          ],
+          "returns": "Money",
+          "traces": [
+            "REQ-013"
+          ],
+          "description": "Returns the difference of two amounts in the same currency."
+        },
+        {
+          "name": "multiply",
+          "params": [
+            {
+              "name": "factor",
+              "type": "Decimal"
+            }
+          ],
+          "returns": "Money",
+          "traces": [
+            "REQ-006",
+            "REQ-013"
+          ],
+          "description": "Returns the product as an exact decimal value, unrounded."
+        },
+        {
+          "name": "round_to_cents",
+          "params": [],
+          "returns": "Money",
+          "traces": [
+            "REQ-006",
+            "REQ-013"
+          ],
+          "description": "Returns the amount rounded half-up to 2 decimals."
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-006",
+        "REQ-013"
+      ],
+      "rationale": "Value object that keeps every monetary amount as an exact Decimal together with its currency."
+    },
+    {
+      "id": "CLS-Currency",
+      "name": "Currency",
+      "kind": "enum",
+      "layer": "domain",
+      "attributes": [],
+      "methods": [],
+      "values": [
+        "CHF",
+        "EUR",
+        "USD",
+        "MXN"
+      ],
+      "traces": [
+        "REQ-004"
+      ],
+      "rationale": "Enumeration of the only four currencies the system accepts."
+    },
+    {
+      "id": "CLS-BankAccount",
+      "name": "BankAccount",
+      "kind": "class",
+      "layer": "domain",
+      "attributes": [
+        {
+          "name": "account_id",
+          "type": "str"
+        },
+        {
+          "name": "name",
+          "type": "str"
+        },
+        {
+          "name": "bank",
+          "type": "str"
+        },
+        {
+          "name": "currency",
+          "type": "str"
+        },
+        {
+          "name": "balance",
+          "type": "Money"
+        },
+        {
+          "name": "balance_date",
+          "type": "date"
+        }
+      ],
+      "methods": [
+        {
+          "name": "is_stale",
+          "params": [
+            {
+              "name": "as_of_date",
+              "type": "date"
+            },
+            {
+              "name": "threshold_days",
+              "type": "int"
+            }
+          ],
+          "returns": "bool",
+          "traces": [
+            "REQ-007"
+          ],
+          "description": "Returns True when the balance date is more than threshold_days before the as_of_date."
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-001",
+        "REQ-007"
+      ],
+      "rationale": "One bank account row with exactly one currency, its balance and the balance date used for the stale flag."
+    },
+    {
+      "id": "CLS-ScheduledFlow",
+      "name": "ScheduledFlow",
+      "kind": "class",
+      "layer": "domain",
+      "attributes": [
+        {
+          "name": "flow_id",
+          "type": "str"
+        },
+        {
+          "name": "description",
+          "type": "str"
+        },
+        {
+          "name": "account_id",
+          "type": "str"
+        },
+        {
+          "name": "currency",
+          "type": "str"
+        },
+        {
+          "name": "amount",
+          "type": "Money"
+        },
+        {
+          "name": "flow_date",
+          "type": "date"
+        },
+        {
+          "name": "direction",
+          "type": "str"
+        }
+      ],
+      "methods": [],
+      "values": [],
+      "traces": [
+        "REQ-003"
+      ],
+      "rationale": "A manually entered inflow or outflow on a given date for a given account."
+    },
+    {
+      "id": "CLS-ArItem",
+      "name": "ArItem",
+      "kind": "class",
+      "layer": "domain",
+      "attributes": [
+        {
+          "name": "ar_item_id",
+          "type": "str"
+        },
+        {
+          "name": "customer",
+          "type": "str"
+        },
+        {
+          "name": "invoice_id",
+          "type": "str"
+        },
+        {
+          "name": "currency",
+          "type": "str"
+        },
+        {
+          "name": "amount",
+          "type": "Money"
+        },
+        {
+          "name": "expected_receipt_date",
+          "type": "date"
+        }
+      ],
+      "methods": [],
+      "values": [],
+      "traces": [
+        "REQ-002"
+      ],
+      "rationale": "One valid accounts-receivable row imported from the CSV schedule."
+    },
+    {
+      "id": "CLS-FxRate",
+      "name": "FxRate",
+      "kind": "class",
+      "layer": "domain",
+      "attributes": [
+        {
+          "name": "pair",
+          "type": "str"
+        },
+        {
+          "name": "rate",
+          "type": "Decimal"
+        },
+        {
+          "name": "effective_date",
+          "type": "date"
+        },
+        {
+          "name": "source",
+          "type": "str"
+        }
+      ],
+      "methods": [],
+      "values": [],
+      "traces": [
+        "REQ-005",
+        "REQ-006"
+      ],
+      "rationale": "A rate for a currency pair that is effective on one date and names its source."
+    },
+    {
+      "id": "CLS-ConversionResult",
+      "name": "ConversionResult",
+      "kind": "class",
+      "layer": "domain",
+      "attributes": [
+        {
+          "name": "amount_chf",
+          "type": "Money"
+        },
+        {
+          "name": "pair",
+          "type": "str"
+        },
+        {
+          "name": "rate",
+          "type": "Decimal"
+        },
+        {
+          "name": "effective_date",
+          "type": "date"
+        },
+        {
+          "name": "source",
+          "type": "str"
+        }
+      ],
+      "methods": [],
+      "values": [],
+      "traces": [
+        "REQ-006",
+        "REQ-015"
+      ],
+      "rationale": "A CHF equivalent together with the provenance the overview must display."
+    },
+    {
+      "id": "CLS-ValidationError",
+      "name": "ValidationError",
+      "kind": "class",
+      "layer": "domain",
+      "attributes": [
+        {
+          "name": "field",
+          "type": "str"
+        },
+        {
+          "name": "message",
+          "type": "str"
+        }
+      ],
+      "methods": [],
+      "values": [],
+      "traces": [
+        "REQ-004"
+      ],
+      "rationale": "The single domain exception raised for every rejected typed or imported value and shown by the UI."
+    },
+    {
+      "id": "CLS-ValueParser",
+      "name": "ValueParser",
+      "kind": "class",
+      "layer": "domain",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "parse_amount",
+          "params": [
+            {
+              "name": "text",
+              "type": "str"
+            },
+            {
+              "name": "field",
+              "type": "str"
+            }
+          ],
+          "returns": "Money",
+          "traces": [
+            "REQ-004"
+          ],
+          "description": "Returns the parsed amount or raises ValidationError when it is malformed, has more than 2 decimals or carries an unknown currency."
+        },
+        {
+          "name": "parse_date",
+          "params": [
+            {
+              "name": "text",
+              "type": "str"
+            },
+            {
+              "name": "field",
+              "type": "str"
+            }
+          ],
+          "returns": "date",
+          "traces": [
+            "REQ-004"
+          ],
+          "description": "Returns the parsed date or raises ValidationError for an invalid date."
+        },
+        {
+          "name": "parse_currency",
+          "params": [
+            {
+              "name": "text",
+              "type": "str"
+            },
+            {
+              "name": "field",
+              "type": "str"
+            }
+          ],
+          "returns": "str",
+          "traces": [
+            "REQ-004"
+          ],
+          "description": "Returns the validated currency code or raises ValidationError for an unknown currency."
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-004"
+      ],
+      "rationale": "Central place that validates typed and imported values without ever rounding or repairing them."
+    },
+    {
+      "id": "CLS-ForecastPoint",
+      "name": "ForecastPoint",
+      "kind": "class",
+      "layer": "domain",
+      "attributes": [
+        {
+          "name": "point_date",
+          "type": "date"
+        },
+        {
+          "name": "balance_chf",
+          "type": "Money"
+        }
+      ],
+      "methods": [],
+      "values": [],
+      "traces": [
+        "REQ-008"
+      ],
+      "rationale": "One daily point of a forecast series in CHF."
+    },
+    {
+      "id": "CLS-ForecastScenario",
+      "name": "ForecastScenario",
+      "kind": "class",
+      "layer": "domain",
+      "attributes": [
+        {
+          "name": "name",
+          "type": "str"
+        },
+        {
+          "name": "points",
+          "type": "list[ForecastPoint]"
+        }
+      ],
+      "methods": [
+        {
+          "name": "balance_on",
+          "params": [
+            {
+              "name": "day_offset",
+              "type": "int"
+            }
+          ],
+          "returns": "Money",
+          "traces": [
+            "REQ-008",
+            "REQ-010"
+          ],
+          "description": "Returns the forecast balance in CHF at day_offset days after the as_of_date."
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-008",
+        "REQ-009"
+      ],
+      "rationale": "One of the three AR collection scenarios with its 90 daily CHF points."
+    },
+    {
+      "id": "CLS-ForecastSummary",
+      "name": "ForecastSummary",
+      "kind": "class",
+      "layer": "domain",
+      "attributes": [
+        {
+          "name": "scenario_name",
+          "type": "str"
+        },
+        {
+          "name": "collections_delay_days",
+          "type": "int"
+        },
+        {
+          "name": "day_30",
+          "type": "date"
+        },
+        {
+          "name": "day_60",
+          "type": "date"
+        },
+        {
+          "name": "day_90",
+          "type": "date"
+        },
+        {
+          "name": "balance_30d",
+          "type": "Money"
+        },
+        {
+          "name": "balance_60d",
+          "type": "Money"
+        },
+        {
+          "name": "balance_90d",
+          "type": "Money"
+        }
+      ],
+      "methods": [],
+      "values": [],
+      "traces": [
+        "REQ-010",
+        "REQ-017"
+      ],
+      "rationale": "The 30/60/90-day balances and dates of one scenario together with the collections delay used, ready for the summary table."
+    },
+    {
+      "id": "CLS-ForecastResult",
+      "name": "ForecastResult",
+      "kind": "class",
+      "layer": "domain",
+      "attributes": [
+        {
+          "name": "as_of_date",
+          "type": "date"
+        },
+        {
+          "name": "collections_delay_days",
+          "type": "int"
+        },
+        {
+          "name": "scenarios",
+          "type": "list[ForecastScenario]"
+        },
+        {
+          "name": "summaries",
+          "type": "list[ForecastSummary]"
+        }
+      ],
+      "methods": [],
+      "values": [],
+      "traces": [
+        "REQ-008",
+        "REQ-010",
+        "REQ-016",
+        "REQ-017"
+      ],
+      "rationale": "The single object the forecast page draws: the collections delay used, three scenario series and their summaries."
+    },
+    {
+      "id": "CLS-CashPositionRow",
+      "name": "CashPositionRow",
+      "kind": "class",
+      "layer": "domain",
+      "attributes": [
+        {
+          "name": "account",
+          "type": "BankAccount"
+        },
+        {
+          "name": "chf_equivalent",
+          "type": "ConversionResult | None"
+        },
+        {
+          "name": "stale",
+          "type": "bool"
+        },
+        {
+          "name": "message",
+          "type": "str | None"
+        }
+      ],
+      "methods": [],
+      "values": [],
+      "traces": [
+        "REQ-015",
+        "REQ-007"
+      ],
+      "rationale": "One account line of the overview with its CHF equivalent, stale flag and any missing-rate message."
+    },
+    {
+      "id": "CLS-CurrencySubtotal",
+      "name": "CurrencySubtotal",
+      "kind": "class",
+      "layer": "domain",
+      "attributes": [
+        {
+          "name": "currency",
+          "type": "str"
+        },
+        {
+          "name": "total",
+          "type": "Money"
+        }
+      ],
+      "methods": [],
+      "values": [],
+      "traces": [
+        "REQ-015"
+      ],
+      "rationale": "The subtotal of all accounts held in one currency."
+    },
+    {
+      "id": "CLS-CashPositionOverview",
+      "name": "CashPositionOverview",
+      "kind": "class",
+      "layer": "domain",
+      "attributes": [
+        {
+          "name": "as_of_date",
+          "type": "date"
+        },
+        {
+          "name": "rows",
+          "type": "list[CashPositionRow]"
+        },
+        {
+          "name": "subtotals",
+          "type": "list[CurrencySubtotal]"
+        },
+        {
+          "name": "total_cash_chf",
+          "type": "Money"
+        }
+      ],
+      "methods": [],
+      "values": [],
+      "traces": [
+        "REQ-015"
+      ],
+      "rationale": "The fully computed overview object the cash position page only formats and draws."
+    },
+    {
+      "id": "CLS-ImportReport",
+      "name": "ImportReport",
+      "kind": "class",
+      "layer": "domain",
+      "attributes": [
+        {
+          "name": "imported_count",
+          "type": "int"
+        },
+        {
+          "name": "rejected_rows",
+          "type": "list[RejectedRow]"
+        }
+      ],
+      "methods": [],
+      "values": [],
+      "traces": [
+        "REQ-002"
+      ],
+      "rationale": "The per-row result of one CSV import with the imported count and every rejection."
+    },
+    {
+      "id": "CLS-RejectedRow",
+      "name": "RejectedRow",
+      "kind": "class",
+      "layer": "domain",
+      "attributes": [
+        {
+          "name": "row_number",
+          "type": "int"
+        },
+        {
+          "name": "reason",
+          "type": "str"
+        }
+      ],
+      "methods": [],
+      "values": [],
+      "traces": [
+        "REQ-002",
+        "REQ-004"
+      ],
+      "rationale": "One rejected CSV row with its row number and the reason it was rejected."
+    },
+    {
+      "id": "CLS-AccountService",
+      "name": "AccountService",
+      "kind": "class",
+      "layer": "service",
+      "attributes": [
+        {
+          "name": "account_repository",
+          "type": "AccountRepository"
+        },
+        {
+          "name": "value_parser",
+          "type": "ValueParser"
+        }
+      ],
+      "methods": [
+        {
+          "name": "create_account",
+          "params": [
+            {
+              "name": "name",
+              "type": "str"
+            },
+            {
+              "name": "bank",
+              "type": "str"
+            },
+            {
+              "name": "currency",
+              "type": "str"
+            },
+            {
+              "name": "balance_text",
+              "type": "str"
+            },
+            {
+              "name": "balance_date_text",
+              "type": "str"
+            }
+          ],
+          "returns": "BankAccount",
+          "traces": [
+            "REQ-001",
+            "REQ-004"
+          ],
+          "description": "Returns the stored account after validating its currency, amount and balance date."
+        },
+        {
+          "name": "update_account",
+          "params": [
+            {
+              "name": "account_id",
+              "type": "str"
+            },
+            {
+              "name": "name",
+              "type": "str"
+            },
+            {
+              "name": "bank",
+              "type": "str"
+            },
+            {
+              "name": "currency",
+              "type": "str"
+            },
+            {
+              "name": "balance_text",
+              "type": "str"
+            },
+            {
+              "name": "balance_date_text",
+              "type": "str"
+            }
+          ],
+          "returns": "BankAccount",
+          "traces": [
+            "REQ-001",
+            "REQ-004"
+          ],
+          "description": "Returns the updated account and leaves its scheduled flows unchanged."
+        },
+        {
+          "name": "delete_account",
+          "params": [
+            {
+              "name": "account_id",
+              "type": "str"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-001"
+          ],
+          "description": "Deletes the account with that id."
+        },
+        {
+          "name": "list_accounts",
+          "params": [],
+          "returns": "list[BankAccount]",
+          "traces": [
+            "REQ-001",
+            "REQ-015"
+          ],
+          "description": "Returns all stored accounts ordered by name."
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-001",
+        "REQ-004"
+      ],
+      "rationale": "Service that validates and persists bank account create, edit and delete operations."
+    },
+    {
+      "id": "CLS-ScheduledFlowService",
+      "name": "ScheduledFlowService",
+      "kind": "class",
+      "layer": "service",
+      "attributes": [
+        {
+          "name": "flow_repository",
+          "type": "ScheduledFlowRepository"
+        },
+        {
+          "name": "account_repository",
+          "type": "AccountRepository"
+        },
+        {
+          "name": "value_parser",
+          "type": "ValueParser"
+        }
+      ],
+      "methods": [
+        {
+          "name": "record_flow",
+          "params": [
+            {
+              "name": "description",
+              "type": "str"
+            },
+            {
+              "name": "account_id",
+              "type": "str"
+            },
+            {
+              "name": "currency",
+              "type": "str"
+            },
+            {
+              "name": "amount_text",
+              "type": "str"
+            },
+            {
+              "name": "date_text",
+              "type": "str"
+            },
+            {
+              "name": "direction",
+              "type": "str"
+            }
+          ],
+          "returns": "ScheduledFlow",
+          "traces": [
+            "REQ-003",
+            "REQ-004"
+          ],
+          "description": "Returns the stored flow after validating its amount, currency, date and account."
+        },
+        {
+          "name": "list_flows",
+          "params": [],
+          "returns": "list[ScheduledFlow]",
+          "traces": [
+            "REQ-003"
+          ],
+          "description": "Returns all stored scheduled flows ordered by date."
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-003",
+        "REQ-004"
+      ],
+      "rationale": "Service that validates and stores manually entered scheduled flows."
+    },
+    {
+      "id": "CLS-ArImportService",
+      "name": "ArImportService",
+      "kind": "class",
+      "layer": "service",
+      "attributes": [
+        {
+          "name": "ar_item_repository",
+          "type": "ArItemRepository"
+        },
+        {
+          "name": "value_parser",
+          "type": "ValueParser"
+        }
+      ],
+      "methods": [
+        {
+          "name": "import_csv",
+          "params": [
+            {
+              "name": "file_path",
+              "type": "str"
+            }
+          ],
+          "returns": "ImportReport",
+          "traces": [
+            "REQ-002",
+            "REQ-004"
+          ],
+          "description": "Returns the per-row import report with the imported count and every rejected row with its row number and reason."
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-002",
+        "REQ-004"
+      ],
+      "rationale": "Service that reads the fixed-schema AR CSV, stores valid rows and reports each rejected row."
+    },
+    {
+      "id": "CLS-FxService",
+      "name": "FxService",
+      "kind": "class",
+      "layer": "service",
+      "attributes": [
+        {
+          "name": "rate_provider",
+          "type": "FxRateProvider"
+        }
+      ],
+      "methods": [
+        {
+          "name": "convert",
+          "params": [
+            {
+              "name": "amount",
+              "type": "Money"
+            },
+            {
+              "name": "as_of_date",
+              "type": "date"
+            }
+          ],
+          "returns": "ConversionResult",
+          "traces": [
+            "REQ-005",
+            "REQ-006"
+          ],
+          "description": "Returns the CHF equivalent rounded half-up to 2 decimals together with its pair, rate, effective date and source."
+        },
+        {
+          "name": "get_rate",
+          "params": [
+            {
+              "name": "pair",
+              "type": "str"
+            },
+            {
+              "name": "as_of_date",
+              "type": "date"
+            }
+          ],
+          "returns": "FxRate",
+          "traces": [
+            "REQ-005"
+          ],
+          "description": "Returns the rate effective on the as_of_date or raises ValidationError naming the pair and the date."
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-005",
+        "REQ-006"
+      ],
+      "rationale": "Service that turns an amount into its CHF equivalent with recorded provenance through the FX provider."
+    },
+    {
+      "id": "CLS-CashPositionService",
+      "name": "CashPositionService",
+      "kind": "class",
+      "layer": "service",
+      "attributes": [
+        {
+          "name": "account_repository",
+          "type": "AccountRepository"
+        },
+        {
+          "name": "fx_service",
+          "type": "FxService"
+        }
+      ],
+      "methods": [
+        {
+          "name": "get_overview",
+          "params": [
+            {
+              "name": "as_of_date",
+              "type": "date"
+            }
+          ],
+          "returns": "CashPositionOverview",
+          "traces": [
+            "REQ-015",
+            "REQ-007",
+            "REQ-006"
+          ],
+          "description": "Returns the overview with one row per account, the currency subtotals, the total cash in CHF and the stale flags."
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-015",
+        "REQ-007",
+        "REQ-006"
+      ],
+      "rationale": "Service that computes the whole cash position overview so the page only formats it."
+    },
+    {
+      "id": "CLS-ForecastService",
+      "name": "ForecastService",
+      "kind": "class",
+      "layer": "service",
+      "attributes": [
+        {
+          "name": "account_repository",
+          "type": "AccountRepository"
+        },
+        {
+          "name": "ar_item_repository",
+          "type": "ArItemRepository"
+        },
+        {
+          "name": "flow_repository",
+          "type": "ScheduledFlowRepository"
+        },
+        {
+          "name": "fx_service",
+          "type": "FxService"
+        }
+      ],
+      "methods": [
+        {
+          "name": "generate_forecast",
+          "params": [
+            {
+              "name": "as_of_date",
+              "type": "date"
+            },
+            {
+              "name": "collections_delay_days",
+              "type": "int"
+            }
+          ],
+          "returns": "ForecastResult",
+          "traces": [
+            "REQ-008",
+            "REQ-009",
+            "REQ-010",
+            "REQ-012",
+            "REQ-017"
+          ],
+          "description": "Returns the three scenarios with their 90 daily CHF points, the 30/60/90-day summaries and the collections delay used; collections_delay_days defaults to 0, must be a whole number from 0 to 60 (otherwise ValidationError is raised and nothing is stored) and shifts every AR receipt date before the collection factor is applied, while scheduled flows keep their dates."
+        },
+        {
+          "name": "_ar_receipts_chf",
+          "params": [
+            {
+              "name": "as_of_date",
+              "type": "date"
+            },
+            {
+              "name": "collections_delay_days",
+              "type": "int"
+            }
+          ],
+          "returns": "dict[date, Money]",
+          "traces": [
+            "REQ-008",
+            "REQ-009",
+            "REQ-017"
+          ],
+          "description": "Returns the CHF AR receipts keyed by their receipt date shifted later by collections_delay_days, dropping every item whose shifted date lies past the 90-day horizon."
+        },
+        {
+          "name": "summarize",
+          "params": [
+            {
+              "name": "scenario",
+              "type": "ForecastScenario"
+            },
+            {
+              "name": "as_of_date",
+              "type": "date"
+            }
+          ],
+          "returns": "ForecastSummary",
+          "traces": [
+            "REQ-010"
+          ],
+          "description": "Returns the 30/60/90-day balances and dates of one scenario."
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-008",
+        "REQ-009",
+        "REQ-010",
+        "REQ-012",
+        "REQ-017"
+      ],
+      "rationale": "Deterministic rule-based service that builds the 90-day daily forecast and the three AR collection scenarios with the collections delay applied to AR receipts only."
+    },
+    {
+      "id": "CLS-FxRateProvider",
+      "name": "FxRateProvider",
+      "kind": "interface",
+      "layer": "service",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "get_rate",
+          "params": [
+            {
+              "name": "pair",
+              "type": "str"
+            },
+            {
+              "name": "as_of_date",
+              "type": "date"
+            }
+          ],
+          "returns": "FxRate",
+          "traces": [
+            "REQ-005"
+          ],
+          "description": "Returns the rate effective on the as_of_date for the pair."
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-005"
+      ],
+      "rationale": "Interface that lets a real FX source replace the mock later without touching the services."
+    },
+    {
+      "id": "CLS-MockFxRateProvider",
+      "name": "MockFxRateProvider",
+      "kind": "class",
+      "layer": "service",
+      "attributes": [
+        {
+          "name": "fixture_rates",
+          "type": "list[FxRate]"
+        }
+      ],
+      "methods": [
+        {
+          "name": "get_rate",
+          "params": [
+            {
+              "name": "pair",
+              "type": "str"
+            },
+            {
+              "name": "as_of_date",
+              "type": "date"
+            }
+          ],
+          "returns": "FxRate",
+          "traces": [
+            "REQ-005"
+          ],
+          "description": "Returns the fixture rate of the pair-keyed fixture table stamped with the requested as_of_date as effective date and source 'mock', for any as_of_date the user selects; raises ValidationError naming the pair and the as_of_date when the pair has no fixture, with no fallback to another rate or date."
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-005"
+      ],
+      "rationale": "Default provider that serves the fixed fixture rates EUR/CHF 0.9412, USD/CHF 0.8815 and MXN/CHF 0.0440 for any requested as_of_date, stamping each returned rate with that date and source 'mock'."
+    },
+    {
+      "id": "CLS-Database",
+      "name": "Database",
+      "kind": "class",
+      "layer": "repository",
+      "attributes": [
+        {
+          "name": "path",
+          "type": "str"
+        }
+      ],
+      "methods": [
+        {
+          "name": "initialize_schema",
+          "params": [],
+          "returns": "None",
+          "traces": [
+            "REQ-011"
+          ],
+          "description": "Creates the account, scheduled flow and AR item tables if they do not exist."
+        },
+        {
+          "name": "connection",
+          "params": [],
+          "returns": "sqlite3.Connection",
+          "traces": [
+            "REQ-011"
+          ],
+          "description": "Returns an open connection to the SQLite database file."
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-011"
+      ],
+      "rationale": "Owns the SQLite file and its schema, which holds no history, version or audit tables."
+    },
+    {
+      "id": "CLS-AccountRepository",
+      "name": "AccountRepository",
+      "kind": "class",
+      "layer": "repository",
+      "attributes": [
+        {
+          "name": "database",
+          "type": "Database"
+        }
+      ],
+      "methods": [
+        {
+          "name": "save",
+          "params": [
+            {
+              "name": "account",
+              "type": "BankAccount"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-001",
+            "REQ-011"
+          ],
+          "description": "Inserts or updates the account row."
+        },
+        {
+          "name": "find_all",
+          "params": [],
+          "returns": "list[BankAccount]",
+          "traces": [
+            "REQ-001",
+            "REQ-011"
+          ],
+          "description": "Returns all accounts stored in SQLite."
+        },
+        {
+          "name": "find_by_id",
+          "params": [
+            {
+              "name": "account_id",
+              "type": "str"
+            }
+          ],
+          "returns": "BankAccount | None",
+          "traces": [
+            "REQ-001",
+            "REQ-011"
+          ],
+          "description": "Returns the account with that id or None when it does not exist."
+        },
+        {
+          "name": "delete",
+          "params": [
+            {
+              "name": "account_id",
+              "type": "str"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-001",
+            "REQ-011"
+          ],
+          "description": "Deletes the account row with that id."
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-001",
+        "REQ-011"
+      ],
+      "rationale": "SQLite-backed persistence of bank accounts."
+    },
+    {
+      "id": "CLS-ScheduledFlowRepository",
+      "name": "ScheduledFlowRepository",
+      "kind": "class",
+      "layer": "repository",
+      "attributes": [
+        {
+          "name": "database",
+          "type": "Database"
+        }
+      ],
+      "methods": [
+        {
+          "name": "save",
+          "params": [
+            {
+              "name": "flow",
+              "type": "ScheduledFlow"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-003",
+            "REQ-011"
+          ],
+          "description": "Inserts the scheduled flow row."
+        },
+        {
+          "name": "find_all",
+          "params": [],
+          "returns": "list[ScheduledFlow]",
+          "traces": [
+            "REQ-003",
+            "REQ-011"
+          ],
+          "description": "Returns all scheduled flows stored in SQLite."
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-003",
+        "REQ-011"
+      ],
+      "rationale": "SQLite-backed persistence of manually entered scheduled flows."
+    },
+    {
+      "id": "CLS-ArItemRepository",
+      "name": "ArItemRepository",
+      "kind": "class",
+      "layer": "repository",
+      "attributes": [
+        {
+          "name": "database",
+          "type": "Database"
+        }
+      ],
+      "methods": [
+        {
+          "name": "save_many",
+          "params": [
+            {
+              "name": "items",
+              "type": "list[ArItem]"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-002",
+            "REQ-011"
+          ],
+          "description": "Inserts all valid AR items of one import in a single transaction."
+        },
+        {
+          "name": "find_all",
+          "params": [],
+          "returns": "list[ArItem]",
+          "traces": [
+            "REQ-002",
+            "REQ-011"
+          ],
+          "description": "Returns all imported AR items stored in SQLite."
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-002",
+        "REQ-011"
+      ],
+      "rationale": "SQLite-backed persistence of the imported AR items."
+    },
+    {
+      "id": "CLS-App",
+      "name": "App",
+      "kind": "class",
+      "layer": "ui",
+      "attributes": [
+        {
+          "name": "account_service",
+          "type": "AccountService"
+        },
+        {
+          "name": "flow_service",
+          "type": "ScheduledFlowService"
+        },
+        {
+          "name": "ar_import_service",
+          "type": "ArImportService"
+        },
+        {
+          "name": "cash_position_service",
+          "type": "CashPositionService"
+        },
+        {
+          "name": "forecast_service",
+          "type": "ForecastService"
+        }
+      ],
+      "methods": [
+        {
+          "name": "build_services",
+          "params": [],
+          "returns": "dict",
+          "traces": [
+            "REQ-016",
+            "REQ-014",
+            "REQ-005"
+          ],
+          "description": "Returns the wired repositories and services keyed by name, without drawing anything; the default FX provider is a MockFxRateProvider constructed with the three fixture FxRate entries EUR/CHF 0.9412, USD/CHF 0.8815 and MXN/CHF 0.0440 (source 'mock') and handed to FxService, so the running app converts EUR, USD and MXN for every as_of_date."
+        },
+        {
+          "name": "select_as_of_date",
+          "params": [],
+          "returns": "date",
+          "traces": [
+            "REQ-016"
+          ],
+          "description": "Returns the as_of_date the user selected in the dashboard."
+        },
+        {
+          "name": "run",
+          "params": [],
+          "returns": "None",
+          "traces": [
+            "REQ-016",
+            "REQ-014"
+          ],
+          "description": "Builds the services and navigates from the overview to the account, flow, import and forecast pages."
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-016",
+        "REQ-014"
+      ],
+      "rationale": "Single Streamlit entry class that wires the services once, including the mock FX provider with its three fixture rates, and navigates the four dashboard sections."
+    },
+    {
+      "id": "CLS-CashPositionPage",
+      "name": "CashPositionPage",
+      "kind": "class",
+      "layer": "ui",
+      "attributes": [
+        {
+          "name": "cash_position_service",
+          "type": "CashPositionService"
+        }
+      ],
+      "methods": [
+        {
+          "name": "render",
+          "params": [
+            {
+              "name": "overview",
+              "type": "CashPositionOverview"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-015",
+            "REQ-016"
+          ],
+          "description": "Draws the account rows, currency subtotals, total cash and stale flags of the overview."
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-015",
+        "REQ-016"
+      ],
+      "rationale": "Page that only formats and draws the cash position overview."
+    },
+    {
+      "id": "CLS-AccountPage",
+      "name": "AccountPage",
+      "kind": "class",
+      "layer": "ui",
+      "attributes": [
+        {
+          "name": "account_service",
+          "type": "AccountService"
+        }
+      ],
+      "methods": [
+        {
+          "name": "render",
+          "params": [
+            {
+              "name": "accounts",
+              "type": "list[BankAccount]"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-001",
+            "REQ-016"
+          ],
+          "description": "Draws the account list and the account form."
+        },
+        {
+          "name": "create_account",
+          "params": [
+            {
+              "name": "name",
+              "type": "str"
+            },
+            {
+              "name": "bank",
+              "type": "str"
+            },
+            {
+              "name": "currency",
+              "type": "str"
+            },
+            {
+              "name": "balance_text",
+              "type": "str"
+            },
+            {
+              "name": "balance_date_text",
+              "type": "str"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-001"
+          ],
+          "description": "Handles the create action and shows any ValidationError message."
+        },
+        {
+          "name": "edit_account",
+          "params": [
+            {
+              "name": "account_id",
+              "type": "str"
+            },
+            {
+              "name": "name",
+              "type": "str"
+            },
+            {
+              "name": "bank",
+              "type": "str"
+            },
+            {
+              "name": "currency",
+              "type": "str"
+            },
+            {
+              "name": "balance_text",
+              "type": "str"
+            },
+            {
+              "name": "balance_date_text",
+              "type": "str"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-001"
+          ],
+          "description": "Handles the edit action and shows any ValidationError message."
+        },
+        {
+          "name": "delete_account",
+          "params": [
+            {
+              "name": "account_id",
+              "type": "str"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-001"
+          ],
+          "description": "Handles the delete action for one account."
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-001",
+        "REQ-016"
+      ],
+      "rationale": "Page where the user creates, edits and deletes bank accounts."
+    },
+    {
+      "id": "CLS-ScheduledFlowPage",
+      "name": "ScheduledFlowPage",
+      "kind": "class",
+      "layer": "ui",
+      "attributes": [
+        {
+          "name": "flow_service",
+          "type": "ScheduledFlowService"
+        }
+      ],
+      "methods": [
+        {
+          "name": "render",
+          "params": [
+            {
+              "name": "flows",
+              "type": "list[ScheduledFlow]"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-003",
+            "REQ-016"
+          ],
+          "description": "Draws the scheduled flow list and the flow form."
+        },
+        {
+          "name": "record_flow",
+          "params": [
+            {
+              "name": "description",
+              "type": "str"
+            },
+            {
+              "name": "account_id",
+              "type": "str"
+            },
+            {
+              "name": "currency",
+              "type": "str"
+            },
+            {
+              "name": "amount_text",
+              "type": "str"
+            },
+            {
+              "name": "date_text",
+              "type": "str"
+            },
+            {
+              "name": "direction",
+              "type": "str"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-003"
+          ],
+          "description": "Handles the record action and shows any ValidationError message."
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-003",
+        "REQ-016"
+      ],
+      "rationale": "Page where the user records scheduled inflows and outflows."
+    },
+    {
+      "id": "CLS-ArImportPage",
+      "name": "ArImportPage",
+      "kind": "class",
+      "layer": "ui",
+      "attributes": [
+        {
+          "name": "ar_import_service",
+          "type": "ArImportService"
+        }
+      ],
+      "methods": [
+        {
+          "name": "render",
+          "params": [
+            {
+              "name": "report",
+              "type": "ImportReport"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-002",
+            "REQ-016"
+          ],
+          "description": "Draws the per-row import report with imported and rejected rows and their reasons."
+        },
+        {
+          "name": "import_csv",
+          "params": [
+            {
+              "name": "file_path",
+              "type": "str"
+            }
+          ],
+          "returns": "ImportReport",
+          "traces": [
+            "REQ-002"
+          ],
+          "description": "Returns the per-row report of the CSV file the user uploaded."
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-002",
+        "REQ-016"
+      ],
+      "rationale": "Page where the user uploads the AR CSV and reads the per-row report."
+    },
+    {
+      "id": "CLS-ForecastPage",
+      "name": "ForecastPage",
+      "kind": "class",
+      "layer": "ui",
+      "attributes": [
+        {
+          "name": "forecast_service",
+          "type": "ForecastService"
+        }
+      ],
+      "methods": [
+        {
+          "name": "render",
+          "params": [
+            {
+              "name": "result",
+              "type": "ForecastResult"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-008",
+            "REQ-010",
+            "REQ-016",
+            "REQ-017"
+          ],
+          "description": "Draws the collections-delay input (whole days 0 to 60, default 0), the three-scenario chart, the 30/60/90-day summary table and the delay used with the summary."
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-008",
+        "REQ-010",
+        "REQ-016",
+        "REQ-017"
+      ],
+      "rationale": "Page that only formats and draws the forecast chart, the collections-delay input and the summary table with the delay used."
+    }
+  ],
+  "relations": [
+    {
+      "from": "CLS-AccountService",
+      "to": "CLS-AccountRepository",
+      "kind": "association",
+      "label": "account_repository",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-AccountService",
+      "to": "CLS-ValueParser",
+      "kind": "association",
+      "label": "value_parser",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-ScheduledFlowService",
+      "to": "CLS-ScheduledFlowRepository",
+      "kind": "association",
+      "label": "flow_repository",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-ScheduledFlowService",
+      "to": "CLS-AccountRepository",
+      "kind": "association",
+      "label": "account_repository",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-ScheduledFlowService",
+      "to": "CLS-ValueParser",
+      "kind": "association",
+      "label": "value_parser",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-ArImportService",
+      "to": "CLS-ArItemRepository",
+      "kind": "association",
+      "label": "ar_item_repository",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-ArImportService",
+      "to": "CLS-ValueParser",
+      "kind": "association",
+      "label": "value_parser",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-FxService",
+      "to": "CLS-FxRateProvider",
+      "kind": "association",
+      "label": "rate_provider",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-MockFxRateProvider",
+      "to": "CLS-FxRateProvider",
+      "kind": "realization",
+      "label": null,
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-MockFxRateProvider",
+      "to": "CLS-FxRate",
+      "kind": "aggregation",
+      "label": "fixture_rates",
+      "source_multiplicity": null,
+      "target_multiplicity": "*"
+    },
+    {
+      "from": "CLS-CashPositionService",
+      "to": "CLS-AccountRepository",
+      "kind": "association",
+      "label": "account_repository",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-CashPositionService",
+      "to": "CLS-FxService",
+      "kind": "association",
+      "label": "fx_service",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-ForecastService",
+      "to": "CLS-AccountRepository",
+      "kind": "association",
+      "label": "account_repository",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-ForecastService",
+      "to": "CLS-ArItemRepository",
+      "kind": "association",
+      "label": "ar_item_repository",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-ForecastService",
+      "to": "CLS-ScheduledFlowRepository",
+      "kind": "association",
+      "label": "flow_repository",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-ForecastService",
+      "to": "CLS-FxService",
+      "kind": "association",
+      "label": "fx_service",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-AccountRepository",
+      "to": "CLS-Database",
+      "kind": "association",
+      "label": "database",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-ScheduledFlowRepository",
+      "to": "CLS-Database",
+      "kind": "association",
+      "label": "database",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-ArItemRepository",
+      "to": "CLS-Database",
+      "kind": "association",
+      "label": "database",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-App",
+      "to": "CLS-AccountService",
+      "kind": "association",
+      "label": "account_service",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-App",
+      "to": "CLS-ScheduledFlowService",
+      "kind": "association",
+      "label": "flow_service",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-App",
+      "to": "CLS-ArImportService",
+      "kind": "association",
+      "label": "ar_import_service",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-App",
+      "to": "CLS-CashPositionService",
+      "kind": "association",
+      "label": "cash_position_service",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-App",
+      "to": "CLS-ForecastService",
+      "kind": "association",
+      "label": "forecast_service",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-App",
+      "to": "CLS-CashPositionPage",
+      "kind": "aggregation",
+      "label": "pages",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-App",
+      "to": "CLS-AccountPage",
+      "kind": "aggregation",
+      "label": "pages",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-App",
+      "to": "CLS-ScheduledFlowPage",
+      "kind": "aggregation",
+      "label": "pages",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-App",
+      "to": "CLS-ArImportPage",
+      "kind": "aggregation",
+      "label": "pages",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-App",
+      "to": "CLS-ForecastPage",
+      "kind": "aggregation",
+      "label": "pages",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-CashPositionPage",
+      "to": "CLS-CashPositionService",
+      "kind": "association",
+      "label": "cash_position_service",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-AccountPage",
+      "to": "CLS-AccountService",
+      "kind": "association",
+      "label": "account_service",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-ScheduledFlowPage",
+      "to": "CLS-ScheduledFlowService",
+      "kind": "association",
+      "label": "flow_service",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-ArImportPage",
+      "to": "CLS-ArImportService",
+      "kind": "association",
+      "label": "ar_import_service",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-ForecastPage",
+      "to": "CLS-ForecastService",
+      "kind": "association",
+      "label": "forecast_service",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-BankAccount",
+      "to": "CLS-Money",
+      "kind": "composition",
+      "label": "balance",
+      "source_multiplicity": null,
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-ScheduledFlow",
+      "to": "CLS-Money",
+      "kind": "composition",
+      "label": "amount",
+      "source_multiplicity": null,
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-ArItem",
+      "to": "CLS-Money",
+      "kind": "composition",
+      "label": "amount",
+      "source_multiplicity": null,
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-ConversionResult",
+      "to": "CLS-Money",
+      "kind": "composition",
+      "label": "amount_chf",
+      "source_multiplicity": null,
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-CurrencySubtotal",
+      "to": "CLS-Money",
+      "kind": "composition",
+      "label": "total",
+      "source_multiplicity": null,
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-ForecastPoint",
+      "to": "CLS-Money",
+      "kind": "composition",
+      "label": "balance_chf",
+      "source_multiplicity": null,
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-ForecastSummary",
+      "to": "CLS-Money",
+      "kind": "composition",
+      "label": "balances",
+      "source_multiplicity": null,
+      "target_multiplicity": "3"
+    },
+    {
+      "from": "CLS-CashPositionOverview",
+      "to": "CLS-Money",
+      "kind": "composition",
+      "label": "total_cash_chf",
+      "source_multiplicity": null,
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-CashPositionOverview",
+      "to": "CLS-CashPositionRow",
+      "kind": "composition",
+      "label": "rows",
+      "source_multiplicity": null,
+      "target_multiplicity": "*"
+    },
+    {
+      "from": "CLS-CashPositionOverview",
+      "to": "CLS-CurrencySubtotal",
+      "kind": "composition",
+      "label": "subtotals",
+      "source_multiplicity": null,
+      "target_multiplicity": "*"
+    },
+    {
+      "from": "CLS-CashPositionRow",
+      "to": "CLS-BankAccount",
+      "kind": "association",
+      "label": "account",
+      "source_multiplicity": null,
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-CashPositionRow",
+      "to": "CLS-ConversionResult",
+      "kind": "association",
+      "label": "chf_equivalent",
+      "source_multiplicity": null,
+      "target_multiplicity": "0..1"
+    },
+    {
+      "from": "CLS-ForecastResult",
+      "to": "CLS-ForecastScenario",
+      "kind": "composition",
+      "label": "scenarios",
+      "source_multiplicity": null,
+      "target_multiplicity": "3"
+    },
+    {
+      "from": "CLS-ForecastResult",
+      "to": "CLS-ForecastSummary",
+      "kind": "composition",
+      "label": "summaries",
+      "source_multiplicity": null,
+      "target_multiplicity": "3"
+    },
+    {
+      "from": "CLS-ForecastScenario",
+      "to": "CLS-ForecastPoint",
+      "kind": "composition",
+      "label": "points",
+      "source_multiplicity": null,
+      "target_multiplicity": "90"
+    },
+    {
+      "from": "CLS-ImportReport",
+      "to": "CLS-RejectedRow",
+      "kind": "composition",
+      "label": "rejected_rows",
+      "source_multiplicity": null,
+      "target_multiplicity": "*"
+    }
+  ],
+  "components": [
+    {
+      "id": "CMP-StreamlitUI",
+      "name": "Streamlit UI",
+      "description": "Streamlit dashboard with the four sections.",
+      "depends_on": [
+        "CMP-Services"
+      ]
+    },
+    {
+      "id": "CMP-Services",
+      "name": "Services",
+      "description": "Account, flow, import, FX, cash position and forecast services.",
+      "depends_on": [
+        "CMP-Domain",
+        "CMP-Repositories",
+        "CMP-FxProvider"
+      ]
+    },
+    {
+      "id": "CMP-Domain",
+      "name": "Domain model",
+      "description": "Money, accounts, flows, AR items, forecast and overview value objects.",
+      "depends_on": []
+    },
+    {
+      "id": "CMP-Repositories",
+      "name": "Repositories",
+      "description": "SQLite-backed account, scheduled flow and AR item repositories.",
+      "depends_on": [
+        "CMP-SqliteDatabase"
+      ]
+    },
+    {
+      "id": "CMP-SqliteDatabase",
+      "name": "SQLite database",
+      "description": "Local SQLite file with the core tables and no history or audit tables.",
+      "depends_on": []
+    },
+    {
+      "id": "CMP-FxProvider",
+      "name": "FX provider",
+      "description": "FX provider interface with the mock fixture-rate implementation.",
+      "depends_on": [
+        "CMP-Domain"
+      ]
+    }
+  ],
+  "deployment": [
+    {
+      "id": "NODE-LocalLaptop",
+      "name": "Local treasury laptop",
+      "runs": [
+        "CMP-StreamlitUI",
+        "CMP-Services",
+        "CMP-Domain",
+        "CMP-Repositories",
+        "CMP-FxProvider",
+        "CMP-SqliteDatabase"
+      ]
+    }
+  ],
+  "behavior": [
+    {
+      "id": "SEQ-UC-01",
+      "kind": "sequence",
+      "use_case": "UC-01",
+      "file": "design/behavior/seq_uc01.puml",
+      "traces": [
+        "REQ-001",
+        "REQ-004"
+      ]
+    },
+    {
+      "id": "SEQ-UC-02",
+      "kind": "sequence",
+      "use_case": "UC-02",
+      "file": "design/behavior/seq_uc02.puml",
+      "traces": [
+        "REQ-002",
+        "REQ-004"
+      ]
+    },
+    {
+      "id": "SEQ-UC-03",
+      "kind": "sequence",
+      "use_case": "UC-03",
+      "file": "design/behavior/seq_uc03.puml",
+      "traces": [
+        "REQ-003",
+        "REQ-004"
+      ]
+    },
+    {
+      "id": "SEQ-UC-04",
+      "kind": "sequence",
+      "use_case": "UC-04",
+      "file": "design/behavior/seq_uc04.puml",
+      "traces": [
+        "REQ-015",
+        "REQ-007",
+        "REQ-006",
+        "REQ-005"
+      ]
+    },
+    {
+      "id": "SEQ-UC-05",
+      "kind": "sequence",
+      "use_case": "UC-05",
+      "file": "design/behavior/seq_uc05.puml",
+      "traces": [
+        "REQ-008",
+        "REQ-009",
+        "REQ-010",
+        "REQ-017",
+        "REQ-005"
+      ]
+    },
+    {
+      "id": "SEQ-UC-06",
+      "kind": "sequence",
+      "use_case": "UC-06",
+      "file": "design/behavior/seq_uc06.puml",
+      "traces": [
+        "REQ-016",
+        "REQ-014"
+      ]
+    }
+  ]
+}

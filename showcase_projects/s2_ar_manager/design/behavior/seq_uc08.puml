@@ -1,0 +1,21 @@
+@startuml
+actor "AR clerk" as ACT_ARClerk
+participant "CLS_ReportView" as ReportView
+participant "CLS_AgingService" as AgingService
+participant "CLS_InvoiceRepository" as InvoiceRepository
+participant "CLS_Invoice" as Invoice
+
+ACT_ARClerk -> ReportView : render_overdue(as_of_date)
+ReportView -> AgingService : list_overdue(as_of_date)
+AgingService -> InvoiceRepository : list_all()
+InvoiceRepository --> AgingService : invoices
+loop each issued or partially paid invoice
+AgingService -> Invoice : days_overdue(as_of_date)
+Invoice --> AgingService : days
+AgingService -> Invoice : outstanding()
+Invoice --> AgingService : outstanding
+AgingService -> Invoice : outstanding_chf()
+Invoice --> AgingService : outstanding_chf
+end
+AgingService --> ReportView : invoices
+@enduml

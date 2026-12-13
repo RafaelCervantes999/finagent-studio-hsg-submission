@@ -1,0 +1,16 @@
+@startuml
+actor "AR clerk" as ACT_ARClerk
+participant "CLS_ClientView" as ClientView
+participant "CLS_ClientService" as ClientService
+participant "CLS_ClientRepository" as ClientRepository
+participant "CLS_InvoiceRepository" as InvoiceRepository
+
+ACT_ARClerk -> ClientView : delete_client(client_id)
+ClientView -> ClientService : delete_client(client_id)
+ClientService -> InvoiceRepository : list_by_client(client_id)
+InvoiceRepository --> ClientService : invoices
+ClientService -> ClientRepository : delete(client_id)
+ClientRepository --> ClientService : None
+ClientService --> ClientView : None
+ClientView --> ACT_ARClerk : client list
+@enduml

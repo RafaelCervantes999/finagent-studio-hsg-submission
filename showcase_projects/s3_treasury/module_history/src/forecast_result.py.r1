@@ -1,0 +1,42 @@
+"""Forecast result bundling the three scenario series with their 30/60/90-day summaries (REQ-008, REQ-010, REQ-016)."""
+
+from datetime import date
+
+from src.forecast_scenario import ForecastScenario
+from src.forecast_summary import ForecastSummary
+
+
+class ForecastResult:
+    """The single object the forecast page draws: three scenario series plus their summaries (REQ-008, REQ-010, REQ-016)."""
+
+    as_of_date: date
+    scenarios: list[ForecastScenario]
+    summaries: list[ForecastSummary]
+
+    def __init__(
+        self,
+        as_of_date: date,
+        scenarios: list[ForecastScenario],
+        summaries: list[ForecastSummary],
+    ) -> None:
+        """Create the forecast result for as_of_date from its scenario series and their summaries (REQ-008, REQ-010, REQ-016)."""
+        self.as_of_date = as_of_date
+        self.scenarios = scenarios
+        self.summaries = summaries
+
+    def __eq__(self, other: object) -> bool:
+        """Return whether both results share the as_of_date, the same scenario series and the same summaries (REQ-008, REQ-010, REQ-016)."""
+        if not isinstance(other, ForecastResult):
+            return NotImplemented
+        return (
+            self.as_of_date == other.as_of_date
+            and self.scenarios == other.scenarios
+            and self.summaries == other.summaries
+        )
+
+    def __repr__(self) -> str:
+        """Return a readable representation of the forecast result (REQ-008, REQ-010, REQ-016)."""
+        return (
+            f"ForecastResult(as_of_date={self.as_of_date!r}, "
+            f"scenarios={self.scenarios!r}, summaries={self.summaries!r})"
+        )

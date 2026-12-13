@@ -1,0 +1,332 @@
+"""Streamlit page that draws the 90-day three-scenario forecast chart, the 30/60/90-day summary and the collections-delay assumption (REQ-008, REQ-010, REQ-016, REQ-017)."""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from typing import Any
+
+import streamlit as st
+
+from src.forecast_result import ForecastResult
+from src.forecast_scenario import ForecastScenario
+from src.forecast_service import ForecastService
+from src.forecast_summary import ForecastSummary
+from src.validation_error import ValidationError
+
+SCENARIO_ORDER: list[str] = ["base", "optimistic", "pessimistic"]
+SCENARIO_LABELS: dict[str, str] = {
+    "base": "Base",
+    "optimistic": "Optimistic",
+    "pessimistic": "Pessimistic",
+}
+
+DELAY_INPUT_LABEL: str = "Collections delay (whole days, 0 to 60)"
+DELAY_INPUT_ERROR: str = (
+    "Please enter the collections delay as a whole number of days from 0 to 60."
+)
+
+
+class ForecastPage:
+    """Page that draws the three-scenario 90-day forecast chart, the 30/60/90-day summary table and the collections-delay input (REQ-008, REQ-010, REQ-016, REQ-017)."""
+
+    forecast_service: ForecastService
+
+    def __init__(self, forecast_service: ForecastService) -> None:
+        """Create the forecast page with the service that generates the forecast (REQ-008, REQ-010, REQ-016, REQ-017). Returns None."""
+        self.forecast_service = forecast_service
+
+    def render(self, result: ForecastResult) -> None:
+        """Draw the collections-delay input, the three-scenario chart, the 30/60/90-day summary table and the delay used with the summary (REQ-008, REQ-010, REQ-016, REQ-017). Returns None."""
+        st.header("90-Day Cash Forecast")
+        st.caption(
+            f"Projected daily cash balance in CHF for the 90 days after "
+            f"{result.as_of_date.isoformat()}, for the base, optimistic and "
+            "pessimistic AR collection scenarios."
+        )
+        self._show_kept_message()
+
+        effective = self._effective_result(result)
+
+        if not effective.scenarios and not effective.summaries:
+            st.info(
+                "No forecast data yet. Add bank accounts and scheduled flows, "
+                "or import AR items, then set the collections delay."
+            )
+            self._render_delay_form(effective)
+            return
+
+        if self._all_balances_zero(effective):
+            st.info(
+                "The projected balances are all zero. Add bank accounts and "
+                "scheduled flows, or import AR items, to see the 90-day forecast."
+            )
+            self._render_delay_form(effective)
+            return
+
+        summaries = self._ordered_summaries(effective.summaries)
+        scenarios = self._ordered_scenarios(effective.scenarios)
+
+        self._render_key_figures(summaries)
+        self._render_chart(scenarios)
+        self._render_summary_table(effective, summaries)
+        self._render_delay_form(effective)
+
+    def _effective_result(self, result: ForecastResult) -> ForecastResult:
+        """Returns the forecast regenerated from the collections delay kept in session state when it differs from the given result (REQ-017)."""
+        stored = st.session_state.get("forecast_page_delay")
+        if isinstance(stored, bool) or not isinstance(stored, int):
+            return result
+        if stored == result.collections_delay_days:
+            return result
+        try:
+            return self.forecast_service.generate_forecast(result.as_of_date, stored)
+        except ValidationError as error:
+            st.session_state.pop("forecast_page_delay", None)
+            st.error(error.message)
+            return result
+
+    def _render_key_figures(self, summaries: list[ForecastSummary]) -> None:
+        """Draw the 90-day balance of each scenario as a key figure with its change since day 30 (REQ-010, REQ-016). Returns None."""
+        if not summaries:
+            return
+
+        columns = st.columns(len(summaries))
+        for index, summary in enumerate(summaries):
+            change = summary.balance_90d.amount - summary.balance_30d.amount
+            with columns[index]:
+                st.metric(
+                    label=(
+                        f"{self._label(summary.scenario_name)} balance at 90 days "
+                        "(CHF)"
+                    ),
+                    value=summary.balance_90d.amount,
+                    delta=f"{change:,.2f} CHF vs 30 days",
+                    delta_color="off",
+                    delta_arrow="off",
+                    border=True,
+                    format="%,.2f",
+                )
+
+    def _render_chart(self, scenarios: list[ForecastScenario]) -> None:
+        """Draw the daily CHF balance of the forecast scenarios as one line chart over the horizon, in ascending date order (REQ-008, REQ-016). Returns None."""
+        st.subheader("Daily Cash Balance by Scenario")
+        if not scenarios:
+            st.info("There is no scenario series to chart yet.")
+            return
+
+        y_columns: list[str] = [self._label(scenario.name) for scenario in scenarios]
+        series_by_name: dict[str, dict[date, Decimal]] = {
+            scenario.name: {
+                point.point_date: point.balance_chf.amount for point in scenario.points
+            }
+            for scenario in scenarios
+        }
+
+        days: list[date] = sorted(
+            {
+                point.point_date
+                for scenario in scenarios
+                for point in scenario.points
+            }
+        )
+        if not days:
+            st.info("There is no scenario series to chart yet.")
+            return
+
+        chart_rows: list[dict[str, Any]] = []
+        for day in days:
+            row: dict[str, Any] = {"Date": day}
+            for scenario in scenarios:
+                amount = series_by_name[scenario.name].get(day)
+                row[self._label(scenario.name)] = (
+                    None if amount is None else float(amount)
+                )
+            chart_rows.append(row)
+
+        st.line_chart(
+            chart_rows,
+            x="Date",
+            y=y_columns,
+            x_label="Date",
+            y_label="Balance (CHF)",
+        )
+
+    def _render_summary_table(
+        self,
+        result: ForecastResult,
+        summaries: list[ForecastSummary],
+    ) -> None:
+        """Draw the 30/60/90-day balances of every scenario as a table with the horizon dates and the collections delay used (REQ-010, REQ-016, REQ-017). Returns None."""
+        st.subheader("30/60/90-Day Summary")
+        st.caption(f"collections delay {result.collections_delay_days} days")
+
+        if not summaries:
+            st.info(
+                "No summary available yet. Add bank accounts and scheduled flows, "
+                "or import AR items, to generate the 90-day forecast."
+            )
+            return
+
+        first_summary = summaries[0]
+        st.caption(
+            f"As of {result.as_of_date.isoformat()}: "
+            f"30 days = {first_summary.day_30.isoformat()}, "
+            f"60 days = {first_summary.day_60.isoformat()}, "
+            f"90 days = {first_summary.day_90.isoformat()}"
+        )
+
+        table_rows: list[dict[str, Any]] = []
+        for summary in summaries:
+            table_rows.append(
+                {
+                    "Scenario": self._label(summary.scenario_name),
+                    "30 days (CHF)": summary.balance_30d.amount,
+                    "60 days (CHF)": summary.balance_60d.amount,
+                    "90 days (CHF)": summary.balance_90d.amount,
+                }
+            )
+
+        st.dataframe(
+            table_rows,
+            hide_index=True,
+            width="stretch",
+            column_config={
+                "30 days (CHF)": st.column_config.NumberColumn(format="%,.2f"),
+                "60 days (CHF)": st.column_config.NumberColumn(format="%,.2f"),
+                "90 days (CHF)": st.column_config.NumberColumn(format="%,.2f"),
+            },
+        )
+
+    def _render_delay_form(self, result: ForecastResult) -> None:
+        """Draw the collections-delay input in whole days from 0 to 60 and apply the accepted delay to the forecast (REQ-017). Returns None."""
+        st.subheader("Collections Delay Assumption")
+        st.caption(
+            "Shifts every AR receipt later by the chosen number of whole days. "
+            "Scheduled flows keep their dates."
+        )
+
+        version = st.session_state.get("forecast_page_delay_form_version", 0)
+        if isinstance(version, bool) or not isinstance(version, int):
+            version = 0
+
+        with st.form("forecast_collections_delay_form"):
+            delay_text = st.text_input(
+                DELAY_INPUT_LABEL,
+                value=str(result.collections_delay_days),
+                help=(
+                    "Enter a whole number of days from 0 to 60. The default 0 "
+                    "keeps the current forecast."
+                ),
+                key=f"forecast_delay_input_{version}",
+            )
+            submitted = st.form_submit_button("Apply delay")
+
+        if not submitted:
+            return
+
+        delay = self._parse_delay_text(delay_text)
+        if delay is None:
+            self._reject_delay(DELAY_INPUT_ERROR)
+            return
+
+        try:
+            self.forecast_service.generate_forecast(result.as_of_date, delay)
+        except ValidationError as error:
+            self._reject_delay(error.message)
+            return
+
+        st.session_state["forecast_page_delay"] = delay
+        st.session_state["forecast_page_delay_form_version"] = version + 1
+        st.session_state["forecast_page_message"] = (
+            "success",
+            f"Forecast updated with collections delay {delay} days.",
+        )
+        st.rerun()
+
+    def _reject_delay(self, message: str) -> None:
+        """Keep the rejection message and reset the delay input to the last valid value (REQ-017). Returns None."""
+        version = st.session_state.get("forecast_page_delay_form_version", 0)
+        if isinstance(version, bool) or not isinstance(version, int):
+            version = 0
+        st.session_state["forecast_page_delay_form_version"] = version + 1
+        st.session_state["forecast_page_message"] = ("error", message)
+        st.rerun()
+
+    def _parse_delay_text(self, text: str) -> int | None:
+        """Returns the whole number of days typed by the treasurer, or None when the text is not a whole number (REQ-017)."""
+        cleaned = text.strip()
+        if cleaned == "":
+            return None
+        digits = cleaned[1:] if cleaned[0] in "+-" else cleaned
+        if not digits.isdigit():
+            return None
+        try:
+            return int(cleaned)
+        except ValueError:
+            return None
+
+    def _ordered_scenarios(
+        self, scenarios: list[ForecastScenario]
+    ) -> list[ForecastScenario]:
+        """Returns the scenario series, base first, then optimistic and pessimistic, followed by any other scenario (REQ-008, REQ-016)."""
+        by_name: dict[str, ForecastScenario] = {
+            scenario.name: scenario for scenario in scenarios
+        }
+        ordered: list[ForecastScenario] = []
+        for name in SCENARIO_ORDER:
+            scenario = by_name.get(name)
+            if scenario is not None:
+                ordered.append(scenario)
+        used = set(by_name)
+        for scenario in scenarios:
+            if scenario.name not in SCENARIO_ORDER and scenario.name in used:
+                ordered.append(scenario)
+        return ordered
+
+    def _ordered_summaries(
+        self, summaries: list[ForecastSummary]
+    ) -> list[ForecastSummary]:
+        """Returns the summaries, base first, then optimistic and pessimistic, followed by any other scenario (REQ-010, REQ-016)."""
+        by_name: dict[str, ForecastSummary] = {
+            summary.scenario_name: summary for summary in summaries
+        }
+        ordered: list[ForecastSummary] = []
+        for name in SCENARIO_ORDER:
+            summary = by_name.get(name)
+            if summary is not None:
+                ordered.append(summary)
+        for summary in summaries:
+            if summary.scenario_name not in SCENARIO_ORDER:
+                ordered.append(summary)
+        return ordered
+
+    def _all_balances_zero(self, result: ForecastResult) -> bool:
+        """Returns True when the forecast has at least one point and every projected balance is exactly zero (REQ-008, REQ-016)."""
+        has_point = False
+        for scenario in result.scenarios:
+            for point in scenario.points:
+                has_point = True
+                if point.balance_chf.amount != Decimal("0"):
+                    return False
+        return has_point
+
+    def _label(self, scenario_name: str) -> str:
+        """Returns the readable chart and table label of a scenario name (REQ-016)."""
+        known = SCENARIO_LABELS.get(scenario_name)
+        if known is not None:
+            return known
+        return scenario_name.capitalize()
+
+    def _show_kept_message(self) -> None:
+        """Show the success or error message kept in session state after the last action, then clear it (REQ-016). Returns None."""
+        message = st.session_state.pop("forecast_page_message", None)
+        if message is None:
+            return
+        kind, text = message
+        if kind == "success":
+            st.success(text)
+        elif kind == "error":
+            st.error(text)
+        else:
+            st.info(text)

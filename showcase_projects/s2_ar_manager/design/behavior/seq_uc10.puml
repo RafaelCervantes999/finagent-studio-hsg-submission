@@ -1,0 +1,19 @@
+@startuml
+actor "AR clerk" as ACT_ARClerk
+participant "CLS_ReportView" as ReportView
+participant "CLS_DashboardService" as DashboardService
+participant "CLS_InvoiceRepository" as InvoiceRepository
+participant "CLS_Invoice" as Invoice
+
+ACT_ARClerk -> ReportView : render_dashboard(as_of_date)
+ReportView -> DashboardService : build_dashboard(as_of_date)
+DashboardService -> InvoiceRepository : list_all()
+InvoiceRepository --> DashboardService : invoices
+loop each issued or partially paid invoice
+DashboardService -> Invoice : outstanding()
+Invoice --> DashboardService : outstanding
+DashboardService -> Invoice : outstanding_chf()
+Invoice --> DashboardService : outstanding_chf
+end
+DashboardService --> ReportView : summary
+@enduml

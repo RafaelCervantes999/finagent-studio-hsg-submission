@@ -1,0 +1,890 @@
+{
+  "id": "run-004",
+  "started_at": "2026-12-06T11:23:36+00:00",
+  "source": "approved",
+  "tests_version": 1,
+  "code_version": 1,
+  "files": [
+    "tests/test_clients.py",
+    "tests/test_invoices.py",
+    "tests/test_payments.py",
+    "tests/test_persistence.py",
+    "tests/test_rates.py",
+    "tests/test_reports.py",
+    "tests/test_sequences.py",
+    "tests/test_smoke.py",
+    "tests/test_support.py"
+  ],
+  "status": "passed",
+  "exit_code": 0,
+  "duration": 0.88,
+  "cases": [
+    {
+      "nodeid": "tests/test_clients.py::test_create_client_stores_exact_values",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-001"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_clients.py::test_update_client_default_terms",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-001"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_clients.py::test_duplicate_client_name_rejected_case_insensitively",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-002"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_clients.py::test_invalid_email_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-002"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_clients.py::test_out_of_range_terms_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-002"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_clients.py::test_client_validation_reports_email_and_terms_together",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-002"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_clients.py::test_unsupported_currency_is_not_representable",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-002"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_clients.py::test_delete_client_with_invoice_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-003"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_clients.py::test_delete_client_without_invoices",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-003"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_clients.py::test_draft_keeps_currency_and_takes_new_terms_on_issue",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-004"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_clients.py::test_issued_invoice_keeps_snapshotted_terms",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-004"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_clients.py::test_client_name_and_country_length_limits",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-026"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_first_draft_is_numbered_inv_0001",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-005"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_number_is_not_reused_after_draft_deletion",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-005"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_line_total_is_stored_rounded",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-006"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_zero_quantity_or_zero_price_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-006"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_issue_without_lines_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-006"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_invoice_total_worked_example",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-006"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_issued_invoice_line_change_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-007"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_void_issued_invoice_and_no_reissue",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-007"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_void_with_payment_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-007"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_notes_over_500_characters_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-007"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_future_issue_date_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_past_issue_date_accepted",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_issue_date_defaults_to_as_of_date",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_terms_snapshot_and_due_date",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-009"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_issued_invoice_chf_value",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-013"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_invoice_list_is_newest_number_first",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-022"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_invoice_search_by_client_name",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-022"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_void_invoice_keeps_value_and_zero_outstanding",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-023"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_jpy_amounts_keep_two_decimals",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-025"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_invoices.py::test_notes_of_500_characters_are_saved",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-026"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_payments.py::test_payment_exceeding_outstanding_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-014"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_payments.py::test_payment_before_issue_date_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-014"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_payments.py::test_future_payment_date_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-014"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_payments.py::test_payment_on_draft_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-014"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_payments.py::test_partial_payment_updates_outstanding",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-014"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_payments.py::test_deleting_only_payment_reverts_status_to_issued",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-015"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_payments.py::test_deleting_one_of_several_payments_keeps_partially_paid",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-015"
+      ],
+      "duration": 0.004,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_payments.py::test_payment_editing_is_not_offered",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-015"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_payments.py::test_outstanding_in_invoice_currency_and_chf",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-016"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_persistence.py::test_data_survives_application_restart",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-021"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_persistence.py::test_unreadable_file_is_reported_and_not_overwritten",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-021"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_rates.py::test_duplicate_rate_for_same_currency_and_date_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_rates.py::test_zero_rate_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_rates.py::test_rate_with_seven_decimals_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_rates.py::test_future_dated_rate_accepted",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_rates.py::test_latest_rate_on_or_before_invoice_date_is_snapshotted",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-011"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_rates.py::test_issue_without_applicable_rate_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-011"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_rates.py::test_stored_rate_and_chf_value_unchanged_by_newer_rate",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-011"
+      ],
+      "duration": 0.004,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_rates.py::test_delete_rate_used_by_issued_invoice_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-012"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_rates.py::test_delete_unused_rate_accepted",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-012"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_rates.py::test_update_unused_rate_accepted",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-012"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_reports.py::test_overdue_list_sorted_by_days_overdue_descending",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-017"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_reports.py::test_invoice_due_on_as_of_date_is_not_overdue",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-017"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_reports.py::test_aging_report_places_invoice_in_31_60_bucket",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-018"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_reports.py::test_aging_report_due_on_as_of_is_current",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-018"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_reports.py::test_aging_report_excludes_draft_paid_void",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-018"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_reports.py::test_aging_csv_has_eight_columns_and_bucket_totals",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-019"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_reports.py::test_dashboard_totals_match_open_invoices",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-020"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_reports.py::test_dashboard_and_aging_share_the_as_of_date",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-020"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_reports.py::test_seq_uc10_dashboard_totals",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-020"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_reports.py::test_void_invoice_excluded_from_aging_and_dashboard",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-023"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_sequences.py::test_seq_uc01_create_and_update_client",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-001"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_sequences.py::test_seq_uc02_delete_client_checks_invoices",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-003"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_sequences.py::test_seq_uc03_draft_lines_add_and_update",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-006"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_sequences.py::test_seq_uc04_issue_invoice",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-009"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_sequences.py::test_seq_uc05_void_invoice",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-007"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_sequences.py::test_seq_uc06_create_and_delete_rate",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_sequences.py::test_seq_uc07_record_and_delete_payment",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-014"
+      ],
+      "duration": 0.004,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_sequences.py::test_seq_uc08_overdue_list",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-017"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_sequences.py::test_seq_uc09_aging_report_and_csv",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-019"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_smoke.py::test_app_starts_without_login_and_navigates",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-027"
+      ],
+      "duration": 0.095,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_support.py::test_money_conversion_uses_exact_decimals",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-024"
+      ],
+      "duration": 0.0,
+      "message": null
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "title": "Client profiles",
+      "status": "passed",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "id": "REQ-002",
+      "title": "Client field validation",
+      "status": "passed",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "id": "REQ-003",
+      "title": "Client deletion restriction",
+      "status": "passed",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "id": "REQ-004",
+      "title": "Scope of client changes",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-005",
+      "title": "Invoice numbering",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-006",
+      "title": "Line items and invoice total",
+      "status": "passed",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "id": "REQ-007",
+      "title": "Invoice editing and voiding",
+      "status": "passed",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "id": "REQ-008",
+      "title": "Issue date validation",
+      "status": "passed",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "id": "REQ-009",
+      "title": "Payment terms snapshot and due date",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-010",
+      "title": "Exchange rate maintenance",
+      "status": "passed",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "id": "REQ-011",
+      "title": "Rate selection and snapshot on issue",
+      "status": "passed",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "id": "REQ-012",
+      "title": "Rate edit and delete restriction",
+      "status": "passed",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "id": "REQ-013",
+      "title": "Invoice CHF value",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "id": "REQ-014",
+      "title": "Recording payments",
+      "status": "passed",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "id": "REQ-015",
+      "title": "Payment deletion and derived status",
+      "status": "passed",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "id": "REQ-016",
+      "title": "Outstanding balance",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "id": "REQ-017",
+      "title": "Overdue invoices list",
+      "status": "passed",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "id": "REQ-018",
+      "title": "Aging report",
+      "status": "passed",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "id": "REQ-019",
+      "title": "Aging CSV export",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-020",
+      "title": "Dashboard",
+      "status": "passed",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "id": "REQ-021",
+      "title": "Local persistence",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-022",
+      "title": "Invoice list search and sort",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-023",
+      "title": "Void invoice display",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-024",
+      "title": "Exact decimal arithmetic",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "id": "REQ-025",
+      "title": "Money storage precision",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "id": "REQ-026",
+      "title": "Field length limits",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-027",
+      "title": "Single-user operation",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0
+    }
+  ],
+  "output": "........................................................................ [ 97%]\n..                                                                       [100%]\n74 passed in 0.53s\n",
+  "error": null,
+  "diagnoses": {},
+  "fingerprint": "f37a2ae1a056b91028d35f2bd8eee345f3d752d1197862210187ef6e295681d2",
+  "staged": [],
+  "inputs": {
+    "requirements": 1,
+    "design": 2
+  },
+  "isolation": "os-sandbox"
+}

@@ -1,0 +1,224 @@
+{
+  "baseline": 16,
+  "artifacts": {
+    "requirements": {
+      "state": "APPROVED",
+      "version": 3,
+      "approved_version": 3,
+      "based_on": {},
+      "failure_reason": null
+    },
+    "design": {
+      "state": "APPROVED",
+      "version": 4,
+      "approved_version": 4,
+      "based_on": {
+        "requirements": 3
+      },
+      "failure_reason": null
+    },
+    "code": {
+      "state": "APPROVED",
+      "version": 5,
+      "approved_version": 5,
+      "based_on": {
+        "design": 4
+      },
+      "failure_reason": null
+    },
+    "tests": {
+      "state": "APPROVED",
+      "version": 2,
+      "approved_version": 2,
+      "based_on": {
+        "requirements": 3,
+        "design": 4,
+        "code": 5
+      },
+      "failure_reason": null
+    },
+    "deployment": {
+      "state": "APPROVED",
+      "version": 5,
+      "approved_version": 5,
+      "based_on": {
+        "design": 4,
+        "code": 5,
+        "tests": 2
+      },
+      "failure_reason": null
+    }
+  },
+  "files": {
+    "requirements.json": {
+      "sha256": "4685015ce835f431447ceb5736925c77b43d1655635ba5525354a9ae6baa986d",
+      "baseline": 16,
+      "origin": "generated"
+    },
+    "requirements.md": {
+      "sha256": "772122f38d65cf54a60abb90aaf7242f4df370212a7ab4c8afca860741bbec13",
+      "baseline": 16,
+      "origin": "generated"
+    },
+    "design/behavior/seq_uc01.puml": {
+      "sha256": "0d889d57f3f9c71a9edeeac834b5daa9c28a0d9c867c917a719f0acb9bc4560b",
+      "baseline": 16,
+      "origin": "generated"
+    },
+    "design/behavior/seq_uc02.puml": {
+      "sha256": "85f8ad0f82aa21307fabad104796887f7019ed36c3c87917366ec104dacafa78",
+      "baseline": 16,
+      "origin": "generated"
+    },
+    "design/behavior/seq_uc03.puml": {
+      "sha256": "3c6bbe7c87754fe788e2baba0477efe72a0afebf3b2a21d08dc194aefd204a62",
+      "baseline": 16,
+      "origin": "generated"
+    },
+    "design/behavior/seq_uc04.puml": {
+      "sha256": "1955c75091a40a72b6e695fe2db55c632a3e9edaaadaa16510664542db747b21",
+      "baseline": 16,
+      "origin": "generated"
+    },
+    "design/behavior/seq_uc05.puml": {
+      "sha256": "07eebef13dadb2db7925e856e220c3589bda5605f104ae74d6b7978069d25f83",
+      "baseline": 16,
+      "origin": "generated"
+    },
+    "design/behavior/seq_uc06.puml": {
+      "sha256": "97e120e96f96f19f4996cb2d01c246ab85e3a0b668d03e1a96aae46cc401bdf9",
+      "baseline": 16,
+      "origin": "generated"
+    },
+    "design/behavior/seq_uc07.puml": {
+      "sha256": "56780e07643f135f68d09ccb53a6500affc521fe62779b1d80e9a35facd3a010",
+      "baseline": 16,
+      "origin": "generated"
+    },
+    "design/behavior/seq_uc08.puml": {
+      "sha256": "a2e58c903c8d021e58b6c23fd8311372eb58b1152743f3ce33dfed443d52027f",
+      "baseline": 16,
+      "origin": "generated"
+    },
+    "design/model.json": {
+      "sha256": "28cae9470bbea65a3a76f169dfc433c79150146b444f97fe51243ab8623228c6",
+      "baseline": 16,
+      "origin": "generated"
+    },
+    "design/rationale.md": {
+      "sha256": "4bfdc424ffcda188eb55844473c5e475dcd9ec4909c4584d73479184fc76ab8b",
+      "baseline": 16,
+      "origin": "generated"
+    },
+    "src/category_catalog.py": {
+      "sha256": "7d345a88b9dfedabad239a25680ab3a8cd4a5c02e3e9b2b9913239e3b7986ac7",
+      "baseline": 16,
+      "origin": "generated"
+    },
+    "src/category_total.py": {
+      "sha256": "c9e2120db855d41ac75ebc3bd275995df784acb40c32e8a2e5180c1ada051c84",
+      "baseline": 16,
+      "origin": "generated"
+    },
+    "src/data_file_error.py": {
+      "sha256": "49ca5d4c2b1e3279c9a61fd0f7485c874de9e22b75df5e1be34e91e7fd43c2f7",
+      "baseline": 16,
+      "origin": "generated"
+    },
+    "src/expense.py": {
+      "sha256": "f48382ea10c27bd7a08e5da5370cbdb58089f2975a9a7e95234a940339f10c54",
+      "baseline": 16,
+      "origin": "generated"
+    },
+    "src/expense_app.py": {
+      "sha256": "59ed9a6f18188e3319bcd209b41d46a3037f0827d4fe1e66a6d28a27b0e3f426",
+      "baseline": 16,
+      "origin": "generated"
+    },
+    "src/expense_filter.py": {
+      "sha256": "4853ab90925ea6d67d7748d0aaea58f956394815b7c578ff6ef9206d6134b620",
+      "baseline": 16,
+      "origin": "generated"
+    },
+    "src/expense_repository.py": {
+      "sha256": "275bedaba943f340aade1b80c6716616496d0724f418a32d583132b605ec1f55",
+      "baseline": 16,
+      "origin": "generated"
+    },
+    "src/expense_service.py": {
+      "sha256": "a229ab699ba01c5c2af277b26f1630406313333aab69a5525d46afc6ad7e7cd2",
+      "baseline": 16,
+      "origin": "generated"
+    },
+    "src/json_expense_repository.py": {
+      "sha256": "885406318df536ab05028ef33afcc6c1a18e8555f8f2ffcf4b468ade1aed8fde",
+      "baseline": 16,
+      "origin": "generated"
+    },
+    "src/money.py": {
+      "sha256": "29dcb6af57f5321b8a63da720c8b80fc7f99e239d2a87215fb32200113d43c25",
+      "baseline": 16,
+      "origin": "generated"
+    },
+    "src/validation_error.py": {
+      "sha256": "c9199fa1f13a89b44418504ebe7e6fec648e26fbeb627e0aac5877e99863299f",
+      "baseline": 16,
+      "origin": "generated"
+    },
+    "tests/test_add_expense.py": {
+      "sha256": "ce642fb69b72995ae43d1c39c203a6e52473032ae0c0fbc02779be21161973d0",
+      "baseline": 16,
+      "origin": "generated"
+    },
+    "tests/test_app.py": {
+      "sha256": "bccb4a75711b74fa2119305045d7eaec32fbf847841b10e715c091e0b3813408",
+      "baseline": 16,
+      "origin": "generated"
+    },
+    "tests/test_list_edit_delete.py": {
+      "sha256": "07ecfb2380e7cfbc3920afe3aa506f5587a3127c0ef65e16f21204e6d760e3ec",
+      "baseline": 16,
+      "origin": "generated"
+    },
+    "tests/test_money.py": {
+      "sha256": "9ac9ad4a77e48572c1b11fe405a11aee6f2463cc283abe617e771b1067c36fdd",
+      "baseline": 16,
+      "origin": "generated"
+    },
+    "tests/test_persistence.py": {
+      "sha256": "89aed95f2ad765f048260445f97d58f665f6a823a768bbfa2067e6f681216b93",
+      "baseline": 16,
+      "origin": "generated"
+    },
+    "tests/test_totals_and_filters.py": {
+      "sha256": "a334e81878a2b9fd9bc28093cc50837c99bdc143e8b38f1a114698920fa4ae30",
+      "baseline": 16,
+      "origin": "generated"
+    },
+    "deploy/.env.example": {
+      "sha256": "ba4c8162b93c3c14edb9efaeb8a819b18f712940f76ff6da83ebd086ba284c44",
+      "baseline": 16,
+      "origin": "generated"
+    },
+    "deploy/README.md": {
+      "sha256": "2165db62c3d4caac70c80dac91c73d0ce1ffdf351a541bf804fe37589553cdbc",
+      "baseline": 16,
+      "origin": "generated"
+    },
+    "deploy/requirements.txt": {
+      "sha256": "73b9655f5f75af091030f26b63cf77b115758eee5896538fa1bd98def1a71df3",
+      "baseline": 16,
+      "origin": "generated"
+    },
+    "deploy/run.sh": {
+      "sha256": "4bf3a378dee14390dfe5df904458d05f4687ac749ac9e9e98a263321835638f0",
+      "baseline": 16,
+      "origin": "generated"
+    },
+    "deploy/streamlit_app.py": {
+      "sha256": "aeff3467529e734c90ea3af37c32fa102aa06ed9a980826737b9dce0a05a7372",
+      "baseline": 16,
+      "origin": "generated"
+    }
+  }
+}

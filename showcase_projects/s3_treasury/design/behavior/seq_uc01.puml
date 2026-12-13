@@ -1,0 +1,28 @@
+@startuml
+title UC-01 Manage bank accounts
+actor "Treasury user" as ACT_TreasuryUser
+participant "App" as CLS_App
+participant "AccountPage" as CLS_AccountPage
+participant "AccountService" as CLS_AccountService
+participant "ValueParser" as CLS_ValueParser
+participant "AccountRepository" as CLS_AccountRepository
+
+ACT_TreasuryUser -> CLS_App : run
+CLS_App -> CLS_App : build_services
+CLS_App -> CLS_AccountPage : render
+ACT_TreasuryUser -> CLS_AccountPage : create_account
+CLS_AccountPage -> CLS_AccountService : create_account
+CLS_AccountService -> CLS_ValueParser : parse_currency
+CLS_AccountService -> CLS_ValueParser : parse_amount
+CLS_AccountService -> CLS_ValueParser : parse_date
+CLS_AccountService -> CLS_AccountRepository : save
+CLS_AccountPage -> CLS_AccountService : list_accounts
+CLS_AccountService -> CLS_AccountRepository : find_all
+CLS_AccountPage -> CLS_AccountPage : render
+ACT_TreasuryUser -> CLS_AccountPage : edit_account
+CLS_AccountPage -> CLS_AccountService : update_account
+CLS_AccountService -> CLS_AccountRepository : save
+ACT_TreasuryUser -> CLS_AccountPage : delete_account
+CLS_AccountPage -> CLS_AccountService : delete_account
+CLS_AccountService -> CLS_AccountRepository : delete
+@enduml

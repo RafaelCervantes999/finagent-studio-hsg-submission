@@ -1,0 +1,563 @@
+{
+  "id": "run-006",
+  "started_at": "2026-12-13T00:21:42+00:00",
+  "source": "approved",
+  "tests_version": 2,
+  "code_version": 5,
+  "files": [
+    "tests/test_add_expense.py",
+    "tests/test_app.py",
+    "tests/test_list_edit_delete.py",
+    "tests/test_money.py",
+    "tests/test_persistence.py",
+    "tests/test_totals_and_filters.py"
+  ],
+  "status": "passed",
+  "exit_code": 0,
+  "duration": 0.7,
+  "cases": [
+    {
+      "nodeid": "tests/test_add_expense.py::test_add_expense_stores_amount_date_category_description",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-001"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_add_expense.py::test_added_expense_is_visible_when_list_is_reopened",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-001"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_add_expense.py::test_add_expense_normalises_one_decimal_amount",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-002"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_add_expense.py::test_add_expense_rejects_three_decimals",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-002"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_add_expense.py::test_add_expense_rejects_zero_and_negative",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-002"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_add_expense.py::test_add_expense_keeps_picked_date",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-003"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_add_expense.py::test_add_expense_accepts_future_date",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-003"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_add_expense.py::test_offered_categories_are_defaults_plus_stored_custom",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-004"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_add_expense.py::test_new_custom_category_is_offered_next_time",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-004"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_add_expense.py::test_expense_can_be_saved_without_description",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-005"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_app.py::test_app_starts_without_login",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-018"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_app.py::test_app_loads_expenses_on_run",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-018"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_list_edit_delete.py::test_list_sorted_by_date_ascending",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-006"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_list_edit_delete.py::test_list_shows_amount_date_category_description",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-006"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_list_edit_delete.py::test_edit_amount_is_stored_exactly",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-007"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_list_edit_delete.py::test_edit_with_three_decimals_is_rejected_and_unchanged",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-007"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_list_edit_delete.py::test_edit_date_category_and_description",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-007"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_list_edit_delete.py::test_delete_after_confirmation_removes_expense",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_list_edit_delete.py::test_delete_without_confirmation_keeps_expense",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_money.py::test_amount_with_one_decimal_is_normalised_to_two",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-002"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_money.py::test_amount_with_two_decimals_is_kept_exactly",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-002"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_money.py::test_amount_with_more_than_two_decimals_is_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-002"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_money.py::test_zero_amount_is_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-002"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_money.py::test_negative_amount_is_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-002"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_money.py::test_is_positive",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-002"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_money.py::test_add_is_exact",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-009"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_money.py::test_amounts_are_chf_only",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-017"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_persistence.py::test_expenses_survive_restart",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-014"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_persistence.py::test_default_file_path_is_data_expenses_json",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-014"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_persistence.py::test_missing_file_starts_empty_without_error",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-015"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_persistence.py::test_file_is_created_on_first_save",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-015"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_persistence.py::test_corrupt_file_is_reported_and_preserved_on_load",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-016"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_persistence.py::test_corrupt_file_is_not_overwritten_on_save",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-016"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_totals_and_filters.py::test_total_spending_without_filter",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-009"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_totals_and_filters.py::test_total_spending_with_food_filter",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-009"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_totals_and_filters.py::test_total_spending_with_transport_filter",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-009"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_totals_and_filters.py::test_spending_by_category_without_filter",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_totals_and_filters.py::test_spending_by_category_with_transport_filter",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_totals_and_filters.py::test_date_range_filter_is_inclusive",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-011"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_totals_and_filters.py::test_date_range_filter_lists_only_included_dates",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-011"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_totals_and_filters.py::test_inverted_date_range_is_rejected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-011"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_totals_and_filters.py::test_category_filter_matches_only_that_category",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-012"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_totals_and_filters.py::test_category_filter_offers_custom_categories",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-012"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_totals_and_filters.py::test_category_filter_lists_only_matching_expenses",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-012"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_totals_and_filters.py::test_combined_filters_drive_list_total_and_breakdown",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-013"
+      ],
+      "duration": 0.001,
+      "message": null
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "title": "Add an expense",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-002",
+      "title": "Amount validation and exact storage",
+      "status": "passed",
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "id": "REQ-003",
+      "title": "Date entry with date picker",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-004",
+      "title": "Category selection with defaults and custom names",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-005",
+      "title": "Optional description",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "id": "REQ-006",
+      "title": "View and organise expenses",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-007",
+      "title": "Edit an expense",
+      "status": "passed",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "id": "REQ-008",
+      "title": "Delete an expense with confirmation",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-009",
+      "title": "Total spending",
+      "status": "passed",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "id": "REQ-010",
+      "title": "Spending per category",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-011",
+      "title": "Filter by inclusive date range",
+      "status": "passed",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "id": "REQ-012",
+      "title": "Filter by category",
+      "status": "passed",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "id": "REQ-013",
+      "title": "Combined filters drive list and totals",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "id": "REQ-014",
+      "title": "Persist expenses to a local JSON file",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-015",
+      "title": "Missing data file starts empty",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-016",
+      "title": "Corrupt data file is reported and preserved",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-017",
+      "title": "Single currency CHF, no FX",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "id": "REQ-018",
+      "title": "Local single-user Streamlit app",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    }
+  ],
+  "output": ".............................................                            [100%]\n45 passed in 0.32s\n",
+  "error": null,
+  "diagnoses": {},
+  "fingerprint": "da9db38b88ec9677e899be0601613b562f16ab022278a199b86662678a75e487",
+  "staged": [],
+  "inputs": {
+    "requirements": 3,
+    "design": 4
+  },
+  "isolation": "os-sandbox"
+}

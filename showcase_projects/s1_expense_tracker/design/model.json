@@ -1,0 +1,1181 @@
+{
+  "project": "Personal Expense Tracker",
+  "version": 2,
+  "actors": [
+    {
+      "id": "ACT-User",
+      "name": "User",
+      "kind": "human",
+      "description": "The single local user who records, edits and reviews expenses."
+    },
+    {
+      "id": "ACT-FileSystem",
+      "name": "Local file system",
+      "kind": "system",
+      "description": "Holds data/expenses.json next to the app."
+    }
+  ],
+  "use_cases": [
+    {
+      "id": "UC-01",
+      "name": "Add an expense",
+      "actors": [
+        "ACT-User"
+      ],
+      "traces": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-017"
+      ],
+      "description": "User enters amount, date, category and optional description; amount is validated and stored exactly."
+    },
+    {
+      "id": "UC-02",
+      "name": "View and sort expenses",
+      "actors": [
+        "ACT-User"
+      ],
+      "traces": [
+        "REQ-006"
+      ],
+      "description": "User sees all stored expenses and sorts them by date."
+    },
+    {
+      "id": "UC-03",
+      "name": "Edit an expense",
+      "actors": [
+        "ACT-User"
+      ],
+      "traces": [
+        "REQ-007"
+      ],
+      "description": "User changes amount, date, category or description with the same validation as adding."
+    },
+    {
+      "id": "UC-04",
+      "name": "Delete an expense with confirmation",
+      "actors": [
+        "ACT-User"
+      ],
+      "traces": [
+        "REQ-008"
+      ],
+      "description": "User removes an expense only after confirming."
+    },
+    {
+      "id": "UC-05",
+      "name": "View total spending and per-category breakdown",
+      "actors": [
+        "ACT-User"
+      ],
+      "traces": [
+        "REQ-009",
+        "REQ-010"
+      ],
+      "description": "Exact CHF totals and non-zero per-category rows for the active filter."
+    },
+    {
+      "id": "UC-06",
+      "name": "Filter expenses by date range and category",
+      "actors": [
+        "ACT-User"
+      ],
+      "traces": [
+        "REQ-011",
+        "REQ-012",
+        "REQ-013"
+      ],
+      "description": "Inclusive date range plus one category, driving list, total and breakdown."
+    },
+    {
+      "id": "UC-07",
+      "name": "Load and persist expenses",
+      "actors": [
+        "ACT-User",
+        "ACT-FileSystem"
+      ],
+      "traces": [
+        "REQ-014",
+        "REQ-015",
+        "REQ-016"
+      ],
+      "description": "Read data/expenses.json at start, create it on first save, refuse writes when corrupt."
+    },
+    {
+      "id": "UC-08",
+      "name": "Start the local Streamlit app",
+      "actors": [
+        "ACT-User"
+      ],
+      "traces": [
+        "REQ-018"
+      ],
+      "description": "Single-user local web app with no login."
+    }
+  ],
+  "classes": [
+    {
+      "id": "CLS-Money",
+      "name": "Money",
+      "kind": "class",
+      "layer": "domain",
+      "attributes": [
+        {
+          "name": "amount",
+          "type": "Decimal"
+        },
+        {
+          "name": "currency",
+          "type": "str"
+        }
+      ],
+      "methods": [
+        {
+          "name": "from_string",
+          "params": [
+            {
+              "name": "value",
+              "type": "str"
+            },
+            {
+              "name": "currency",
+              "type": "str"
+            }
+          ],
+          "returns": "Money",
+          "traces": [
+            "REQ-002",
+            "REQ-017"
+          ],
+          "description": "Parse a CHF amount, reject more than 2 decimals or non-positive values, normalise to 2 decimals without rounding."
+        },
+        {
+          "name": "to_string",
+          "params": [],
+          "returns": "str",
+          "traces": [
+            "REQ-002",
+            "REQ-017"
+          ],
+          "description": "Render the amount with exactly 2 decimals and the CHF suffix."
+        },
+        {
+          "name": "add",
+          "params": [
+            {
+              "name": "other",
+              "type": "Money"
+            }
+          ],
+          "returns": "Money",
+          "traces": [
+            "REQ-009"
+          ],
+          "description": "Exact sum of two CHF amounts."
+        },
+        {
+          "name": "is_positive",
+          "params": [],
+          "returns": "bool",
+          "traces": [
+            "REQ-002"
+          ],
+          "description": "True when the amount is greater than zero."
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-002",
+        "REQ-009",
+        "REQ-017"
+      ],
+      "rationale": "Value object that keeps every CHF amount as an exact two-decimal Decimal so no rounding ever happens."
+    },
+    {
+      "id": "CLS-Expense",
+      "name": "Expense",
+      "kind": "class",
+      "layer": "domain",
+      "attributes": [
+        {
+          "name": "expense_id",
+          "type": "str"
+        },
+        {
+          "name": "amount",
+          "type": "Money"
+        },
+        {
+          "name": "expense_date",
+          "type": "date"
+        },
+        {
+          "name": "category",
+          "type": "str"
+        },
+        {
+          "name": "description",
+          "type": "str"
+        }
+      ],
+      "methods": [
+        {
+          "name": "update_details",
+          "params": [
+            {
+              "name": "amount",
+              "type": "Money"
+            },
+            {
+              "name": "expense_date",
+              "type": "date"
+            },
+            {
+              "name": "category",
+              "type": "str"
+            },
+            {
+              "name": "description",
+              "type": "str"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-001",
+            "REQ-005",
+            "REQ-007"
+          ],
+          "description": "Set amount, date, category and optional description on the expense."
+        },
+        {
+          "name": "to_record",
+          "params": [],
+          "returns": "dict",
+          "traces": [
+            "REQ-014"
+          ],
+          "description": "Serialise the expense to a JSON-ready record with the amount as a 2-decimal string."
+        },
+        {
+          "name": "from_record",
+          "params": [
+            {
+              "name": "record",
+              "type": "dict"
+            }
+          ],
+          "returns": "Expense",
+          "traces": [
+            "REQ-014"
+          ],
+          "description": "Rebuild an expense from a stored JSON record."
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-001",
+        "REQ-003",
+        "REQ-005",
+        "REQ-007",
+        "REQ-014"
+      ],
+      "rationale": "Entity holding one expense with its Money amount, ISO date, category and optional description."
+    },
+    {
+      "id": "CLS-CategoryCatalog",
+      "name": "CategoryCatalog",
+      "kind": "class",
+      "layer": "domain",
+      "attributes": [
+        {
+          "name": "default_categories",
+          "type": "list[str]"
+        }
+      ],
+      "methods": [
+        {
+          "name": "offered_categories",
+          "params": [
+            {
+              "name": "expenses",
+              "type": "list[Expense]"
+            }
+          ],
+          "returns": "list[str]",
+          "traces": [
+            "REQ-004",
+            "REQ-012"
+          ],
+          "description": "Seven defaults plus every custom category name present in the stored expenses."
+        },
+        {
+          "name": "is_known",
+          "params": [
+            {
+              "name": "name",
+              "type": "str"
+            },
+            {
+              "name": "expenses",
+              "type": "list[Expense]"
+            }
+          ],
+          "returns": "bool",
+          "traces": [
+            "REQ-004"
+          ],
+          "description": "True when the name is a default or already used by a stored expense."
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-004",
+        "REQ-012"
+      ],
+      "rationale": "Derives the offered category list from the defaults plus the custom names actually present in the data."
+    },
+    {
+      "id": "CLS-ExpenseFilter",
+      "name": "ExpenseFilter",
+      "kind": "class",
+      "layer": "domain",
+      "attributes": [
+        {
+          "name": "start_date",
+          "type": "date | None"
+        },
+        {
+          "name": "end_date",
+          "type": "date | None"
+        },
+        {
+          "name": "category",
+          "type": "str | None"
+        }
+      ],
+      "methods": [
+        {
+          "name": "matches",
+          "params": [
+            {
+              "name": "expense",
+              "type": "Expense"
+            }
+          ],
+          "returns": "bool",
+          "traces": [
+            "REQ-011",
+            "REQ-012",
+            "REQ-013"
+          ],
+          "description": "Inclusive date-range and category test applied to one expense."
+        },
+        {
+          "name": "validate_range",
+          "params": [],
+          "returns": "None",
+          "traces": [
+            "REQ-011"
+          ],
+          "description": "Raise a ValidationError when start_date is later than end_date."
+        },
+        {
+          "name": "is_active",
+          "params": [],
+          "returns": "bool",
+          "traces": [
+            "REQ-013"
+          ],
+          "description": "True when at least one filter criterion is set."
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-011",
+        "REQ-012",
+        "REQ-013"
+      ],
+      "rationale": "Single filter object shared by the list, the total and the breakdown so all three use the same filtered set."
+    },
+    {
+      "id": "CLS-CategoryTotal",
+      "name": "CategoryTotal",
+      "kind": "class",
+      "layer": "domain",
+      "attributes": [
+        {
+          "name": "category",
+          "type": "str"
+        },
+        {
+          "name": "total",
+          "type": "Money"
+        }
+      ],
+      "methods": [
+        {
+          "name": "add_amount",
+          "params": [
+            {
+              "name": "amount",
+              "type": "Money"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-010"
+          ],
+          "description": "Add one expense amount to this category's running total."
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-010"
+      ],
+      "rationale": "Pairs a category name with its exact CHF total for the breakdown view."
+    },
+    {
+      "id": "CLS-ValidationError",
+      "name": "ValidationError",
+      "kind": "class",
+      "layer": "domain",
+      "attributes": [
+        {
+          "name": "message",
+          "type": "str"
+        }
+      ],
+      "methods": [],
+      "values": [],
+      "traces": [
+        "REQ-002",
+        "REQ-011"
+      ],
+      "rationale": "Carries a clear user-facing message when an amount or a date range is rejected."
+    },
+    {
+      "id": "CLS-DataFileError",
+      "name": "DataFileError",
+      "kind": "class",
+      "layer": "domain",
+      "attributes": [
+        {
+          "name": "message",
+          "type": "str"
+        },
+        {
+          "name": "file_path",
+          "type": "str"
+        }
+      ],
+      "methods": [],
+      "values": [],
+      "traces": [
+        "REQ-016"
+      ],
+      "rationale": "Signals an unreadable or corrupt data file so the app reports it and refuses to overwrite."
+    },
+    {
+      "id": "CLS-ExpenseService",
+      "name": "ExpenseService",
+      "kind": "class",
+      "layer": "service",
+      "attributes": [
+        {
+          "name": "repository",
+          "type": "ExpenseRepository"
+        },
+        {
+          "name": "catalog",
+          "type": "CategoryCatalog"
+        }
+      ],
+      "methods": [
+        {
+          "name": "add_expense",
+          "params": [
+            {
+              "name": "amount_text",
+              "type": "str"
+            },
+            {
+              "name": "expense_date",
+              "type": "date"
+            },
+            {
+              "name": "category",
+              "type": "str"
+            },
+            {
+              "name": "description",
+              "type": "str"
+            }
+          ],
+          "returns": "Expense",
+          "traces": [
+            "REQ-001",
+            "REQ-002",
+            "REQ-003",
+            "REQ-004",
+            "REQ-005"
+          ],
+          "description": "Validate the amount, build the expense and persist the list."
+        },
+        {
+          "name": "edit_expense",
+          "params": [
+            {
+              "name": "expense_id",
+              "type": "str"
+            },
+            {
+              "name": "amount_text",
+              "type": "str"
+            },
+            {
+              "name": "expense_date",
+              "type": "date"
+            },
+            {
+              "name": "category",
+              "type": "str"
+            },
+            {
+              "name": "description",
+              "type": "str"
+            }
+          ],
+          "returns": "Expense",
+          "traces": [
+            "REQ-007"
+          ],
+          "description": "Apply the add-time validation to an existing expense and persist it."
+        },
+        {
+          "name": "delete_expense",
+          "params": [
+            {
+              "name": "expense_id",
+              "type": "str"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-008"
+          ],
+          "description": "Remove a confirmed expense and persist the list."
+        },
+        {
+          "name": "list_expenses",
+          "params": [
+            {
+              "name": "expense_filter",
+              "type": "ExpenseFilter"
+            },
+            {
+              "name": "sort_ascending",
+              "type": "bool"
+            }
+          ],
+          "returns": "list[Expense]",
+          "traces": [
+            "REQ-006",
+            "REQ-013"
+          ],
+          "description": "Return the filtered expenses sorted by date."
+        },
+        {
+          "name": "total_spending",
+          "params": [
+            {
+              "name": "expense_filter",
+              "type": "ExpenseFilter"
+            }
+          ],
+          "returns": "Money",
+          "traces": [
+            "REQ-009",
+            "REQ-013"
+          ],
+          "description": "Exact CHF sum over the filtered expenses."
+        },
+        {
+          "name": "spending_by_category",
+          "params": [
+            {
+              "name": "expense_filter",
+              "type": "ExpenseFilter"
+            }
+          ],
+          "returns": "list[CategoryTotal]",
+          "traces": [
+            "REQ-010",
+            "REQ-013"
+          ],
+          "description": "Per-category exact totals, omitting categories with no matching expenses."
+        },
+        {
+          "name": "offered_categories",
+          "params": [],
+          "returns": "list[str]",
+          "traces": [
+            "REQ-004",
+            "REQ-012"
+          ],
+          "description": "Defaults plus custom categories present in the stored data."
+        },
+        {
+          "name": "load_expenses",
+          "params": [],
+          "returns": "list[Expense]",
+          "traces": [
+            "REQ-014",
+            "REQ-015",
+            "REQ-016"
+          ],
+          "description": "Load the stored expenses, starting empty when the file is missing and raising DataFileError when corrupt."
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010",
+        "REQ-011",
+        "REQ-012",
+        "REQ-013",
+        "REQ-014",
+        "REQ-015",
+        "REQ-016"
+      ],
+      "rationale": "Application service that owns validation, filtering, totals and persistence orchestration, holding its repository and category catalog as explicit attributes."
+    },
+    {
+      "id": "CLS-ExpenseRepository",
+      "name": "ExpenseRepository",
+      "kind": "interface",
+      "layer": "repository",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "load_all",
+          "params": [],
+          "returns": "list[Expense]",
+          "traces": [
+            "REQ-014",
+            "REQ-015",
+            "REQ-016"
+          ],
+          "description": "Read all stored expenses."
+        },
+        {
+          "name": "save_all",
+          "params": [
+            {
+              "name": "expenses",
+              "type": "list[Expense]"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-014",
+            "REQ-015",
+            "REQ-016"
+          ],
+          "description": "Write the full expense list."
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-014",
+        "REQ-015",
+        "REQ-016"
+      ],
+      "rationale": "Persistence boundary so the service never depends on the JSON file format directly."
+    },
+    {
+      "id": "CLS-JsonExpenseRepository",
+      "name": "JsonExpenseRepository",
+      "kind": "class",
+      "layer": "repository",
+      "attributes": [
+        {
+          "name": "file_path",
+          "type": "str"
+        }
+      ],
+      "methods": [
+        {
+          "name": "load_all",
+          "params": [],
+          "returns": "list[Expense]",
+          "traces": [
+            "REQ-014",
+            "REQ-015",
+            "REQ-016"
+          ],
+          "description": "Read data/expenses.json, returning an empty list when it is missing and raising DataFileError when it is corrupt."
+        },
+        {
+          "name": "save_all",
+          "params": [
+            {
+              "name": "expenses",
+              "type": "list[Expense]"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-014",
+            "REQ-015",
+            "REQ-016"
+          ],
+          "description": "Create the data folder and file if needed and write the expenses as JSON."
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-014",
+        "REQ-015",
+        "REQ-016"
+      ],
+      "rationale": "JSON file implementation of the repository bound to the fixed path data/expenses.json kept in its file_path attribute."
+    },
+    {
+      "id": "CLS-ExpenseApp",
+      "name": "ExpenseApp",
+      "kind": "class",
+      "layer": "ui",
+      "attributes": [
+        {
+          "name": "service",
+          "type": "ExpenseService"
+        }
+      ],
+      "methods": [
+        {
+          "name": "run",
+          "params": [],
+          "returns": "None",
+          "traces": [
+            "REQ-018"
+          ],
+          "description": "Start the Streamlit page and load the expenses without any login step."
+        },
+        {
+          "name": "render_add_form",
+          "params": [],
+          "returns": "None",
+          "traces": [
+            "REQ-001",
+            "REQ-003",
+            "REQ-004",
+            "REQ-005"
+          ],
+          "description": "Show the add-expense form with date picker and category list."
+        },
+        {
+          "name": "handle_add_submit",
+          "params": [
+            {
+              "name": "amount_text",
+              "type": "str"
+            },
+            {
+              "name": "expense_date",
+              "type": "date"
+            },
+            {
+              "name": "category",
+              "type": "str"
+            },
+            {
+              "name": "description",
+              "type": "str"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-001",
+            "REQ-002"
+          ],
+          "description": "Forward the submitted form values to the service and show any validation error."
+        },
+        {
+          "name": "render_expense_list",
+          "params": [
+            {
+              "name": "sort_ascending",
+              "type": "bool"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-006"
+          ],
+          "description": "Show amount, date, category and description sorted by date."
+        },
+        {
+          "name": "handle_edit_submit",
+          "params": [
+            {
+              "name": "expense_id",
+              "type": "str"
+            },
+            {
+              "name": "amount_text",
+              "type": "str"
+            },
+            {
+              "name": "expense_date",
+              "type": "date"
+            },
+            {
+              "name": "category",
+              "type": "str"
+            },
+            {
+              "name": "description",
+              "type": "str"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-007"
+          ],
+          "description": "Forward an edited expense to the service and show any validation error."
+        },
+        {
+          "name": "handle_delete_request",
+          "params": [
+            {
+              "name": "expense_id",
+              "type": "str"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-008"
+          ],
+          "description": "Ask the user to confirm the deletion."
+        },
+        {
+          "name": "handle_delete_confirm",
+          "params": [
+            {
+              "name": "expense_id",
+              "type": "str"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-008"
+          ],
+          "description": "Delete the expense after confirmation."
+        },
+        {
+          "name": "render_filters",
+          "params": [],
+          "returns": "None",
+          "traces": [
+            "REQ-011",
+            "REQ-012"
+          ],
+          "description": "Show the start date, end date and category filter controls."
+        },
+        {
+          "name": "handle_filter_change",
+          "params": [
+            {
+              "name": "start_date",
+              "type": "date"
+            },
+            {
+              "name": "end_date",
+              "type": "date"
+            },
+            {
+              "name": "category",
+              "type": "str"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-011",
+            "REQ-012",
+            "REQ-013"
+          ],
+          "description": "Validate the range and refresh list, total and breakdown from the same filter."
+        },
+        {
+          "name": "render_totals",
+          "params": [
+            {
+              "name": "expense_filter",
+              "type": "ExpenseFilter"
+            }
+          ],
+          "returns": "None",
+          "traces": [
+            "REQ-009",
+            "REQ-010"
+          ],
+          "description": "Show the total spending and the per-category breakdown."
+        }
+      ],
+      "values": [],
+      "traces": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010",
+        "REQ-011",
+        "REQ-012",
+        "REQ-013",
+        "REQ-018"
+      ],
+      "rationale": "Streamlit page that renders the forms, list, filters and totals and delegates all rules to the service it holds as an attribute."
+    }
+  ],
+  "relations": [
+    {
+      "from": "CLS-Expense",
+      "to": "CLS-Money",
+      "kind": "composition",
+      "label": "amount",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-ExpenseService",
+      "to": "CLS-ExpenseRepository",
+      "kind": "association",
+      "label": "repository",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-JsonExpenseRepository",
+      "to": "CLS-ExpenseRepository",
+      "kind": "realization",
+      "label": "implements",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-ExpenseService",
+      "to": "CLS-CategoryCatalog",
+      "kind": "association",
+      "label": "catalog",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    },
+    {
+      "from": "CLS-ExpenseService",
+      "to": "CLS-ExpenseFilter",
+      "kind": "dependency",
+      "label": "filters with",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-ExpenseService",
+      "to": "CLS-CategoryTotal",
+      "kind": "dependency",
+      "label": "builds",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-ExpenseService",
+      "to": "CLS-Expense",
+      "kind": "dependency",
+      "label": "creates and updates",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-ExpenseService",
+      "to": "CLS-ValidationError",
+      "kind": "dependency",
+      "label": "raises",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-JsonExpenseRepository",
+      "to": "CLS-DataFileError",
+      "kind": "dependency",
+      "label": "raises",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-ExpenseFilter",
+      "to": "CLS-Expense",
+      "kind": "dependency",
+      "label": "matches",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-CategoryCatalog",
+      "to": "CLS-Expense",
+      "kind": "dependency",
+      "label": "reads categories",
+      "source_multiplicity": null,
+      "target_multiplicity": null
+    },
+    {
+      "from": "CLS-ExpenseApp",
+      "to": "CLS-ExpenseService",
+      "kind": "association",
+      "label": "service",
+      "source_multiplicity": "1",
+      "target_multiplicity": "1"
+    }
+  ],
+  "components": [
+    {
+      "id": "CMP-StreamlitUI",
+      "name": "Streamlit UI",
+      "description": "Single-user Streamlit page with forms, list, filters and totals.",
+      "depends_on": [
+        "CMP-ExpenseService"
+      ]
+    },
+    {
+      "id": "CMP-ExpenseService",
+      "name": "Expense service",
+      "description": "Validation, filtering, totals and persistence orchestration.",
+      "depends_on": [
+        "CMP-JsonRepository"
+      ]
+    },
+    {
+      "id": "CMP-JsonRepository",
+      "name": "JSON repository",
+      "description": "Reads and writes data/expenses.json.",
+      "depends_on": [
+        "CMP-DataFile"
+      ]
+    },
+    {
+      "id": "CMP-DataFile",
+      "name": "data/expenses.json",
+      "description": "Fixed local JSON data file next to the app.",
+      "depends_on": []
+    }
+  ],
+  "deployment": [
+    {
+      "id": "NODE-Laptop",
+      "name": "User laptop",
+      "runs": [
+        "CMP-StreamlitUI",
+        "CMP-ExpenseService",
+        "CMP-JsonRepository",
+        "CMP-DataFile"
+      ]
+    }
+  ],
+  "behavior": [
+    {
+      "id": "SEQ-UC-01",
+      "kind": "sequence",
+      "use_case": "UC-01",
+      "file": "design/behavior/seq_uc01.puml",
+      "traces": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-005"
+      ]
+    },
+    {
+      "id": "SEQ-UC-02",
+      "kind": "sequence",
+      "use_case": "UC-02",
+      "file": "design/behavior/seq_uc02.puml",
+      "traces": [
+        "REQ-006"
+      ]
+    },
+    {
+      "id": "SEQ-UC-03",
+      "kind": "sequence",
+      "use_case": "UC-03",
+      "file": "design/behavior/seq_uc03.puml",
+      "traces": [
+        "REQ-007"
+      ]
+    },
+    {
+      "id": "SEQ-UC-04",
+      "kind": "sequence",
+      "use_case": "UC-04",
+      "file": "design/behavior/seq_uc04.puml",
+      "traces": [
+        "REQ-008"
+      ]
+    },
+    {
+      "id": "SEQ-UC-05",
+      "kind": "sequence",
+      "use_case": "UC-05",
+      "file": "design/behavior/seq_uc05.puml",
+      "traces": [
+        "REQ-009",
+        "REQ-010"
+      ]
+    },
+    {
+      "id": "SEQ-UC-06",
+      "kind": "sequence",
+      "use_case": "UC-06",
+      "file": "design/behavior/seq_uc06.puml",
+      "traces": [
+        "REQ-011",
+        "REQ-012",
+        "REQ-013"
+      ]
+    },
+    {
+      "id": "SEQ-UC-07",
+      "kind": "sequence",
+      "use_case": "UC-07",
+      "file": "design/behavior/seq_uc07.puml",
+      "traces": [
+        "REQ-014",
+        "REQ-015",
+        "REQ-016"
+      ]
+    },
+    {
+      "id": "SEQ-UC-08",
+      "kind": "sequence",
+      "use_case": "UC-08",
+      "file": "design/behavior/seq_uc08.puml",
+      "traces": [
+        "REQ-018"
+      ]
+    }
+  ]
+}

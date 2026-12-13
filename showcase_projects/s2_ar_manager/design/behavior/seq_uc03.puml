@@ -1,0 +1,39 @@
+@startuml
+actor "AR clerk" as ACT_ARClerk
+participant "CLS_InvoiceView" as InvoiceView
+participant "CLS_InvoiceService" as InvoiceService
+participant "CLS_InvoiceRepository" as InvoiceRepository
+participant "CLS_Invoice" as Invoice
+participant "CLS_InvoiceLine" as InvoiceLine
+
+ACT_ARClerk -> InvoiceView : submit_draft(client_id, issue_date)
+InvoiceView -> InvoiceService : create_draft(client_id, issue_date, as_of_date)
+InvoiceService -> InvoiceRepository : next_invoice_number()
+InvoiceRepository --> InvoiceService : INV-0001
+InvoiceService -> InvoiceRepository : save(invoice)
+InvoiceRepository --> InvoiceService : None
+InvoiceService --> InvoiceView : invoice
+
+ACT_ARClerk -> InvoiceView : submit_line(invoice_id, quantity, unit_price)
+InvoiceView -> InvoiceService : add_line(invoice_id, quantity, unit_price)
+InvoiceService -> InvoiceRepository : get(invoice_id)
+InvoiceRepository --> InvoiceService : invoice
+InvoiceService -> Invoice : add_line(quantity, unit_price)
+Invoice -> InvoiceLine : compute_line_total()
+InvoiceLine --> Invoice : line_total
+Invoice -> Invoice : compute_total()
+Invoice --> InvoiceService : line
+InvoiceService -> InvoiceRepository : save(invoice)
+InvoiceRepository --> InvoiceService : None
+InvoiceService --> InvoiceView : invoice
+
+ACT_ARClerk -> InvoiceView : submit_line_update(invoice_id, line_id, quantity, unit_price)
+InvoiceView -> InvoiceService : update_line(invoice_id, line_id, quantity, unit_price)
+InvoiceService -> InvoiceRepository : get(invoice_id)
+InvoiceRepository --> InvoiceService : invoice
+InvoiceService -> Invoice : update_line(line_id, quantity, unit_price)
+Invoice -> Invoice : compute_total()
+InvoiceService -> InvoiceRepository : save(invoice)
+InvoiceRepository --> InvoiceService : None
+InvoiceService --> InvoiceView : invoice
+@enduml

@@ -1,0 +1,26 @@
+"""Forecast scenario holding one AR collection assumption and its daily CHF points (REQ-008, REQ-009)."""
+
+from src.forecast_point import ForecastPoint
+from src.money import Money
+from src.validation_error import ValidationError
+
+
+class ForecastScenario:
+    """One AR collection scenario with its 90 daily CHF forecast points (REQ-008, REQ-009)."""
+
+    name: str
+    points: list[ForecastPoint]
+
+    def __init__(self, name: str, points: list[ForecastPoint]) -> None:
+        """Create a named scenario from its daily forecast points (REQ-008, REQ-009)."""
+        self.name = name
+        self.points = points
+
+    def balance_on(self, day_offset: int) -> Money:
+        """Returns the forecast balance in CHF at day_offset days after the as_of_date (REQ-008, REQ-010)."""
+        if day_offset < 1 or day_offset > len(self.points):
+            raise ValidationError(
+                "day_offset",
+                "Please choose a forecast day within the 90-day forecast horizon.",
+            )
+        return self.points[day_offset - 1].balance_chf

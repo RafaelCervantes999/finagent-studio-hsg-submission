@@ -1,0 +1,15 @@
+@startuml
+title UC-04 Delete an expense with confirmation
+actor "User" as ACT_User
+participant "ExpenseApp" as CLS_ExpenseApp
+participant "ExpenseService" as CLS_ExpenseService
+participant "ExpenseRepository" as CLS_ExpenseRepository
+
+ACT_User -> CLS_ExpenseApp : handle_delete_request(expense_id)
+CLS_ExpenseApp --> ACT_User : confirmation prompt
+ACT_User -> CLS_ExpenseApp : handle_delete_confirm(expense_id)
+CLS_ExpenseApp -> CLS_ExpenseService : delete_expense(expense_id)
+CLS_ExpenseService -> CLS_ExpenseRepository : save_all(expenses)
+CLS_ExpenseService --> CLS_ExpenseApp : None
+CLS_ExpenseApp --> ACT_User : expense removed
+@enduml

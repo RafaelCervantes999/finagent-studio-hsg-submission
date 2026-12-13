@@ -1,0 +1,20 @@
+@startuml
+title UC-02 Import AR schedule CSV
+actor "Treasury user" as ACT_TreasuryUser
+participant "App" as CLS_App
+participant "ArImportPage" as CLS_ArImportPage
+participant "ArImportService" as CLS_ArImportService
+participant "ValueParser" as CLS_ValueParser
+participant "ArItemRepository" as CLS_ArItemRepository
+
+ACT_TreasuryUser -> CLS_App : run
+CLS_App -> CLS_App : build_services
+CLS_App -> CLS_ArImportPage : render
+ACT_TreasuryUser -> CLS_ArImportPage : import_csv
+CLS_ArImportPage -> CLS_ArImportService : import_csv
+CLS_ArImportService -> CLS_ValueParser : parse_currency
+CLS_ArImportService -> CLS_ValueParser : parse_amount
+CLS_ArImportService -> CLS_ValueParser : parse_date
+CLS_ArImportService -> CLS_ArItemRepository : save_many
+CLS_ArImportPage -> CLS_ArImportPage : render
+@enduml

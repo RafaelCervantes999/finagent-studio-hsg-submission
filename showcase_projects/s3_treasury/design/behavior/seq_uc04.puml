@@ -1,0 +1,22 @@
+@startuml
+title UC-04 View cash position overview
+actor "Treasury user" as ACT_TreasuryUser
+participant "App" as CLS_App
+participant "CashPositionPage" as CLS_CashPositionPage
+participant "CashPositionService" as CLS_CashPositionService
+participant "AccountRepository" as CLS_AccountRepository
+participant "FxService" as CLS_FxService
+participant "FxRateProvider" as CLS_FxRateProvider
+
+ACT_TreasuryUser -> CLS_App : run
+CLS_App -> CLS_App : build_services
+note right of CLS_App : MockFxRateProvider wired with fixtures EUR/CHF 0.9412, USD/CHF 0.8815, MXN/CHF 0.0440
+CLS_App -> CLS_App : select_as_of_date
+CLS_App -> CLS_CashPositionPage : render
+CLS_CashPositionPage -> CLS_CashPositionService : get_overview
+CLS_CashPositionService -> CLS_AccountRepository : find_all
+CLS_CashPositionService -> CLS_FxService : convert
+CLS_FxService -> CLS_FxRateProvider : get_rate
+note right of CLS_FxRateProvider : fixture rate for the pair stamped with the requested as_of_date, source 'mock'
+CLS_CashPositionPage -> CLS_CashPositionPage : render
+@enduml

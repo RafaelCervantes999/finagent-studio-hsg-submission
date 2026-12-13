@@ -1,0 +1,2 @@
+# Runtime dependencies of the generated app (pinned to the versions it was tested with).
+streamlit==1.67.0

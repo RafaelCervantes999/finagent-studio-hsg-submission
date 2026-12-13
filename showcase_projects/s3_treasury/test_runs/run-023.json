@@ -1,0 +1,1471 @@
+{
+  "id": "run-023",
+  "started_at": "2026-12-07T22:12:23+00:00",
+  "source": "proposal",
+  "tests_version": 10,
+  "code_version": 10,
+  "files": [
+    "tests/test_collections_delay.py",
+    "tests/test_dashboard.py",
+    "tests/test_forecast.py",
+    "tests/test_forecast_summary.py",
+    "tests/test_req001_bank_accounts.py",
+    "tests/test_req002_ar_import.py",
+    "tests/test_req003_scheduled_flows.py",
+    "tests/test_req004_validation.py",
+    "tests/test_req005_fx_provider.py",
+    "tests/test_req005_fx_provider_selection.py",
+    "tests/test_req006_ecb_provenance.py",
+    "tests/test_req006_fx_conversion.py",
+    "tests/test_req007_stale_balance.py",
+    "tests/test_req008_forecast_chart_render.py",
+    "tests/test_req008_forecast_daily_series.py",
+    "tests/test_req008_forecast_delay.py",
+    "tests/test_req009_ar_scenarios.py",
+    "tests/test_req009_scenarios_delay.py",
+    "tests/test_req010_forecast_summary.py",
+    "tests/test_req010_summary_delay.py",
+    "tests/test_req011_sqlite_persistence.py",
+    "tests/test_req012_determinism.py",
+    "tests/test_req012_deterministic_forecast.py",
+    "tests/test_req013_decimal_arithmetic.py",
+    "tests/test_req014_single_user_scope.py",
+    "tests/test_req015_cash_position_overview.py",
+    "tests/test_req016_dashboard.py",
+    "tests/test_req016_dashboard_sections.py",
+    "tests/test_req017_collections_delay.py",
+    "tests/test_req018_ecb_provider.py",
+    "tests/test_smoke_app.py",
+    "tests/test_smoke_dashboard.py"
+  ],
+  "status": "failed",
+  "exit_code": 1,
+  "duration": 2.85,
+  "cases": [
+    {
+      "nodeid": "tests/test_collections_delay.py::test_default_delay_is_zero_and_matches_baseline",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-017"
+      ],
+      "duration": 0.012,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_collections_delay.py::test_delay_ten_shifts_ar_and_summary",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-017"
+      ],
+      "duration": 0.009,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_collections_delay.py::test_delay_sixty_drops_item_past_horizon",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-017"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_collections_delay.py::test_outflow_never_delayed_for_any_delay",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-017"
+      ],
+      "duration": 0.01,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_collections_delay.py::test_invalid_delay_rejected[61]",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-017"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_collections_delay.py::test_invalid_delay_rejected[-1]",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-017"
+      ],
+      "duration": 0.006,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_collections_delay.py::test_invalid_delay_rejected[2.5]",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-017"
+      ],
+      "duration": 0.006,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_collections_delay.py::test_boundary_delays_accepted[0]",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-017"
+      ],
+      "duration": 0.008,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_collections_delay.py::test_boundary_delays_accepted[60]",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-017"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_collections_delay.py::test_parse_delay_text_accepts_whole_numbers_only",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-017"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_dashboard.py::test_dashboard_smoke_and_select_as_of_date",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-016"
+      ],
+      "duration": 0.099,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_dashboard.py::test_ordered_scenarios_base_first",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-016"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_dashboard.py::test_ordered_summaries_base_first",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-016"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_dashboard.py::test_all_balances_zero_detects_zero_series",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-016"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_dashboard.py::test_forecast_result_has_three_scenarios_and_summaries",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-016"
+      ],
+      "duration": 0.008,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_dashboard.py::test_label_is_readable_string",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-016"
+      ],
+      "duration": 0.006,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_forecast.py::test_forecast_has_90_daily_points_from_next_day",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_forecast.py::test_ar_receipts_full_amounts_on_receipt_dates_delay_zero",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.006,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_forecast.py::test_ar_receipts_shifted_by_ten_days",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_forecast.py::test_base_scenario_books_ar_on_receipt_date_only",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.008,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_forecast.py::test_base_scenario_books_ar_on_shifted_date_only",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.006,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_forecast.py::test_scheduled_outflow_never_shifted",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.009,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_forecast.py::test_ar_item_past_horizon_contributes_nothing",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_forecast.py::test_three_scenarios_collect_90_100_75_percent",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-009"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_forecast.py::test_three_scenarios_book_on_shifted_date",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-009"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_forecast.py::test_scheduled_flows_unchanged_in_all_scenarios",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-009"
+      ],
+      "duration": 0.008,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_forecast.py::test_ar_past_horizon_collected_in_no_scenario",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-009"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_forecast.py::test_forecast_is_deterministic",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-012"
+      ],
+      "duration": 0.01,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_forecast.py::test_forecast_component_has_no_model_or_random_dependency",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-012"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_forecast_summary.py::test_base_summary_delay_zero",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_forecast_summary.py::test_optimistic_and_pessimistic_90d",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.006,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_forecast_summary.py::test_base_summary_delay_ten",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.006,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_forecast_summary.py::test_base_summary_delay_sixty",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_forecast_summary.py::test_summarize_returns_delay_used",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req001_bank_accounts.py::test_create_account_appears_in_list",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-001"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req001_bank_accounts.py::test_edit_account_balance_leaves_scheduled_flow_unchanged",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-001"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req001_bank_accounts.py::test_delete_account",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-001"
+      ],
+      "duration": 0.004,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req001_bank_accounts.py::test_seq_uc01_manage_bank_accounts",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-001"
+      ],
+      "duration": 0.004,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req002_ar_import.py::test_import_two_valid_rows",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-002"
+      ],
+      "duration": 0.004,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req002_ar_import.py::test_import_rejects_row_with_more_than_two_decimals",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-002"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req002_ar_import.py::test_seq_uc02_import_ar_schedule_csv",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-002"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req003_scheduled_flows.py::test_record_inflow",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-003"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req003_scheduled_flows.py::test_record_flow_rejects_invalid_date",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-003"
+      ],
+      "duration": 0.004,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req003_scheduled_flows.py::test_seq_uc03_record_scheduled_flows",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-003"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req004_validation.py::test_parse_amount_rejects_more_than_two_decimals",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-004"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req004_validation.py::test_parse_amount_rejects_malformed",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-004"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req004_validation.py::test_parse_amount_rejects_unknown_currency",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-004"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req004_validation.py::test_parse_date_rejects_invalid_date",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-004"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req004_validation.py::test_parse_currency_rejects_unknown_currency",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-004"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req004_validation.py::test_account_service_rejects_more_than_two_decimals",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-004"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req004_validation.py::test_ar_import_rejects_unknown_currency_row",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-004"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req004_validation.py::test_scheduled_flow_rejects_malformed_amount",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-004"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req005_fx_provider.py::test_mock_provider_returns_fixture_rate_effective_on_as_of_date",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-005"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req005_fx_provider.py::test_fx_service_uses_rate_effective_on_as_of_date",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-005"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req005_fx_provider.py::test_missing_rate_raises_validation_error_naming_pair_and_date",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-005"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req005_fx_provider.py::test_cash_position_overview_uses_mock_fx_provider",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-005"
+      ],
+      "duration": 0.004,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req005_fx_provider_selection.py::test_both_providers_implement_the_fx_rate_provider_interface",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-005"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req005_fx_provider_selection.py::test_fx_provider_mock_selects_mock_provider",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-005"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req005_fx_provider_selection.py::test_fx_service_uses_whichever_provider_is_injected",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-005"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req005_fx_provider_selection.py::test_mock_provider_never_substitutes_an_earlier_rate",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-005"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req006_ecb_provenance.py::test_ecb_conversion_records_ecb_reference_date_and_source",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-006"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req006_fx_conversion.py::test_eur_conversion_returns_worked_example_chf_equivalent",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-006"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req006_fx_conversion.py::test_eur_conversion_records_pair_rate_effective_date_and_source",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-006"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req006_fx_conversion.py::test_usd_conversion_returns_worked_example_chf_equivalent",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-006"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req006_fx_conversion.py::test_usd_conversion_records_pair_rate_effective_date_and_source",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-006"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req006_fx_conversion.py::test_chf_amount_is_unchanged_and_provenance_source_is_base",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-006"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req007_stale_balance.py::test_balance_14_days_before_as_of_date_is_stale",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-007"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req007_stale_balance.py::test_balance_exactly_7_days_before_as_of_date_is_not_stale",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-007"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req008_forecast_chart_render.py::test_forecast_chart_renders_with_real_streamlit_signature",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req008_forecast_daily_series.py::test_forecast_has_90_daily_points_and_opening_cash",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req008_forecast_daily_series.py::test_forecast_full_example_closing_balance",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req008_forecast_daily_series.py::test_ar_receipt_added_on_expected_date_only",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.006,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req008_forecast_daily_series.py::test_scheduled_outflow_deducted_on_its_date_in_every_scenario",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req008_forecast_daily_series.py::test_seq_uc05_forecast_service_reads_repositories_and_summarizes",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req008_forecast_delay.py::test_forecast_has_90_daily_points_from_next_day",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req008_forecast_delay.py::test_closing_balance_matches_worked_example",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req008_forecast_delay.py::test_ar_receipt_booked_on_shifted_date_only",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req008_forecast_delay.py::test_scheduled_outflow_deducted_on_undelayed_date[0]",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req008_forecast_delay.py::test_scheduled_outflow_deducted_on_undelayed_date[10]",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req008_forecast_delay.py::test_scheduled_outflow_deducted_on_undelayed_date[60]",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.008,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req008_forecast_delay.py::test_ar_item_past_horizon_contributes_nothing",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-008"
+      ],
+      "duration": 0.008,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req009_ar_scenarios.py::test_three_scenarios_collect_90_100_75_percent_of_ar",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-009"
+      ],
+      "duration": 0.006,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req009_ar_scenarios.py::test_scheduled_flows_unchanged_across_scenarios",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-009"
+      ],
+      "duration": 0.006,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req009_scenarios_delay.py::test_three_scenarios_collect_90_100_75_percent_on_shifted_date",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-009"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req009_scenarios_delay.py::test_scheduled_flows_unchanged_in_all_scenarios",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-009"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req009_scenarios_delay.py::test_past_horizon_item_collected_in_no_scenario",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-009"
+      ],
+      "duration": 0.006,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req010_forecast_summary.py::test_base_summary_30_60_90",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req010_forecast_summary.py::test_optimistic_and_pessimistic_90d_balances",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req010_forecast_summary.py::test_summarize_returns_summary_for_scenario",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req010_summary_delay.py::test_base_summary_without_delay",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req010_summary_delay.py::test_base_summary_with_delay_10",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req010_summary_delay.py::test_base_summary_with_delay_60",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req010_summary_delay.py::test_optimistic_and_pessimistic_90d_balances",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.009,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req010_summary_delay.py::test_summarize_carries_the_delay_used",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-010"
+      ],
+      "duration": 0.008,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req011_sqlite_persistence.py::test_core_records_survive_restart",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-011"
+      ],
+      "duration": 0.009,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req011_sqlite_persistence.py::test_schema_has_no_history_version_or_audit_tables",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-011"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req011_sqlite_persistence.py::test_account_created_through_service_survives_restart",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-011"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req011_sqlite_persistence.py::test_flow_recorded_through_service_survives_restart",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-011"
+      ],
+      "duration": 0.005,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req011_sqlite_persistence.py::test_ar_import_through_service_survives_restart",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-011"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req012_determinism.py::test_two_runs_produce_identical_series_and_summaries",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-012"
+      ],
+      "duration": 0.008,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req012_determinism.py::test_forecast_component_has_no_model_or_random_dependency",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-012"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req012_deterministic_forecast.py::test_forecast_is_deterministic_for_identical_inputs",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-012"
+      ],
+      "duration": 0.008,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req012_deterministic_forecast.py::test_forecast_service_has_no_model_or_random_dependency",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-012"
+      ],
+      "duration": 0.002,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req013_decimal_arithmetic.py::test_total_cash_is_exact_decimal",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-013"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req013_decimal_arithmetic.py::test_round_to_cents_uses_half_up",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-013"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req013_decimal_arithmetic.py::test_conversion_rounds_only_computed_result_and_keeps_rate_and_amount_exact",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-013"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req014_single_user_scope.py::test_app_starts_without_login_or_role_selection",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-014"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req014_single_user_scope.py::test_delivered_feature_set_excludes_out_of_scope_functions",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-014"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req015_cash_position_overview.py::test_overview_lists_every_account_with_own_currency_balance_and_chf_equivalent",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-015"
+      ],
+      "duration": 0.004,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req015_cash_position_overview.py::test_overview_shows_subtotal_per_currency",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-015"
+      ],
+      "duration": 0.004,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req015_cash_position_overview.py::test_overview_total_cash_in_chf_matches_worked_example",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-015"
+      ],
+      "duration": 0.004,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req015_cash_position_overview.py::test_overview_flags_only_the_stale_eur_account",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-015"
+      ],
+      "duration": 0.004,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req015_cash_position_overview.py::test_overview_exposes_provenance_for_every_chf_equivalent",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-015"
+      ],
+      "duration": 0.004,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req015_cash_position_overview.py::test_seq_uc04_view_cash_position_overview_scenario",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-015"
+      ],
+      "duration": 0.004,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req016_dashboard.py::test_dashboard_runs_and_accepts_as_of_date_selection",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-016"
+      ],
+      "duration": 0.041,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req016_dashboard_sections.py::test_forecast_page_draws_three_scenarios_and_summary_values",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-016"
+      ],
+      "duration": 0.001,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req017_collections_delay.py::test_default_delay_is_zero_and_matches_baseline",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-017"
+      ],
+      "duration": 0.009,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req017_collections_delay.py::test_delay_10_shifts_ar_receipts_and_summary",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-017"
+      ],
+      "duration": 0.009,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req017_collections_delay.py::test_delay_60_shifts_ar_receipts_and_summary",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-017"
+      ],
+      "duration": 0.009,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req017_collections_delay.py::test_ar_item_shifted_past_horizon_is_excluded",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-017"
+      ],
+      "duration": 0.006,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req017_collections_delay.py::test_scheduled_outflow_is_never_delayed[0]",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-017"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req017_collections_delay.py::test_scheduled_outflow_is_never_delayed[10]",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-017"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req017_collections_delay.py::test_scheduled_outflow_is_never_delayed[30]",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-017"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req017_collections_delay.py::test_scheduled_outflow_is_never_delayed[60]",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-017"
+      ],
+      "duration": 0.007,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req017_collections_delay.py::test_invalid_collections_delay_is_rejected[61]",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-017"
+      ],
+      "duration": 0.006,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req017_collections_delay.py::test_invalid_collections_delay_is_rejected[-1]",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-017"
+      ],
+      "duration": 0.006,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req017_collections_delay.py::test_invalid_collections_delay_is_rejected[2.5]",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-017"
+      ],
+      "duration": 0.006,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req017_collections_delay.py::test_delay_text_parsing_accepts_only_whole_numbers",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-017"
+      ],
+      "duration": 0.006,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req018_ecb_provider.py::test_parse_feed_returns_reference_date_and_eur_based_rates",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-018"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req018_ecb_provider.py::test_derive_chf_rate_takes_eur_chf_directly_from_the_feed",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-018"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req018_ecb_provider.py::test_derive_chf_rate_derives_usd_cross_rate_to_six_decimals",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-018"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req018_ecb_provider.py::test_derive_chf_rate_derives_mxn_cross_rate_to_six_decimals",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-018"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req018_ecb_provider.py::test_get_rate_from_sample_feed_records_ecb_reference_date_and_source",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-018"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req018_ecb_provider.py::test_conversions_from_sample_feed_match_worked_examples",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-018"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req018_ecb_provider.py::test_feed_timeout_raises_clear_error_and_produces_no_value",
+      "outcome": "failed",
+      "requirements": [
+        "REQ-018"
+      ],
+      "duration": 0.0,
+      "message": "monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x…>\n\n    @pytest.mark.req('REQ-018')\n    def test_feed_timeout_raises_clear_error_and_produces_no_value(monkeypatch):\n        def _raise_timeout(*args, **kwargs):\n            raise requests.exceptions.Timeout('read timed out')\n    \n        monkeypatch.setattr(requests, 'get', _raise_timeout)\n        service = FxService(EcbFxRateProvider())\n    \n        with pytest.raises(ValidationError) as exc_info:\n            service.convert(Money(Decimal('8000.00'), 'EUR'), AS_OF_DATE)\n    \n        message = str(exc_info.value)\n        assert 'ECB' in message\n>       assert 'timeout' in message.lower()\nE       AssertionError: assert 'timeout' in 'the ecb feed did not respond within 10 seconds. no rate for eur/chf on 2026-03-15 is available.'\nE        +  where 'the ecb feed did not respond within 10 seconds. no rate for eur/chf on 2026-03-15 is available.' = <built-in method lower of str object at 0x…>()\nE        +    where <built-in method lower of str object at 0x…> = 'The ECB feed did not respond within 10 seconds. No rate for EUR/CHF on 2026-03-15 is available.'.lower\n\ntests/test_req018_ecb_provider.py:138: AssertionError"
+    },
+    {
+      "nodeid": "tests/test_req018_ecb_provider.py::test_unparseable_feed_raises_clear_error_and_produces_no_value",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-018"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req018_ecb_provider.py::test_sample_feed_conversion_makes_no_network_request",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-018"
+      ],
+      "duration": 0.0,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req018_ecb_provider.py::test_fx_provider_unset_selects_mock_provider",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-018"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_req018_ecb_provider.py::test_fx_provider_ecb_selects_live_ecb_provider",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-018"
+      ],
+      "duration": 0.003,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_smoke_app.py::test_smoke_app_account_page",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-001"
+      ],
+      "duration": 0.036,
+      "message": null
+    },
+    {
+      "nodeid": "tests/test_smoke_dashboard.py::test_dashboard_opens_and_accepts_user_input",
+      "outcome": "passed",
+      "requirements": [
+        "REQ-016"
+      ],
+      "duration": 0.041,
+      "message": null
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "title": "Bank account registry",
+      "status": "passed",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "id": "REQ-002",
+      "title": "AR schedule CSV import with per-row report",
+      "status": "passed",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "id": "REQ-003",
+      "title": "Manually entered scheduled flows",
+      "status": "passed",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "id": "REQ-004",
+      "title": "Rejection of invalid typed and imported values",
+      "status": "passed",
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "id": "REQ-005",
+      "title": "FX provider interface with selectable implementations",
+      "status": "passed",
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "id": "REQ-006",
+      "title": "CHF conversion with recorded provenance",
+      "status": "passed",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "id": "REQ-007",
+      "title": "Stale balance flag",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-008",
+      "title": "90-day daily cash forecast in CHF",
+      "status": "passed",
+      "passed": 20,
+      "failed": 0
+    },
+    {
+      "id": "REQ-009",
+      "title": "Three AR collection scenarios",
+      "status": "passed",
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "id": "REQ-010",
+      "title": "30/60/90-day summary",
+      "status": "passed",
+      "passed": 13,
+      "failed": 0
+    },
+    {
+      "id": "REQ-011",
+      "title": "SQLite persistence of core data",
+      "status": "passed",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "id": "REQ-012",
+      "title": "Deterministic rule-based forecast",
+      "status": "passed",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "id": "REQ-013",
+      "title": "Exact decimal arithmetic",
+      "status": "passed",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "id": "REQ-014",
+      "title": "Single-user local application scope",
+      "status": "passed",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "id": "REQ-015",
+      "title": "Cash position overview as of the as_of_date",
+      "status": "passed",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "id": "REQ-016",
+      "title": "Streamlit dashboard with four sections",
+      "status": "passed",
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "id": "REQ-017",
+      "title": "Collections-delay assumption for the forecast",
+      "status": "passed",
+      "passed": 22,
+      "failed": 0
+    },
+    {
+      "id": "REQ-018",
+      "title": "Live ECB FX provider selectable by FX_PROVIDER",
+      "status": "failed",
+      "passed": 10,
+      "failed": 1
+    }
+  ],
+  "output": "........................................................................ [ 51%]\n..............................................................F......    [100%]\n=================================== FAILURES ===================================\n__________ test_feed_timeout_raises_clear_error_and_produces_no_value __________\n\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10a6167b0>\n\n    @pytest.mark.req('REQ-018')\n    def test_feed_timeout_raises_clear_error_and_produces_no_value(monkeypatch):\n        def _raise_timeout(*args, **kwargs):\n            raise requests.exceptions.Timeout('read timed out')\n    \n        monkeypatch.setattr(requests, 'get', _raise_timeout)\n        service = FxService(EcbFxRateProvider())\n    \n        with pytest.raises(ValidationError) as exc_info:\n            service.convert(Money(Decimal('8000.00'), 'EUR'), AS_OF_DATE)\n    \n        message = str(exc_info.value)\n        assert 'ECB' in message\n>       assert 'timeout' in message.lower()\nE       AssertionError: assert 'timeout' in 'the ecb feed did not respond within 10 seconds. no rate for eur/chf on 2026-03-15 is available.'\nE        +  where 'the ecb feed did not respond within 10 seconds. no rate for eur/chf on 2026-03-15 is available.' = <built-in method lower of str object at 0x10a5e4270>()\nE        +    where <built-in method lower of str object at 0x10a5e4270> = 'The ECB feed did not respond within 10 seconds. No rate for EUR/CHF on 2026-03-15 is available.'.lower\n\ntests/test_req018_ecb_provider.py:138: AssertionError\n1 failed, 140 passed in 2.30s\n",
+  "error": null,
+  "diagnoses": {
+    "tests/test_req018_ecb_provider.py::test_feed_timeout_raises_clear_error_and_produces_no_value": {
+      "route": "developer",
+      "diagnosis": "REQ-018 requires the ECB timeout error to name the timeout, but EcbFxRateProvider._fetch_feed raises a message that says only 'did not respond within 10 seconds', so the test's 'timeout' assertion correctly fails against the implementation.",
+      "refs": [
+        "REQ-018",
+        "src/ecb_fx_rate_provider.py",
+        "EcbFxRateProvider._fetch_feed",
+        "tests/test_req018_ecb_provider.py",
+        "test_feed_timeout_raises_clear_error_and_produces_no_value"
+      ],
+      "proposed_fix": "Change the timeout ValidationError message in EcbFxRateProvider._fetch_feed to explicitly include the word 'timeout', for example: 'The ECB feed timed out after 10 seconds.' This preserves the ECB feed name and lets FxService append the pair/as_of_date context."
+    }
+  },
+  "fingerprint": "29cc72bb9d3b16732cfbc6e75a6829dc81080ca1f1624ad7734d966357d8f644",
+  "staged": [
+    "tests/test_req005_fx_provider_selection.py",
+    "tests/test_req006_ecb_provenance.py",
+    "tests/test_req018_ecb_provider.py",
+    "tests/test_smoke_dashboard.py"
+  ],
+  "inputs": {
+    "requirements": 3,
+    "design": 3
+  },
+  "isolation": "os-sandbox"
+}

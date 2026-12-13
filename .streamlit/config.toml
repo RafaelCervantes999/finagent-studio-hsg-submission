@@ -1,0 +1,18 @@
+# FinAgent Studio theme. Same tokens as finagent/ui/theme.py; brand = British Racing Green.
+[theme]
+base = "light"
+primaryColor = "#004225"
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#F1F5F9"
+textColor = "#1E293B"
+font = "sans-serif"
+borderColor = "#E2E8F0"
+baseRadius = "0.5rem"
+showWidgetBorder = true
+
+[theme.sidebar]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F8FAFC"
+
+[client]
+toolbarMode = "minimal"
